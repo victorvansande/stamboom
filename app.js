@@ -11,12 +11,12 @@ const klasse=z=>z=='A'||z=='B'?'':z=='E'?'a':'o';
 const aantal=i=>{const s=new Set,r=[i];while(r.length)for(const p of ouders(r.pop()))if(!s.has(p)){s.add(p);r.push(p)}return s.size};
 const T=(x,y,t,c,a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${t}</text>`;
 const link=(i,binnen)=>`<a href="#/stap/${N[i][ID]}" aria-label="${esc(naam(N[i])+' '+kort(N[i]))}">${binnen}</a>`;
-const label=(i,x,y,a,extra='')=>{const p=N[i],t=`${esc(p[V])} <tspan class="sc">${esc(p[NM])}</tspan>`;return link(i,T(x,y,t,'n halo',a)+T(x,y,t,'n',a)+T(x,y+16,esc(kort(p,!smal()))+extra,'d',a))};
+const label=(i,x,y,a,extra='')=>{const p=N[i],t=`${esc(p[V].split(' ')[0])} <tspan class="sc">${esc(p[NM])}</tspan>`;return link(i,T(x,y,t,'n halo',a)+T(x,y,t,'n',a)+T(x,y+16,esc(kort(p,!smal()))+extra,'d',a))};
 
 // welke mensen in beeld: zoveel generaties als er plaats is
 function stuk(i,maxD,maxB){let d=maxD;const blad=(p,k)=>{const o=k?ouders(p):[];return o.length?o.reduce((s,q)=>s+blad(q,k-1),0):1};while(d>1&&blad(i,d)>maxB)d--;return d}
 function tafel(i){
-  const w=main.clientWidth,sm=smal(),d=stuk(i,sm?3:Math.max(2,Math.min(5,Math.floor(w/205)-1)),sm?8:18),x0=sm?18:28,st=sm?38:(w-x0-24)/(d+1),h=sm?56:40;
+  const w=main.clientWidth,sm=smal(),d=stuk(i,sm?3:Math.max(2,Math.min(5,Math.floor(w/205)-1)),sm?8:18),x0=sm?18:28,st=sm?38:(w-x0-50)/(d+1),h=sm?56:40;
   let t=0,L='',B='';
   const f=(p,k)=>{const o=k<d?ouders(p):[],P=N[p];let y;
     if(!o.length){y=t++*h}
@@ -33,7 +33,7 @@ function tijd(i){
   for(const [p,o] of rij){const P=N[p],y=yy.get(p),x=X(P[J]),onb=!P[GB]||!P[OV];
     if(o.length){const q=o.map(n=>yy.get(n));L+=`<path class="t ${klasse(P[Z])}" d="M${x} ${Math.min(...q,y)}V${Math.max(...q,y)}"/>`}
     L+=`<path d="M${x} ${y}H${X(eind(P))}" style="stroke-width:3;${onb?'stroke-dasharray:4 3;':''}stroke:${rechteLijn(p)?'#7a1f1f':P[AD]?'#8d7440':'#191714'}"/>`;
-    const re=x>w*.62,t=`${esc(naam(P))} <tspan class="d" dx="4">${esc([jaar(P[GB]),jaar(P[OV])].filter(Boolean).join(' - '))}</tspan>`,tx=re?w-l:x+2;B+=link(p,T(tx,y-6,t,'n halo',re?'end':'start')+T(tx,y-6,t,'n',re?'end':'start'))}
+    const re=x>w*.62,t=`${esc(naam(P))} <tspan class="d" dx="4">${esc([jaar(P[GB]),jaar(P[OV])].filter(Boolean).join(' - '))}</tspan>`,tx=re?w-l:x+2;B+=link(p,T(tx,y-6,t,'n halo dun',re?'end':'start')+T(tx,y-6,t,'n',re?'end':'start'))}
   main.innerHTML=info(i)+`<svg width="${w}" height="${90+rij.length*h}">${L}${B}</svg>`}
 const ZIN={A:'Zijn of haar ouders staan in een akte of register.',B:'Zijn of haar ouders staan ook in een andere stamboom.',C:'Wie de ouders zijn, is waarschijnlijk maar niet zeker.',D:'De ouders komen enkel uit het bestand van Roger.',E:'Adel: niet nagekeken, enkel volgens het bestand van Roger.','-':'De ouders zijn niet bekend.'};
 function info(i){const p=N[i],k=p[K],o=ouders(i),wie=p[S]=='m'?'Haar':'Zijn';
@@ -48,7 +48,7 @@ function heel(){
   main.innerHTML=`<canvas role="img" aria-label="De hele stamboom met ${N.length} mensen. Gebruik Zoeken om een naam te vinden."></canvas><p class="leg">Zwart: akte of andere stamboom. Grijs: enkel Roger. Oker: adel, niet nagekeken. Zoom in om de namen te zien.</p><div class="zoom"><button aria-label="Uitzoomen">−</button><button>Alles</button><button aria-label="Inzoomen">+</button></div>`;
   const c=main.querySelector('canvas'),x=c.getContext('2d'),dpr=devicePixelRatio||1,W=main.clientWidth,H=main.clientHeight;c.width=W*dpr;c.height=H*dpr;
   const ti=vorm=='tijd',xg=g=>g<=16?.02+(g-1)*.026:.41+(g-16)*.0145,xj=j=>j<1400?.02+(j-100)/1300*.46:.48+(j-1400)/560*.5;
-  const PX=N.map(p=>(ti?xj(p[J]):xg(p[G]))*W),PY=N.map(p=>30+p[Y]*(H-100)),kin=N.map(()=>[]);N.forEach((p,i)=>p[K]>=0&&kin[p[K]].push(i));
+  const PX=N.map(p=>(ti?xj(p[J]):xg(p[G]))*W),PY=N.map(p=>30+p[Y]*(H-(smal()?160:100))),kin=N.map(()=>[]);N.forEach((p,i)=>p[K]>=0&&kin[p[K]].push(i));
   let box=[],plan=0;const teken=()=>{plan=0;const {k,x:ox,y:oy}=zicht,sx=v=>v*k+ox,sy=v=>v*k+oy;
     x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);const Q={};const pad=n=>Q[n]??=new Path2D;
     if(ti){x.font='400 13px Spectral';x.fillStyle='#635d54';x.textAlign='center';const jj=k<3?[200,400,600,800,1000,1200,1400,1500,1600,1700,1800,1900]:Array.from({length:180},(_,n)=>200+n*10).filter(j=>j%(k<8?50:k<25?20:10)==0);for(const j of jj){const v=sx(xj(j)*W);if(v>0&&v<W){pad('k').moveTo(v,24);pad('k').lineTo(v,H);x.fillText(j,v,16)}}}

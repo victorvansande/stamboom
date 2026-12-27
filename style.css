@@ -21,6 +21,7 @@ svg{display:block}
 svg a{text-decoration:none;cursor:pointer}svg a:hover .n{text-decoration:underline}
 .n{font-size:16.5px;font-weight:500;fill:var(--ink)}.sc{font-family:"Spectral SC"}.d{font-size:13.5px;fill:var(--gr)}
 .halo{stroke:#fff;stroke-width:10px;stroke-linejoin:round}
+.dun{stroke-width:4px}
 path{fill:none;stroke:var(--ink)}path.o{stroke:#857e73;stroke-dasharray:3 3}path.a{stroke:var(--oker)}path.r{stroke:var(--rood);stroke-width:2}path.k{stroke:#e6e2da}path.t{stroke:#a39c90}
 .info{padding:14px 28px;border-bottom:1px solid #d8d3c9;max-width:110ch}
 .info b{font-weight:600}.info a{text-underline-offset:3px}
