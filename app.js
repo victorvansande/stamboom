@@ -1,4 +1,4 @@
-// Stamboom Caerels. Eén rij per persoon in gegevens.js:
+// Stamboom Caerels. Eén rij per persoon in personen.js:
 const ID=0,V=1,NM=2,GB=3,GP=4,OV=5,OP=6,J=7,D=8,F=9,M=10,Z=11,AD=12,S=13,G=14,K=15,Y=16,SRC=17;
 const IX=new Map(N.map((p,i)=>[String(p[ID]),i])), $=s=>document.querySelector(s), main=$('#main');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
