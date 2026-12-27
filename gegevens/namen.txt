@@ -1,0 +1,706 @@
+A204|Roger|Caerels|-
+B205|Aimé|Caerels|-
+B206|Maria|Bosmans|-
+C207|Adolphus|Caerels|1863-
+C208|Octavia|Dumolin|1867-
+D204|Isidorus|caerels|1834-1920
+D205|Coleta|van de walle|1835-1908
+D209|Ludovicus|Dumolin|-
+D210|Rosalia|Neutens|1825-
+E203|Augustinus|caerels|1805-1903
+E204|Joanna|Vereecke|1803-1877
+E206|Ludovicus|vandewalle|1805-1888
+E207|Amande|Brouckaert|1804-1858
+E210|Franciscus|Dumolin|1798-1861
+E211|Françoise|Steyaert|1799-1861
+E213|Joannes|Nuytens|1796-1858
+E214|Coleta|Vande Woestijne|1793-1868
+F190|Joannes|caerels|1766-1834
+F191|Victoria|Cogghe|1776-1851
+F193|Joannes,|Verheecke Ant.,Dom|1739-
+F195|Maria Anna|Reese|1729-1794
+F197|Joseph|Berton|1709-1775
+F198|Petronella|Van De Gehuchte|1736-1782
+F201|Jacobus|vereecke|1774-827
+F202|Isabelle|Berton|1775-1847
+F204|Franciscus|vandewalle|1766-1844
+F205|Regina|Debaene|173-1855
+F207|Jacobus|brouckaert|1765-1835
+F208|Isabella Clara|vanryckeghem|1752-1855
+F212|Pieter|Dumoleyn|1766-1791
+F213|Brigitta Clara|Willem(s)|1773-1829
+F215|Ludovicus|Steyaert|1768-1834
+F216|Barbara|De Volder(e)|1777-1842
+F218|Petrus Johannes|Nuytens|-1820
+F219|Barbara Theresia|Verhelst|1765-1835
+F221|Petrus Ludovicus|Vande Woestijn e|1767-1816
+F222|Isabella|Lanssens|1771-1845
+G182|Benedictus Gaspar|caerels|1711-1777
+G183|Isabella Clara|van daele|1731-1781
+G185|Joseph|Cogge|-
+G186|Françoise|garçon|-
+G188|Joannes|Verheecke|1691-1751
+G189|Maria|Dehaese|1705-1774
+G191|Joannes|Reese|1686-1741
+G192|Petronella Clara|Vervis(ch)|1692-1743
+G194|Petrus|Be(a)rton|1675-1733
+G195|Judoca|Eligeers|-1717
+G197|Jacobus|Vande Gehuchte|1702-1748
+G198|Columba|Bonte|1704-1768
+G204|Pantaleon|Vande Walle Rudderv|1737-
+G205|Joanna Theresia|Garson Rudderv|1744-1825
+G207|Petrus Jacobus|Debaene|205-
+G208|Barbara Theresia|Tijtgat|1712-1736
+G210|Joannes Baptista|Brouckaert|1732-1785
+G211|Regina|Verhille|1740-1780
+G213|Joannes|Van Ryckegem -Wingene|1742-1784
+G214|Godelieva|Van Daeyze(e)le -Wingene|1730-1797
+G217|Joannes Baptist|willems|1723-1780
+G218|Joanna Theresia|van Acker|1731-
+G220|Martinus|Steyaert|1739-1781
+G221|Maria Joanna|Van Dierendoncke|1739-1795
+G223|Joannes Baptista|De volder|-
+G224|Joanna Theresia|Vande Walle|-
+G226|Alexander|Verhelst|1733-
+G227|Petronella|Van Wontergem|1744-
+G229|Bernardus Leon|Lanssens|1738-1805
+G230|Maria Anna|Vandooren|1737-1828
+H125|Joannes|vereecke|1666-1742
+H128|Christoforus|de HAesee|-1722
+H129|Martina|Keersebilck|-
+H131|Ludovicus|Reese St Kruis|1663-1725
+H132|Jacoba|Tanghe St Kruis|1663-1725
+H134|Petrus-|Vervis(t) Brugge|1662-1743
+H135|Francisca|bulsch|1630-1733
+H137|Christianus|Ba(e)rton|1636-1691
+H138|Judoca|Van Hoonacker|1622-1706
+H140|Petrus|Ba(o)nte Damme|1681-
+H141|Jacoba|Simays Damme|1681-
+H143|Ambrosius|Garson -Tielt|1706-1769
+H144|Anna Maria|Kimpe|1708-1786
+H155|Pantallon|Vandewalle -Rudderv|1737-1780
+H156|Agatha|De Baecke|1750-1780
+H158|Petrus|Tijtgat -Ruddervoorde|1700-1764
+H159|Jacoba|Devriese|1707-
+H161|Petrus|Verhille -Wingene|1702-1752
+H162|Judoca|Vercruysse|1694-1750
+H164|Joannes Baptista|Van Ryckegem|1708-1766
+H165|Anna Maria-|De Rycke(re) Wingene|1712-1750
+H167|Josephus|Van Daeyze(e)le|1700-1773
+H168|Petronella|Biebuyck|1707-1750
+H226|Aegidus|Dumolei(y)n|1729-
+H227|Jacoba|Schoovaere|1700-1727
+H229|Livinus|Taveirne|1692-1763
+H230|Maria|Aernout|1700-1742
+H232|Ambrosius|Willems|1702-1776
+H233|Jacoba|Joos|1697-
+H235|Adrianus|VAnAcker|1672-1726
+H236|Petronella|de Gruu(y)tere|1677-1716
+H238|Lucas|Steyaert|1712-1793
+H239|Maria Theresia|Hermie|1709-1743
+H241|Joannes|Van Dierendonck|1706-1760
+H242|Anna Theresia|De Leersnyder|1711-1804
+H244|Jacobus|De Volder.(e)|1717-1768
+H245|Joanna|Pype|1726-1768
+H247|Alexandre|Verhelst|-
+H249|Carolus|Van Wontergem|1690-1751
+H250|Anna Maria|Allebrecht|1699-7774
+H252|Jacobus|Lanssens|1712-1801
+H253|Joanna Theresia|Van Eeno|1706-1743
+H256|Petrus Antonius|Vandooren|1701-
+H257|Maria Catharina|Vanneste|1701-1771
+I131|Ludovicus|Reese|1663-1692
+I132|Paulina|Devro(e)o|1633-1700
+I134|Judocus|Vervist|-
+I135|Cornelia|D'Hon(d)t|-
+I137|Joannes|Bulsch|-
+I138|Guillelma|Deroo|-1692
+I140|Dionysius|Berton|1604-1675
+I141|Judoca|Coucke|1605-1653
+I143|Simon|Van Hoo(e)nacker Beveren Leie|1605-1678
+I146|Jan|Vansimay|1644-1729
+I148|Maria|Galle|1654-1685
+I150|Judocus|Garson|1676-1700
+I151|Judoca|Hellebuyck|1674-1739
+I154|Joannes|van dewalle|-1747
+I155|Maria|van renterghem|-1763
+I157|Lodewijk|De Baecke|1712-1770
+I158|Anna|Vandenbussche|-1764
+I160|Albertus|Tijtgat|1677-1699
+I161|Judoca|Lust|1677-1742
+I163|Paulus|devriese|1648-1728
+I164|Petronelle|van Poucke|1651-1732
+I166|Rochus|Vercruysse|1653-1723
+I167|Maria|Verstraete|1656-1718
+I170|Chrisostomus|Verhille|1676-1706
+I171|Theresia|Hallaert|1676-1706
+I173|Joannes Baptista|Van ryckeghem -Wingene|1681-1725
+I174|Judoca|Bollaire|1683-1711
+I176|Ludovicus|Derycke -Wingene|-1723
+I177|Anne Mary|Devroede|1735-
+I179|Michiel|van Dadiseele|1675-1716
+I180|Agnes|De Cavele|1668-1716
+I222|Aegidius|Du mollin|1672-1738
+I223|Maria|Herpels|1677-1721
+I225|Antonius|Schoovaere|-
+I226|Laurentia|abeels|1657-1733
+I228|Carolus|Taveirne|1653-1716
+I229|Catharina|Denys|1660-1716
+I231|Martinus|Willems|1669-1734
+I232|Maria Magdalena|Meulemeester|1673-1741
+I234|Judocus|Joos|1628-1723
+I235|Judoka|de kokere|-
+I237|Livinus|Van Acker|1630-1672
+I238|Andriesijne|Schatteman|1632-
+I240|Gasparus|De Gruytere|1640-1696
+I241|Petronella|Heyns|1650-
+I243|Guillelmus|Steyaert|1678-1768
+I244|Joanna|Goethals|1687-1746
+I246|Joannes|Van Dierendonck|1663-1733
+I247|Isabella|Denolf|1677-1719
+I249|Egidius|De Leersnyder|1674-1721
+I250|Catharina|Van de Vijvere|1672-1721
+I252|Jacobus|De Voldere|1668-1726
+I253|Joanna|Geldhof|1694-1728
+I255|Adrianus|Pype|1573-1710
+I256|Isabella|Meseure|1681-1768
+I258|Petrus|Albrecht|1650-1734
+I259|Cornelia|Reynaert|1659-
+I261|Egidius|Lampsens|1661-1723
+I262|Maria|VandenBuscche|1672-1732
+I264|Petrus|Van Eeno|1681-1734
+I265|Joanna Maria|Merveille|1683-1763
+I267|Judocus|Vandoor(ne)en|1678-1699
+I268|Elisabetha|Versickel|1676-1701
+I270|Egidius|Van Neste|1660-
+I271|Petronella|Verbeure|1668-1742
+J101|Franciscus|Ca(e)rels|1654-1725
+J102|Maria Francisca|De Grave|1668-1725
+J106|Joannes|Van Daele Wingene|1707-1766
+J107|Aldegonde|D(h)ooghe Wingene|1705-1766
+J111|Philippus|Cogghe|1705-1739
+J112|Maria Catharina|Desmet|-1739
+J133|Vincentius|Reese|1600-1655
+J134|Joanna|Pauwels|1602-1660
+J136|Judocus|De Vroo|1605-1660
+J137|Magdalena|VandeBussche|1605-1660
+J139|Bartholomeus|Berton|-
+J141|Guillelmus|Coucke|1570-1643
+J142|Elisabeth|Impe|1572-
+J144|Jacobus|Van Hoonacker|1557-1614
+J145|Christijne|de Brabandere- Beveren Leie|1572-1644
+J147|Petrus|Vanden Bulcke|1564-1612
+J148|Catharina|Blomme|-1653
+J150|Michael|Vansimay|1620-
+J151|Francisca|Luuckx|1620-
+J153|Antonius|Galle|-
+J154|Joanna|Van Lee|1628-1726
+J156|Joannes|Garcon|-
+J157|Maria|Kindt|1646-
+J159|Lucas|Hellebuyck|-
+J160|Joanna|Van Houtte Tielt|1645-1719
+J162|Gilles|De Baecke|-
+J163|Lieven|Vandenbussche|-
+J165|Zegerius|Tijtgat|1637-1722
+J166|Jacoba|Provoost|1640-
+J168|Petrus|Lust|1648-1724
+J169|Sara|Coorens|1650-1736
+J171|Petrus|Verhiile|-
+J172|Maria|Driessens|1634-1681
+J174|Adrianus|Verstraete|1630-1678
+J175|Joanna|Van Poucke|-1664
+J177|Petrus Josephus|Van Ryckegem -Tielt|1636-1695
+J178|Maria|Decaigny|1637-
+J180|Guillaume|van Dadiseele|-1681
+J181|Joanna|Neyts|-
+J183|Judocus|de cavele|1646-1685
+J184|Emerentia|Scheurs|1646-1685
+J213|Laurentius|Herpels|1632-1717
+J214|Judoca|de Nobele|1647-1697
+J216|Marinus|Abeels|1611-1695
+J217|Maria|Ingelbeen|1613-1677
+J219|Nicolaes|Taveirne|-1678
+J220|Anna|Coninck|-1678
+J222|Jacobus|Denys|1609-1669
+J223|Martina|Mussche|1615-1671
+J225|Nicolaus|Willems|1636-1688
+J226|Anna|Bouckhout|1638-
+J228|Petrus Jacobus|Meulemeester|1641-1691
+J229|Magdalena|Caelenberghe|1642-1691
+J231|Balduinus|DeGruytere|240-1684
+J232|Judoca|De Hon(dt)te|1684-
+J234|Adrianus|Van Acker|1600-
+J236|Jacobus|Schatteman|-1667
+J237|Josijntje|de Sutter|-
+J239|Carolus|van dierendonck|1647-1689
+J240|Jacoba|gevaert|1647-
+J242|Joannes|Denolf Zwevezele|1645-1709
+J243|Joanna|Willaert Zwevezele|1640-1723
+J245|Egidiusx|De Leersnyder|-
+J246|Petronellax|Mestdagh|-
+J248|Andreas|pype|1621-167
+J249|Maria|Vandewalle|1645-1738
+J251|Judocus|De Volder|1660-1735
+J252|Catharina|aelemeersch|1659-1698
+J254|Antonius|Reynaert|1617-1670
+J255|Martina|Logghe|1618-
+J258|Joannes|Geldhof|-1712
+J259|Adriana|derynck|1670-1743
+J261|Michael|Lampsens|1638-1707
+J262|Joanna|Vanden Eeckhoutte|1633-1687
+J264|Rochus|Vandenbussche|1647-1707
+J265|Maria|Derycke|1642-1680
+J268|Petrus|Van Eeno|1646-1707
+J269|Anna|Verheyle|1647-1724
+J271|Petrus|Merveille|1657-
+J272|Joanna|Van Haveskercke|1663-1741
+J274|Rogerius|Van Doorne|1640-
+J275|Petronilla|Dhooghe|1640-1717
+J277|Petrus|Versickel|-
+J278|Elisabeth|Dhulst|1644-
+J280|Joachim|Verbeure|1639-267
+J281|Jacoba|De Gheldere|1613-1715
+K99|Johannes|Ca(e)rels|-
+K100|Guillielma|Houtteman|-
+K103|Joannes|Degraeve j|-
+K104|Judoca|Fro(i)dure|-
+K108|Joannes|Van Daele|1633-1689
+K109|Maria|Vande Walle|1635-
+K111|Joannes|D Hooghe -Wingene|1666-
+K112|Jacoba|Goethals|1659-1719
+K114|Joannes|Cogghe|1695-
+K115|Petronella|Vermeersch|-1721
+K135|Balthasar|Pauwels|1575-1630
+K136|Tanneke|Vandenbussche|1575-1630
+K145|Heynderick|van Hoonacker|1526-1579
+K146|Cathelinne|Oosthuuse|1530-1582
+K148|Joos|de Brabandere|1550-1582
+K149|NN|Lauwers|1550-1580
+K151|Marcus|Vandenbulcke|1534-1568
+K152|Joanna|deketel|1538-1582
+K154|Judocus|Luuckx|-
+K156|Franciscus|galle|-
+K158|Petrus|van Lee|1596-1664
+K159|Maria|rotsaert|1608-1675
+K161|Joannes|Hellebuyck|1615-1677
+K162|Egida|Pieters|1621-1690
+K164|Olivier|van Houtte|-
+K165|Jacoba|de Vlaeminck|-
+K167|Guillaume|de Baecke|1640-
+K168|Ana|Van Roosebeke|1659-1688
+K170|Livinus|Vandenbussche|-
+K173|Ghyslenus|Tijtgat|1610-1635
+K174|Judoca|De Vriese|1610-
+K176|Antonius|Provoost|1605-1653
+K177|Joanna|Reynaert|1605-1679
+K179|Petrusx|Lust|1625-1696
+K180|Judoca|Devriesex|1620-
+K182|Petrus|Coorens|-1677
+K183|Jacobaxx|Traen|-
+K185|Petrus|Verhille|1605-1694
+K186|Maria|Wibo(a)u|1609-1694
+K188|Noe|Verstraete|1600-1656
+K189|Elisabeth|Lanssens|-1647
+K191|Joannes|van poucke|-
+K192|Elisabeth|timmerman|1598-1678
+K194|Pieter|di Leyns Van Ryckeghem|1606-1670
+K195|Petronella|Claeys|1606-1646
+K197|Guillemus|de Caigny|1624-1673
+K198|Josine|de Jonckheere|1628-1681
+K201|Christoforus|Neyt|-
+K210|Joannes|Abeels|1580-
+K211|Maria|Webers|-
+K213|Joannes|ingelbeen|1580-1630
+K214|Maria|Christiaens|1580-1630
+K216|Jacobus|Denys|1580-1642
+K217|Petronella|Wittenheyns|1580-1642
+K219|Martinus|Mussche|-1336
+K221|Petrus|Willems|1595-1645
+K222|Catharina|Mortier|1600-1669
+K224|Jacobus|Meulemeester|1615-1684
+K225|Petronella|Coppens|1615-1657
+K227|Franciscus|Caelenberghe|1600-
+K228|Anna|Storme|1603-
+K230|Joris|de Hondt|1568-1605
+K231|Janne|Bernaet|-
+K233|Cornelius|Van dieerendonck|1603-1648
+K234|Maria|Debaene|163-1678
+K236|MariaVan|Roosbeke|1576-1615
+K241|Guillelmus|Denolf Koolskamp|1612-1678
+K242|Elisabeth|Goddyns|1620-1671
+K246|Judocus|de Leersnyder|1625-1697
+K247|Catharina|Parmentier|1623-1676
+K249|Carolus|Pype|1580-1651
+K250|Francisca|De Wilde|1585-1678
+K252|Judocus|devolder|1624-1691
+K253|Maria|fraye|-
+K255|Jacobus|reynaert|1598-1633
+K256|Joanna Martina|dumon|1598-
+K258|Jacobus|aelemeersch|1629-1678
+K259|Elisabeth|Dedryver|1623-1678
+K261|Jacobus Josephus Carolus|logghe|1598-1651
+K262|Marie|belten|1606-1676
+K275|Josyne|Lampsens|-
+K277|Hilonius|Colpaert Ardooie|-1616
+K278|Petronella|Cloet Ardooi|-1631
+K283|Mattheus|Logghe|1586-1649
+K284|Maria|Lievens|1590-1666
+K286|Willem|Lampsens|1602-1655
+K287|Martina|Meeschaert|1608-
+K289|Egidius|van Eeckhoudt|1595-
+K290|Maria|Caluwaert|1595-1647
+K292|Petrus|Vandenbussche|1605-1647
+K293|Joanna|Vande Weghe|1615-1668
+K295|Judicus|derycke|1600-
+K296|Judoca|lanssens|1595-
+K299|Petrus|Van Eeno|1613-1676
+K300|Maria|Callewaert Egem|1613-1689
+K302|Livinus|Verheylex|-
+K303|Jacobina|Wibau(t)xx)|-
+K305|Rogerius|Merveille|-1670
+K306|Maria|Vander Moere|1634-
+K308|Jacques|Van Haveskercke|1640-1693
+K309|Sophia|Bultynck|1648-1678
+K311|Adrianus|van Doorne|-1662
+K312|Petronella|everaerts|-
+K316|Jacobus|Dhulst|-
+K317|Jacoba|Vandenberghe|1604-1679
+K319|Petrus|Verbeurex|1604-1664
+K320|Agnes|Belaenx|-
+K322|Martinusx|De Gheldere|1611-
+K323|Petronella|deroo|-
+L101|Jacobus|houtteman|1587-
+L102|Peronella|de rinck|-
+L105|Petrus|vandaele|-1659
+L106|Petronella|Van hecke|-
+L108|Jacobus|vandewalle|1612-1668
+L109|Egidia|van lokeren|1615-1678
+L112|Joannes|D'(h)ooghe Wingene|1633-1703
+L113|Judoca|Van Roosebeke Wingene|1638-
+L115|Simon|Goethals|-1689
+L116|Joanna|Wielmaeckers|1655-1683
+L118|Joannes|Cogghe|1630-1663
+L119|Joanna|Swanckaert|1629-1667
+L121|Joos|Vermeersch|-
+L122|Margaretha|vanden broucke|-
+L146|Mattheus|van Hoonacker|1505-1540
+L147|NN|Van Nieuwenhuuse|1505-1535
+L149|Willem|de Brabandere|1510-1577
+L150|Christine|de Coninc|1510-1550
+L152|Thomas|Vandenbulcke|1510-1575
+L153|Cathelijne Catarina Jacoba|vandenberghe|1505-
+L155|Egidius|de KEtele|1497-1555
+L156|Joanna|Tijtgat|1502-1557
+L159|Adrianus|van Lee|1578-
+L160|Judoca|dejaeghere|-
+L162|Martinus|rotsaert|1573-1633
+L163|Catharina|vandenbossche|1570-1644
+L165|Johannes|hellebuyck|1590-1640
+L166|Trancisca|donseyne|1589-1631
+L168|Armand|Pieters|-1621
+L169|Josyne|Snauwaert|-1628
+L172|Zegerius|Tijtgat|1580-1324
+L173|Catharina|van Daelex|-
+L174|Judocus|Devriesex OKE|-
+L175|Judoca|d'Hondtx|-
+L177|Franciscus|Devriese|1594-1634
+L178|Catharina|verscheure|1600-
+L183|Petrus|Coorens|-1630
+L184|Maria|Van steenkiste|1577-1667
+L186|Rolandus|traen|1590-
+L187|Anna|Heyns|1597-1636
+L189|Livinus|Verhille|-1628
+L191|NN|Verstraete|1570-
+L193|Jacobus|Lampsins|1573-
+L194|Judoca|Delaere|1575-1637
+L199|Jacobus|van Ryckeghem|1585-1643
+L200|Rogeria|Verschoore|1585-1616
+L202|Cornelis|Claeys k|-
+L203|Margaretha|Dierckens|-
+L205|Romanus|de Caigny|1580-1653
+L206|Maria Margaretha|Van Aelst|1580-1660
+L208|Jacob|de Jonckheere|1570-1630
+L209|Judoca|de Reepere|1572-1647
+L221|Jacobus|Wittenheyns|1545-
+L222|Maria|Goormachtigh|150-
+L224|Judocus|Meulemester|1585-1586
+L225|Tbn|blanckaert|1600-1635
+L238|Nicolaes|Storme|1575-1635
+L239|Anna|Decnock|1580-1618
+L241|Egidius|de Hondt|1515-230
+L242|Jacoba|de bake|1505-1545
+L244|Pauline|traen|1545-1605
+L246|Livinus|van Dierendonck|1570-1615
+L251|Oliverius|Denolf|1585-1671
+L252|Maria|Delaere|1580-
+L254|Gilles|Pype|1550-1607
+L255|Catharina|Acket|1555-1607
+L257|Carolus|van aelemeersch|-
+L258|Maria|vanden abeele|1600-
+L259|Nicolas|dedryver|-
+L261|Martinus|loggghe|1560-
+L262|Maria|Struyve|1568-1604
+L267|Jooris|Lampsens|1575-1645
+L269|Willem|Lamps(e)ins|-
+L270|Mayke|Vereenooghe|-
+L272|Jacob|Callewaert|1575-1626
+L273|Judoca|Kesteloot|1596-1652
+L279|Jacobus|Colpaert|1550-
+L280|Maria|Provoost|1560-1626
+L282|Roger|cloet|1550-1630
+L288|Adriaen|lievens K|-
+L289|Maykin|de proost|-
+L291|Judocus|vande Weghe|-
+L292|Judoca|lampsins|-
+L296|Antonius|derycke|1596-1669
+L297|Joanna|Claus|1599-1653
+L299|Petrus Livinus|Vandeweghe|1545-
+L300|Petronella|decock|-
+L302|Petrus|Van Eeno|1580-1639
+L303|Judoca|Teruwe|-1645
+L305|Petrus|vandemoere|-1648
+L306|Maria|Coolen|-1685
+L308|Louis|Van Haveskerckex|-1638
+L309|Livina|Van Haveskerke|-1658
+L315|Jacobus|Bultynck|1610-
+L316|Joanna|Deversx|1600-1648
+L319|Joanna|Debusschere|1580-1658
+M104|Petrus|Van Daele|-
+M105|Judoca|van Neyrinck|-
+M107|Macharius|Van Hecke|-
+M108|Petronella|vanCraynest|-1658
+M112|Joannes|Van Roosebeke|-1670
+M120|Petronella|Traen|-1656
+M122|Anthonus|Cogghe|1614-1662
+M123|Joanna|Beyts|-1654
+M125|Jacobus|Swanckaert|1618-1643
+M126|Catharina|Duyck- Tielt|1594-1640
+M142|Ludovicus|van Hoonacker|1475-1546
+M143|Marguerite|van Hee|1475-1525
+M146|Beatrice|Scaec|-
+M149|Jan|de Coninck|1485-1510
+M151|Joos|vandenbulcke|-
+M154|Christianus|deketele|1465-1545
+M155|Catherins|de Blois|1440-
+M157|Judocus|Tijtgat|1460-
+M158|Catharina|Vlaminck|1466-
+M163|Jacobus|Donseyne|-
+M164|Martina|verdinier|-1632
+M173|Pieter|devriese|158-
+M174|Catharina|van Oost|1560-1636
+M177|Pauwel|Verscheure|1572-1623
+M178|Joanna|puijpe|1570-1628
+M187|Barthlomeus|Traen|1550-1635
+M188|Judoca|Verleye|1565-1627
+M190|Jerome|De Caigny|1545-1627
+M191|Marguerite|Leclercq|1550-1602
+M193|Marinus|lampsins|1542-1506
+M194|Maria|Demeester|-
+M196|Jan|IV de jonckheere|1543-1594
+M197|Katelijne|vanden heede|-
+M199|NN|Verstraete|-
+M203|Egidius|van Ryckeghem|1525-
+M204|Petronella|Perneel|-
+M206|Adrianus|Claeys|-
+M207|Jacoba|Kindt|-
+M212|Livinus|van aelst|-
+M222|Livinus|Christiaens|1560-
+M223|Joanna|de langhe|-
+M225|Martinus|Wittenheyns|1515-
+M227|Ludovia|Declerck|1488-1570
+M229|Andreas|Goormachtigh|1515-
+M231|Gasparus|Storme|1540-1619
+M232|Margaretha|Rammant|1545-1584
+M234|Adrianus|Decnock|1550-1583
+M235|Catharuina|Buuck|1540-1598
+M237|Egidius|Dhondt|1500-1541
+M238|Jacoba|Bake|1505-1541
+M241|Joannes|Traen|1507-1558
+M242|Livina|Van Neste|1510-1573
+M244|Johannes|vandierendonck|1540-1583
+M245|Judoca|tanghe|1550-1619
+M247|Martinus|Denolf|1555-
+M248|Martina|delaere|1550-
+M250|Guillelmus|Delaere|1550-1611
+M251|Celina|Vandenbussche|1550-1627
+M253|Hubertus|Pype|1520-1575
+M254|Magdalena|Doornaert|-1560
+M257|Walterius|Acket|1520-1567
+M258|Margriet|Colpaert|1523-1563
+M260|Petrus|van denabeele|1555-
+M261|Petronilla|ven allemeersch|1580-1671
+M263|Martinus|Logghe|1532-1604
+M264|Pieryene|nayaert|1534-
+M268|Adriaen|Lamsins|1530-1568
+M269|Grietje|Van Coppenolle|1550-1586
+M271|Loys|Vereenooghe|-
+M277|Jacobus|Callewaert|1545-
+M279|Petrus Jacobus|Kesteloot|1570-1629
+M280|Judoca|Turremans|1569-1629
+M284|Guillelmus|coolen|1580-1643
+M285|Maria|de laere|1580-1648
+M288|Joannes|lievens|1525-
+M289|Paschasia|Vanleke|1540-1583
+M291|Joannes|Derycke|1560-1624
+M293|Jannes|claus|1570-1620
+M294|Catharina|Van mieghem|-
+M296|Ludovicus|Vande Weghe|1520-1545
+M298|Pieter|decock|1521-
+M299|Catharina|Van renterghem|1525-
+M301|Jan|Van Eeno|-
+M310|Jean|Van Haveskerke|-1638
+M311|Louise|Mestdaghx|-
+M313|Jacques|van Haveskerke|-
+M315|Adrienne|Luuckxx|-
+M317|Gabriel|Bultinck|1580-1625
+M318|Catharina|Pantin|1580-1615
+M328|Petrus|Debusschere L|-
+M334|Joannes|Verbeure|1580-1658
+N115|Oliverius|Roosebeke|-1647
+N117|Joannes|Traen|1623-1691
+N118|Maria Martina|Dejonck|1517-
+N120|Antonius|Cogghe|-
+N121|Judoca|Vandenbussche|-
+N123|Egidius|beyts|-1623
+N124|Maria|van Craymeersc h|-1625
+N126|Jacobus|Swanckaert|-1640
+N127|Maria|Livoye Pittem Tielt|-1633
+N142|Zegher|van hoonacker|1430-1486
+N143|NN|De Fraeye|1450-1525
+N145|Joos|de Brabandere|1478-1521
+N147|N.|De Heyghere|1450-1504
+N149|Bauduin|Scaec|1455-1495
+N150|Beatrice|Craeye|1455-1498
+N153|Nicasis|de Ketele|1437-1511
+N171|Jacobus|Devriese|1525-
+N172|Martina|van EEno|-
+N174|Simon|van Oost|-
+N178|Gilles|Pype|1550-1607
+N179|Margriete|bouwen|-
+N185|Hieronymus|de Caigny M|-
+N196|Jan|III de Jonckheere|1520-1565
+N197|Anna|van Lovene|1520-1558
+N199|Jacobus|vanden Heede|1510-1576
+N203|NN|Van Ryckeghem|1520-1570
+N204|Meresente||1514-1607
+N212|Arnoldus|Wittenheyns|1470-1510
+N214|Andries|Declerck|1460-1518
+N216|Anfreas|Goormachtigh|1485-
+N218|Antheunis|Storme|1500-1571
+N219|Adriana|Christiaens|1515-1570
+N221|Cornelius|Decnock|1520-
+N222|Petronella|Van Der Burch|1520-1568
+N224|Jacobus|Buuck|1510-1565
+N225|Joanna|De Heye|1510-1545
+N227|Loys|D'Hondt|1480-1518
+N228|Joanna|Verstichele|1475-1545
+N232|Willem|Delaere|1518-1571
+N233|Maria|Ampe|1520-1573
+N235|Simoen|Pype|1490-1519
+N241|Jooris|Lamsins|1490-1527
+N242|Joorinne|Vanderhulst|1505-1527
+N244|Eustachius|Van Coppenolle|1510-1562
+N245|Nane|Tanghe|-1562
+N253|Martinus|Turremans|1530-
+N260|Adrien|Luuckx|-1648
+N261|Mariex|van Steelant|-
+N263|Roland|Van Haveskerke|-
+N265|Eleonore|van Borssele|-1604
+N267|Jacobus|Bultinck|1550-1630
+N268|Barbara|van Meunickreede|1555-
+N270|Joannes|Pantin|1545-
+N271|Maria|Van Ryckeghem M|-
+O118|Rolandus|Traen|1590-1676
+O119|Anna|Heyns|1595-1636
+O141|Jan|van hoonacker|1370-1445
+O142|Adriana|vandenbroucke|1400-1436
+O145|Joos|de Brabandere|1452-1486
+O146|Arent|de Brabandere|1420-1484
+O147|Gilloote|Vandengheinste|1421-1490
+O149|Jan|Scaec|1452-1456
+O150|Kateline|de Ceuninck|1452-1456
+O152|Zoetkin|de Heyghere|1425-1455
+O154|Tristram|Craeye|1425-1455
+O156|Olivier|deketele|-
+O170|Wouter|Devriese|1495-1564
+O171|Cathelyne|dewulf|1500-
+O173|Ludovicus|Van Eeno|-
+O177|Hubrecht|Pipe|1520-1575
+O178|Magdalna|Doornaert|-
+O181|Stephanus|de Caigny|1499-1537
+O182|Joanna|Soenens|-
+O190|Jan|II Dejonckheere|1495-1526
+O192|Jan|Van Lovene|1490-1536
+O193|Antonia|orlemans|1490-
+O198|Gilles|vanden Heede|1490-1551
+O200|Maria|Van Den Bussche|1495-1549
+O202|Pieter|IV Van Ryckeghem|1495-1559
+O203|Janneke|Van Lansberghe|1495-
+O211|Petrus|Declerck|1435-1519
+O213|Adriaen|Storme|1470-
+O214|Elisabeth|hellebuyck|1475-1560
+O216|Joannes|Christiaens|1500-
+O217|Eugenia|Miny|1505-
+O219|Adrianus|Decnock|1490-
+O222|Joannes|Buuck|1480-
+O223|Joanna|De Heye|1485-
+O225|Vincentius|D'Hondt|1455-
+O231|Gilles|Delaere|1485-1531
+O232|Houbarys||1490-
+O241|Adriaen|lamsins|1453-1540
+O244|Simon|tanghe|1485-1555
+O245|Margaretha|Hermans|1490-1550
+O248|Martinus|Kesteloot|1540-1570
+O262|Jean|van Haveskerke|-1527
+O263|Jeanne|van Heulex|-
+O265|Adolphe|van Borssele|1527-
+O266|Levine|Serooskerke|1556-
+O268|Antonius|Bultinck n|-
+O269|Elisabeth|De brouckere|-
+O271|Victor|Van Meunickreede x N|-
+O272|Clara|Van Den Berghe|-
+O275|Jan|Pantin|1515-1569
+O283|Nicolaus|Tanghe|1455-
+P119|Bartholomeus|Traens|550-
+P120|Judoca|Verleij|1565-1627
+P122|Petrus|Heyns|1576-1636
+P146|Gillis|de brabandere|1390-
+P159|Oste|Craye|1400-1428
+P164|Wouter|devriese|1469-1440
+P165|Clara|devos|1465-
+P182|Jean|de Caigny|1468-1499
+P194|Jan|I deJonckheere|1465-1532
+P195|Catelyne|deJonckheere|1465-
+P197|Adriaen|van Lovene|1460-1503
+P198|Beatrice|de Backer|1460-
+P200|Loonis|ii vanden Heede|1470-1529
+P208|Willem|van ryckeghem|1470-1549
+P209|Amal|raywaert|1454-
+P211|Frans|van lansberghe|1470-
+P212|Margaretha|Vanderheyden|1475-
+P214|Lamsin|Declerck|1390-
+P216|Gasparus|hellebuyck|1440-1495
+P217|Jacoba|Traen|-
+P225|Jan|De Hondt|1428-1485
+P226|Nathalie|Geeraerts|-
+P231|Heyndrick|delaere|1460-1510
+P232|NN|Vandenhecke|1466-
+P240|Daneeel|de jonge Lamsins|1425-1479
+P244|Nicolaes|tanghe|-
+P248|Martinus|Kesteloot|1520-
+P276|Guislain|van Haveskerke|1482-1528
+P277|Catharina|Cats van Welle|1490-1522
+P279|Roland|van Heule|-
+P280|Jeanne|de Bailleul|-
+P282|Lucas|Bultinck|1465-1494
+P283|Anna|de Mil|1470-1494
+P285|Guillaume|de Brouckere|-
+P286|Jeanne|Maes|-
+P288|Peter|Van Den Berghe|-
+P290|Pieter|Pantin|1465-
+P291|Catharina|van ryckeghem|1490-1525
+Q120|Joannes|Traens|1507-1558
+Q121|Livina|Van Neste|1510-1573
+Q123|Guillelmus|Heyns|1546-
+Q124|Petronella|Van Pachtenbeke|1551-1653
+Q140|Jan|Van Hoonacker|1345-1402

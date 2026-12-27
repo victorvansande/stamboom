@@ -1,0 +1,2174 @@
+[
+{
+"kind": "C207",
+"nr": 4,
+"f": "D204",
+"m": "D205",
+"kinderen": [
+{
+"v": "Adolphus",
+"d": "09-04-1863",
+"j": 1863,
+"pl": "Ruddervoorde",
+"nr": "68",
+"soort": "geboorteakte",
+"lijn": true
+},
+{
+"v": "Gustavus",
+"d": "11-03-1865",
+"j": 1865,
+"pl": "Ruddervoorde",
+"nr": "58",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Emma",
+"d": "20-10-1866",
+"j": 1866,
+"pl": "Ruddervoorde",
+"nr": "256",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Alphonse",
+"d": "18-06-1868",
+"j": 1868,
+"pl": "Ruddervoorde",
+"nr": "182",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Rosalie",
+"d": "12-04-1870",
+"j": 1870,
+"pl": "Ruddervoorde",
+"nr": "108",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Mathilde",
+"d": "13-04-1872",
+"j": 1872,
+"pl": "Ruddervoorde",
+"nr": "86",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Henricus",
+"d": "11-08-1874",
+"j": 1874,
+"pl": "Ruddervoorde",
+"nr": "174",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Marie",
+"d": "07-06-1876",
+"j": 1876,
+"pl": "Ruddervoorde",
+"nr": "126",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Sn",
+"d": "30-04-1878",
+"j": 1878,
+"pl": "Ruddervoorde",
+"nr": "103",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Octavie",
+"d": "10-08-1881",
+"j": 1881,
+"pl": "Ruddervoorde",
+"nr": "179",
+"soort": "geboorteakte",
+"lijn": false
+}
+]
+},
+{
+"kind": "C208",
+"nr": 5,
+"f": "D209",
+"m": "D210",
+"kinderen": [
+{
+"v": "Augustus",
+"d": "24-05-1850",
+"j": 1850,
+"pl": "Ruddervoorde",
+"nr": "85",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Henricus",
+"d": "22-07-1852",
+"j": 1852,
+"pl": "Ruddervoorde",
+"nr": "136",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Emerentia",
+"d": "26-12-1855",
+"j": 1855,
+"pl": "Ruddervoorde",
+"nr": "244",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Edmondus",
+"d": "10-12-1858",
+"j": 1858,
+"pl": "Ruddervoorde",
+"nr": "223",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Gustavus",
+"d": "26-02-1860",
+"j": 1860,
+"pl": "Ruddervoorde",
+"nr": "26",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Silvia",
+"d": "16-03-1863",
+"j": 1863,
+"pl": "Ruddervoorde",
+"nr": "50",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Eugenia",
+"d": "19-06-1865",
+"j": 1865,
+"pl": "Ruddervoorde",
+"nr": "125",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Octavia",
+"d": "15-12-1867",
+"j": 1867,
+"pl": "Ruddervoorde",
+"nr": "267",
+"soort": "geboorteakte",
+"lijn": true
+}
+]
+},
+{
+"kind": "D204",
+"nr": 8,
+"f": "E203",
+"m": "E204",
+"kinderen": [
+{
+"v": "Bernardus",
+"d": "18-04-1833",
+"j": 1833,
+"pl": "Ruddervoorde",
+"nr": "77",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Isedorius",
+"d": "30-08-1834",
+"j": 1834,
+"pl": "Ruddervoorde",
+"nr": "150",
+"soort": "geboorteakte",
+"lijn": true
+},
+{
+"v": "Joannes",
+"d": "05-07-1836",
+"j": 1836,
+"pl": "Ruddervoorde",
+"nr": "126",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Augustus",
+"d": "19-01-1838",
+"j": 1838,
+"pl": "Ruddervoorde",
+"nr": "6",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Franciscus",
+"d": "21-12-1839",
+"j": 1839,
+"pl": "Ruddervoorde",
+"nr": "271",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Rosalia",
+"d": "08-04-1843",
+"j": 1843,
+"pl": "Ruddervoorde",
+"nr": "63",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Eugenia",
+"d": "22-05-1846",
+"j": 1846,
+"pl": "Ruddervoorde",
+"nr": "109",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Petrus",
+"d": "01-03-1851",
+"j": 1851,
+"pl": "Ruddervoorde",
+"nr": "38",
+"soort": "geboorteakte",
+"lijn": false
+}
+]
+},
+{
+"kind": "D205",
+"nr": 9,
+"f": "E206",
+"m": "E207",
+"kinderen": [
+{
+"v": "Coleta",
+"d": "18-05-1835",
+"j": 1835,
+"pl": "Ruddervoorde",
+"nr": "106",
+"soort": "geboorteakte",
+"lijn": true
+},
+{
+"v": "Anna",
+"d": "23-05-1837",
+"j": 1837,
+"pl": "Ruddervoorde",
+"nr": "112",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Carolus",
+"d": "23-08-1839",
+"j": 1839,
+"pl": "Ruddervoorde",
+"nr": "191",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Petrus",
+"d": "11-11-1840",
+"j": 1840,
+"pl": "Ruddervoorde",
+"nr": "207",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Mathildis",
+"d": "22-03-1843",
+"j": 1843,
+"pl": "Ruddervoorde",
+"nr": "46",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Barbara",
+"d": "25-05-1845",
+"j": 1845,
+"pl": "Ruddervoorde",
+"nr": "108",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Philomena",
+"d": "07-04-1848",
+"j": 1848,
+"pl": "Ruddervoorde",
+"nr": "65",
+"soort": "geboorteakte",
+"lijn": false
+}
+]
+},
+{
+"kind": "D209",
+"nr": 10,
+"f": "E210",
+"m": "E211",
+"kinderen": [
+{
+"v": "Amelia",
+"d": "13-03-1822",
+"j": 1822,
+"pl": "Ruddervoorde",
+"nr": "34",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Isabella",
+"d": "30-11-1823",
+"j": 1823,
+"pl": "Ruddervoorde",
+"nr": "219",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Ludovicus",
+"d": "23-10-1825",
+"j": 1825,
+"pl": "Ruddervoorde",
+"nr": "190",
+"soort": "geboorteakte",
+"lijn": true
+},
+{
+"v": "Seraphina",
+"d": "31-07-1827",
+"j": 1827,
+"pl": "Ruddervoorde",
+"nr": "148",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Barbara",
+"d": "04-11-1829",
+"j": 1829,
+"pl": "Ruddervoorde",
+"nr": "202",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Melania",
+"d": "11-12-1831",
+"j": 1831,
+"pl": "Ruddervoorde",
+"nr": "174",
+"soort": "geboorteakte",
+"lijn": false
+}
+]
+},
+{
+"kind": "D210",
+"nr": 11,
+"f": "E213",
+"m": "E214",
+"kinderen": [
+{
+"v": "Rosalie",
+"d": "20-07-1825",
+"j": 1825,
+"pl": "Oostkamp",
+"nr": "150",
+"soort": "geboorteakte",
+"lijn": true
+},
+{
+"v": "Carolus Ludovicus",
+"d": "24-02-1827",
+"j": 1827,
+"pl": "Oostkamp",
+"nr": "24",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Amelia",
+"d": "10-10-1828",
+"j": 1828,
+"pl": "Oostkamp",
+"nr": "200",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Sophia Frederica",
+"d": "27-04-1831",
+"j": 1831,
+"pl": "Oostkamp",
+"nr": "88",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Joannes Baptiste",
+"d": "16-11-1833",
+"j": 1833,
+"pl": "Oostkamp",
+"nr": "204",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Leopoldus Franciscus",
+"d": "23-08-1836",
+"j": 1836,
+"pl": "Oostkamp",
+"nr": "182",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Natalia",
+"d": "31-07-1839",
+"j": 1839,
+"pl": "Oostkamp",
+"nr": "176",
+"soort": "geboorteakte",
+"lijn": false
+}
+]
+},
+{
+"kind": "E203",
+"nr": 16,
+"f": "F190",
+"m": "F191",
+"kinderen": [
+{
+"v": "Isabella",
+"d": "07-09-1800",
+"j": 1800,
+"pl": "Ruddervoorde",
+"nr": "45",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Amand",
+"d": "26-02-1803",
+"j": 1803,
+"pl": "Ruddervoorde",
+"nr": "15",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Therese",
+"d": "14-12-1803",
+"j": 1803,
+"pl": "Ruddervoorde",
+"nr": "78",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Louise",
+"d": "01-02-1815",
+"j": 1815,
+"pl": "Ruddervoorde",
+"nr": "7",
+"soort": "geboorteakte",
+"lijn": false
+}
+]
+},
+{
+"kind": "E204",
+"nr": 17,
+"f": "F201",
+"m": "F202",
+"kinderen": [
+{
+"v": "Maria Theresia",
+"d": "12-08-1799",
+"j": 1799,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Henriette Francoise",
+"d": "25-12-1800",
+"j": 1800,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Jeanne Catherine",
+"d": "25-01-1803",
+"j": 1803,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "geboorteakte",
+"lijn": true
+},
+{
+"v": "Bernard",
+"d": "28-03-1810",
+"j": 1810,
+"pl": "Sint-Kruis",
+"nr": "30",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Isabelle Therese",
+"d": "01-03-1813",
+"j": 1813,
+"pl": "Sint-Kruis",
+"nr": "17",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Pierre Jacques",
+"d": "14-02-1815",
+"j": 1815,
+"pl": "Sint-Kruis",
+"nr": "14",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Joseph",
+"d": "19-09-1817",
+"j": 1817,
+"pl": "Sint-Kruis",
+"nr": "67",
+"soort": "geboorteakte",
+"lijn": false
+}
+]
+},
+{
+"kind": "E206",
+"nr": 18,
+"f": "F204",
+"m": "F205",
+"kinderen": [
+{
+"v": "Barbara",
+"d": "17-03-1798",
+"j": 1798,
+"pl": "Ruddervoorde",
+"nr": "27",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Jean",
+"d": "15-07-1799",
+"j": 1799,
+"pl": "Ruddervoorde",
+"nr": "53",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Louis",
+"d": "21-12-1800",
+"j": 1800,
+"pl": "Ruddervoorde",
+"nr": "69",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Francoize",
+"d": "16-03-1803",
+"j": 1803,
+"pl": "Ruddervoorde",
+"nr": "19",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Louis",
+"d": "25-01-1805",
+"j": 1805,
+"pl": "Ruddervoorde",
+"nr": "5",
+"soort": "geboorteakte",
+"lijn": true
+}
+]
+},
+{
+"kind": "E207",
+"nr": 19,
+"f": "F207",
+"m": "F208",
+"kinderen": [
+{
+"v": "Charles",
+"d": "11-09-1802",
+"j": 1802,
+"pl": "Wingene",
+"nr": "",
+"soort": "geboorteakte",
+"lijn": false
+}
+]
+},
+{
+"kind": "E210",
+"nr": 20,
+"f": "F212",
+"m": "F213",
+"kinderen": [
+{
+"v": "Francisca",
+"d": "27-01-1794",
+"j": 1794,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Anna",
+"d": "20-02-1796",
+"j": 1796,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Franciscus",
+"d": "26-01-1798",
+"j": 1798,
+"pl": "Ruddervoorde",
+"nr": "9",
+"soort": "geboorteakte",
+"lijn": true
+}
+]
+},
+{
+"kind": "E211",
+"nr": 21,
+"f": "F215",
+"m": "F216",
+"kinderen": [
+{
+"v": "Francoise",
+"d": "23-10-1799",
+"j": 1799,
+"pl": "Ruddervoorde",
+"nr": "77",
+"soort": "geboorteakte",
+"lijn": false
+}
+]
+},
+{
+"kind": "E213",
+"nr": 22,
+"f": "F218",
+"m": "F219",
+"kinderen": [
+{
+"v": "Bernard",
+"d": "08-04-1800",
+"j": 1800,
+"pl": "Oostkamp",
+"nr": "",
+"soort": "geboorteakte",
+"lijn": false
+}
+]
+},
+{
+"kind": "F191",
+"nr": 33,
+"f": "G185",
+"m": "G186",
+"kinderen": [
+{
+"v": "Joanna",
+"d": "12-01-1767",
+"j": 1767,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus",
+"d": "08-12-1768",
+"j": 1768,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Josephus",
+"d": "22-01-1771",
+"j": 1771,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "F204",
+"nr": 36,
+"f": "G204",
+"m": "G205",
+"kinderen": [
+{
+"v": "Anna",
+"d": "24-09-1764",
+"j": 1764,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Franciscus",
+"d": "12-01-1766",
+"j": 1766,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Augustinus",
+"d": "12-01-1768",
+"j": 1768,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jan Jacobus",
+"d": "30-12-1769",
+"j": 1769,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Emanuel",
+"d": "26-06-1770",
+"j": 1770,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Francisca",
+"d": "10-03-1772",
+"j": 1772,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Monica",
+"d": "02-08-1774",
+"j": 1774,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Regina",
+"d": "27-02-1776",
+"j": 1776,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Victoria",
+"d": "05-03-1777",
+"j": 1777,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "F212",
+"nr": 40,
+"f": "N06",
+"m": "N07",
+"kinderen": [
+{
+"v": "Judoca",
+"d": "15-05-1764",
+"j": 1764,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus",
+"d": "27-02-1766",
+"j": 1766,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": true
+}
+]
+},
+{
+"kind": "F213",
+"nr": 41,
+"f": "G217",
+"m": "G218",
+"kinderen": [
+{
+"v": "Victoria",
+"d": "07-06-1759",
+"j": 1759,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Isabella",
+"d": "07-06-1759",
+"j": 1759,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joanna Theresia",
+"d": "08-09-1760",
+"j": 1760,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Josephus",
+"d": "23-10-1766",
+"j": 1766,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Anna",
+"d": "25-12-1769",
+"j": 1769,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Brigitta",
+"d": "25-01-1773",
+"j": 1773,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": true
+}
+]
+},
+{
+"kind": "F216",
+"nr": 43,
+"f": "G223",
+"m": "G224",
+"kinderen": [
+{
+"v": "Barbara",
+"d": "29-08-1777",
+"j": 1777,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Veronica",
+"d": "06-12-1779",
+"j": 1779,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Melanie",
+"d": "06-02-1804",
+"j": 1804,
+"pl": "Wakken",
+"nr": "20",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Ide",
+"d": "18-11-1806",
+"j": 1806,
+"pl": "Wakken",
+"nr": "132",
+"soort": "geboorteakte",
+"lijn": false
+},
+{
+"v": "Louis",
+"d": "19-04-1810",
+"j": 1810,
+"pl": "Wakken",
+"nr": "44",
+"soort": "geboorteakte",
+"lijn": false
+}
+]
+},
+{
+"kind": "F219",
+"nr": 45,
+"f": "G226",
+"m": "G227",
+"kinderen": [
+{
+"v": "Joannes Baptista",
+"d": "03-04-1762",
+"j": 1762,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Barbara",
+"d": "13-01-1765",
+"j": 1765,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Petrus",
+"d": "20-03-1770",
+"j": 1770,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria",
+"d": "30-10-1772",
+"j": 1772,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Albertus",
+"d": "24-10-1776",
+"j": 1776,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Augustinus",
+"d": "05-01-1781",
+"j": 1781,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Francisca",
+"d": "13-04-1784",
+"j": 1784,
+"pl": "Waardamme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "F222",
+"nr": 47,
+"f": "G229",
+"m": "G230",
+"kinderen": [
+{
+"v": "Josephus",
+"d": "19-12-1762",
+"j": 1762,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria Joanna",
+"d": "15-08-1764",
+"j": 1764,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Anna Theresia",
+"d": "27-05-1766",
+"j": 1766,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jan",
+"d": "07-03-1768",
+"j": 1768,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus Josephus",
+"d": "28-06-1769",
+"j": 1769,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "G182",
+"nr": 64,
+"f": "J101",
+"m": "J102",
+"kinderen": [
+{
+"v": "Franciscus",
+"d": "11-03-1698",
+"j": 1698,
+"pl": "Ruiselede / Onze-Lieve-Vrouw",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus Josephus",
+"d": "04-04-1702",
+"j": 1702,
+"pl": "Ruiselede / Onze-Lieve-Vrouw",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria Theresia",
+"d": "20-12-1706",
+"j": 1706,
+"pl": "Ruiselede / Onze-Lieve-Vrouw",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Benedictus Gaspar",
+"d": "10-04-1711",
+"j": 1711,
+"pl": "Ruiselede / Onze-Lieve-Vrouw",
+"nr": "",
+"soort": "doop",
+"lijn": true
+}
+]
+},
+{
+"kind": "G185",
+"nr": 66,
+"f": "J111",
+"m": "J112",
+"kinderen": [
+{
+"v": "Pieter Jan",
+"d": "09-01-1735",
+"j": 1735,
+"pl": "Egem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joanna Theresia",
+"d": "15-02-1737",
+"j": 1737,
+"pl": "Egem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joseph",
+"d": "22-03-1738",
+"j": 1738,
+"pl": "Egem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "G186",
+"nr": 67,
+"f": "H143",
+"m": "H144",
+"kinderen": [
+{
+"v": "Jan",
+"d": "12-03-1734",
+"j": 1734,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Barbara",
+"d": "13-11-1735",
+"j": 1735,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jacoba",
+"d": "26-07-1739",
+"j": 1739,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Isabella",
+"d": "07-03-1742",
+"j": 1742,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joanna",
+"d": "04-04-1744",
+"j": 1744,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Helena",
+"d": "24-03-1746",
+"j": 1746,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "F197",
+"nr": 70,
+"f": "N02",
+"m": "N03",
+"kinderen": [
+{
+"v": "Joannes",
+"d": "15-01-1699",
+"j": 1699,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Martina",
+"d": "08-02-1701",
+"j": 1701,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Judoca",
+"d": "18-03-1704",
+"j": 1704,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joannes",
+"d": "23-11-1706",
+"j": 1706,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Martina",
+"d": "28-03-1708",
+"j": 1708,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joanna",
+"d": "06-10-1709",
+"j": 1709,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Josephus",
+"d": "31-10-1712",
+"j": 1712,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "G204",
+"nr": 72,
+"f": "H155",
+"m": "H156",
+"kinderen": [
+{
+"v": "N.n.",
+"d": "06-09-1732",
+"j": 1732,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus Josephus",
+"d": "06-09-1732",
+"j": 1732,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus",
+"d": "04-11-1733",
+"j": 1733,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Pantaleon",
+"d": "22-02-1737",
+"j": 1737,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Josephus",
+"d": "13-10-1739",
+"j": 1739,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria Joanna",
+"d": "03-04-1743",
+"j": 1743,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "G217",
+"nr": 82,
+"f": "H232",
+"m": "H233",
+"kinderen": [
+{
+"v": "Jan Baptiste",
+"d": "18-11-1723",
+"j": 1723,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Ambrosius",
+"d": "27-10-1725",
+"j": 1725,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Barbara",
+"d": "23-03-1728",
+"j": 1728,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petronilla",
+"d": "13-09-1729",
+"j": 1729,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus Jacobus",
+"d": "11-11-1732",
+"j": 1732,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jacoba",
+"d": "05-09-1735",
+"j": 1735,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Philipus",
+"d": "01-10-1739",
+"j": 1739,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "G218",
+"nr": 83,
+"f": "N08",
+"m": "N09",
+"kinderen": [
+{
+"v": "Josephus",
+"d": "24-01-1740",
+"j": 1740,
+"pl": "Beernem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "G224",
+"nr": 87,
+"f": "Y01",
+"m": "Y02",
+"kinderen": [
+{
+"v": "Jan Baptiste",
+"d": "07-01-1749",
+"j": 1749,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jacobus",
+"d": "20-08-1750",
+"j": 1750,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Josephus",
+"d": "29-09-1753",
+"j": 1753,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Anna Maria",
+"d": "21-02-1757",
+"j": 1757,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria",
+"d": "03-06-1759",
+"j": 1759,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "G226",
+"nr": 90,
+"f": "Y03",
+"m": "Y04",
+"kinderen": [
+{
+"v": "Joanna",
+"d": "11-06-1728",
+"j": 1728,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joanna",
+"d": "18-06-1730",
+"j": 1730,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Alexander",
+"d": "05-01-1733",
+"j": 1733,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": true
+}
+]
+},
+{
+"kind": "G227",
+"nr": 91,
+"f": "H249",
+"m": "H250",
+"kinderen": [
+{
+"v": "Jan Baptiste",
+"d": "13-05-1718",
+"j": 1718,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Anna",
+"d": "24-10-1720",
+"j": 1720,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria",
+"d": "05-04-1722",
+"j": 1722,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joanna",
+"d": "01-02-1725",
+"j": 1725,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Guilmus",
+"d": "22-01-1728",
+"j": 1728,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Anna Francisca",
+"d": "13-01-1730",
+"j": 1730,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Josephus",
+"d": "12-09-1731",
+"j": 1731,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Isabella",
+"d": "13-12-1734",
+"j": 1734,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jacoba",
+"d": "21-08-1737",
+"j": 1737,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petronilla",
+"d": "20-01-1741",
+"j": 1741,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": true
+}
+]
+},
+{
+"kind": "J101",
+"nr": 128,
+"f": "K99",
+"m": "K100",
+"kinderen": [
+{
+"v": "Franciscus",
+"d": "01-10-1654",
+"j": 1654,
+"pl": "Ruiselede / Onze-Lieve-Vrouw",
+"nr": "",
+"soort": "doop",
+"lijn": true
+}
+]
+},
+{
+"kind": "J102",
+"nr": 129,
+"f": "K103",
+"m": "K104",
+"kinderen": [
+{
+"v": "Guillielmus",
+"d": "15-12-1657",
+"j": 1657,
+"pl": "Ruiselede / Onze-Lieve-Vrouw",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus",
+"d": "23-04-1660",
+"j": 1660,
+"pl": "Ruiselede / Onze-Lieve-Vrouw",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joannes",
+"d": "29-04-1663",
+"j": 1663,
+"pl": "Ruiselede / Onze-Lieve-Vrouw",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "N02",
+"nr": 140,
+"f": "H137",
+"m": "H138",
+"kinderen": [
+{
+"v": "Dionisius",
+"d": "09-01-1661",
+"j": 1661,
+"pl": "Beveren-aan-de-Leie",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Judoca",
+"d": "27-05-1668",
+"j": 1668,
+"pl": "Deerlijk",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria",
+"d": "20-03-1670",
+"j": 1670,
+"pl": "Deerlijk",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus",
+"d": "20-04-1675",
+"j": 1675,
+"pl": "Deerlijk",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petronella",
+"d": "03-11-1677",
+"j": 1677,
+"pl": "Deerlijk",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "H229",
+"nr": 162,
+"f": "I228",
+"m": "I229",
+"kinderen": [
+{
+"v": "Egidius",
+"d": "16-05-1681",
+"j": 1681,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Godeliva",
+"d": "02-03-1683",
+"j": 1683,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Godeliva",
+"d": "04-04-1685",
+"j": 1685,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Nicolaus",
+"d": "13-07-1688",
+"j": 1688,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "H233",
+"nr": 165,
+"f": "I234",
+"m": "I235",
+"kinderen": [
+{
+"v": "Godeliva",
+"d": "03-04-1694",
+"j": 1694,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Adrianus",
+"d": "04-10-1695",
+"j": 1695,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jacoba",
+"d": "17-11-1697",
+"j": 1697,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": true
+}
+]
+},
+{
+"kind": "K115",
+"nr": 265,
+"f": "L121",
+"m": "L122",
+"kinderen": [
+{
+"v": "Judocus",
+"d": "12-08-1658",
+"j": 1658,
+"pl": "Egem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus",
+"d": "19-02-1662",
+"j": 1662,
+"pl": "Egem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jacoba",
+"d": "17-09-1667",
+"j": 1667,
+"pl": "Egem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "H137",
+"nr": 280,
+"f": "I140",
+"m": "I141",
+"kinderen": [
+{
+"v": "Joanna",
+"d": "23-04-1634",
+"j": 1634,
+"pl": "Beveren-aan-de-Leie",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Christianus",
+"d": "08-12-1636",
+"j": 1636,
+"pl": "Beveren-aan-de-Leie",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Anna",
+"d": "19-11-1639",
+"j": 1639,
+"pl": "Beveren-aan-de-Leie",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Daniel",
+"d": "18-09-1642",
+"j": 1642,
+"pl": "Beveren-aan-de-Leie",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "I231",
+"nr": 328,
+"f": "J225",
+"m": "J226",
+"kinderen": [
+{
+"v": "Joannes",
+"d": "18-03-1665",
+"j": 1665,
+"pl": "Aartrijke",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Paulus",
+"d": "03-02-1667",
+"j": 1667,
+"pl": "Zedelgem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Martinus",
+"d": "28-03-1669",
+"j": 1669,
+"pl": "Zedelgem",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Jacobus",
+"d": "11-12-1671",
+"j": 1671,
+"pl": "Zedelgem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Nicolaus",
+"d": "19-12-1673",
+"j": 1673,
+"pl": "Zedelgem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Anna",
+"d": "19-12-1673",
+"j": 1673,
+"pl": "Zedelgem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Cecilia",
+"d": "10-06-1680",
+"j": 1680,
+"pl": "Zedelgem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria",
+"d": "20-09-1685",
+"j": 1685,
+"pl": "Zedelgem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "I255",
+"nr": 346,
+"f": "J248",
+"m": "J249",
+"kinderen": [
+{
+"v": "Gerardus",
+"d": "19-03-1667",
+"j": 1667,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jacoba",
+"d": "07-10-1668",
+"j": 1668,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Franciscus",
+"d": "15-05-1670",
+"j": 1670,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Adrianus",
+"d": "02-02-1673",
+"j": 1673,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Carolus",
+"d": "21-04-1675",
+"j": 1675,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "I259",
+"nr": 367,
+"f": "J254",
+"m": "J255",
+"kinderen": [
+{
+"v": "Anna",
+"d": "01-11-1654",
+"j": 1654,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Cornelia",
+"d": "08-09-1657",
+"j": 1657,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Cornelia",
+"d": "12-08-1659",
+"j": 1659,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Antonius",
+"d": "04-09-1662",
+"j": 1662,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Arnordus",
+"d": "06-07-1666",
+"j": 1666,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "J254",
+"nr": 734,
+"f": "K255",
+"m": "K256",
+"kinderen": [
+{
+"v": "Marija",
+"d": "20-12-1619",
+"j": 1619,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joannes",
+"d": "01-01-1626",
+"j": 1626,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Adrianus",
+"d": "12-02-1629",
+"j": 1629,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "J280",
+"nr": 766,
+"f": "K319",
+"m": "K320",
+"kinderen": [
+{
+"v": "Joanna",
+"d": "07-04-1629",
+"j": 1629,
+"pl": "Koolskamp",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jacoba",
+"d": "09-09-1630",
+"j": 1630,
+"pl": "Koolskamp",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joos",
+"d": "17-04-1634",
+"j": 1634,
+"pl": "Koolskamp",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+}
+]

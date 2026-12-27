@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+__dirname+'/rapport.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('.b')].map((s,i)=>{const r=s.getBoundingClientRect();let m=0;s.querySelectorAll(':scope>*:not(.vt)').forEach(e=>m=Math.max(m,e.getBoundingClientRect().bottom-r.top));return (i+1)+': '+Math.round(m/3.78)+' mm van 281'}).join(' | ')));
+await p.pdf({path:process.argv[2],format:'A4',printBackground:true,preferCSSPageSize:true,tagged:true});await b.close()})();

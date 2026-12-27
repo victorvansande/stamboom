@@ -1,0 +1,284 @@
+B206 Maria|Bosmans
+D205 Coleta|Van de Walle
+D209 Ludovicus|Dumolin
+E206 Ludovicus|Vande Walle
+E211 Francisca|Steyaert
+E213 Franciscus|Neutens
+D210 Rosalia|Neutens
+E214 Coleta|Vande Woestyne
+F201 Jacobus|Verheecke
+F204 Franciscus Ludovicus|Vande Walle
+F207 Jacobus Franciscus|Brouckaert
+F208 Isabella Clara|Van Ryckeghem
+F212 Pieter Josephus|Dumolein
+F216 Barbara|De Volder
+F218 Petrus Johannes|Neutens
+F221 Petrus Ludovicus|Vande Woestyne
+G189 Maria|Dehaese
+G194 Petrus|Berton
+G195 Judoca|Elegeer
+G207 Petrus Jacobus|Debaene
+G213 Joannes Baptista|Van Ryckeghem
+G221 Maria Joanna|Van Dierendonck
+G217 Joannes Baptista|Willems
+G218 Joanna Theresia|Van Acker
+G230 Maria Anna|Van Dooren
+H137 Christianus|Berton
+H156 Agatha|De Baecke
+H159 Jacoba|De Vriese
+H162 Judoca|Vercruyce
+H164 Joannes Baptista|Van Ryckeghem
+H226 Aegidius|Dumolein
+H227 Jacoba|Schoovaere
+H235 Adrianus|Van Acker
+H236 Petronella|De Gruytere
+H245 Joanna Maria|Puype
+H247 Alexandre|Verhelst
+H253 Joanna Theresia|Van Eenoo
+H256 Petrus Antonius|Van Dooren
+H257 Maria Catharina|Van Neste
+I132 Paulina|De Vroe
+I134 Judocus|Vervisch
+I138 Guillelma|De Roo
+I143 Judocus (Simon)|Van Hoonacker
+I154 Joannes|Vande Walle
+I158 Anna|Vanden Bussche
+I163 Paulus|De Vriese
+I164 Petronella|Van Poucke
+I166 Rochus|Vercruyce
+I170 Chrysostomus|Verhille
+I174 Judoca|Bellaire
+I176 Ludovicus|De Rycke
+I177 Anna Maria|De Vroede
+I179 Michael|Van Dadiseele
+I222 Aegidius|Dumolein
+I235 Judoca|De Kokere
+I238 Andriesijne|Schatteman
+I240 Gaspar|De Gruytere
+I247 Isabella|De Nolf
+I250 Catharina|Vande Vijvere
+I255 Adrianus|Puype
+I261 Egidius|Lampsens
+I262 Maria|Vanden Bussche
+I264 Petrus|Van Eenoo
+I267 Judocus|Van Doorne
+I268 Elisabeth|Versickel
+J107 Aldegundis|D'Hooghe
+J133 Vincentius|Reese
+J136 Judocus|De Vroe
+J137 Magdalena|Vanden Bussche
+J144 Jacobus|Van Hoonacker
+J145 Christina|De Brabandere
+J148 Catharina|Blomme
+J150 Michael|Van Simaey
+J151 Francisca|Luucx
+J160 Judoca (Joanna)|Van Houtte
+J163 Lieven|Vanden Bussche
+J171 Petrus|Verhille
+J172 Maria|Driesens
+J177 Petrus Josephus|Van Ryckeghem
+J178 Maria|De Caigny
+J180 Guillelmus|Van Dadiseele
+J181 Joanna|Neyts
+J184 Emerentiana|Scheurs
+J217 Maria|Inghelbeen
+J219 Nicolaus|Taveirne
+J223 Martina|Mussche
+J229 Magdalena|Callenberghe
+J231 Balduinus|De Gruytere
+J237 Josina|De Sutter
+J242 Joannes|De Nolf
+J243 Joanna (Anna)|Willaert
+J246 Petronella|Mestdagh
+J248 Andreas|Puype
+J249 Maria|Vande Walle
+J252 Catharina|Van Aelemeersch
+J265 Maria|De Rycke
+J268 Petrus|Van Eenoo
+J269 Anna|Verheyle
+J275 Petronilla|D'Hooghe
+J278 Elisabeth|D'Hulst
+J280 Joachim|Verbeure
+K100 Guillielma|Houtteman
+K103 Joannes|De Grave
+K111 Joannes|D'Hooghe
+K136 Tanneken|Vanden Bussche
+K145 Henricus|Van Hoonacker
+K146 Catharina|Van Oosthuyse
+K149 (onbekend)|Lauwers
+K151 Marcus|Vanden Bulcke
+K152 Joanna|De Ketele
+K154 Judocus|Luucx
+K162 Egidia|Pieters
+K164 Olivier|Van Houtte
+K167 Guillaume|De Baecke
+K168 Anna|Van Roosebeke
+K170 Livinus|Vanden Bussche
+K173 Gislenus|Tijtgat
+K180 Judoca|De Vriese
+K186 Maria|Wiboau
+K194 Pieter|Van Ryckeghem
+K197 Guillelmus|De Caigny
+K201 Christophorus|Neyts
+K211 Maria|Webers
+K213 Joannes|Inghelbeen
+K217 Petronella|Wittenheyns
+K227 Franciscus|Callenberghe
+K230 Joris|D'Hondt
+K231 Janne|Bernaert
+K233 Cornelius|Van Dierendonck
+K234 Maria|De Baene
+K236 Maria|Van Roosebeke
+K241 Guillelmus|De Nolf
+K242 Elisabeth|Goddyn
+K249 Carolus|Puype
+K252 Judocus|De Volder
+K258 Jacobus|Van Aelemeersch
+K259 Elisabeth|De Dryver
+K275 Josina|Lampsens
+K289 Egidius|Vanden Eeckhoutte
+K292 Petrus|Vanden Bussche
+K295 Judicus|De Rycke
+K299 Petrus|Van Eenoo
+K300 Maria|Callewaert
+K302 Livinus|Verheyle
+K303 Jacobina|Wibau
+K305 Rogerius|Merveille
+K306 Maria|Vander Moere
+K309 Sophia|Bultinck
+K316 Jacobus|D'Hulst
+K317 Jacoba|Vanden Berghe
+K319 Petrus|Verbeure
+K323 Petronella|De Roo
+L102 Petronella|De Rinck
+L105 Petrus|Van Daele
+L108 Jacobus|Vande Walle
+L112 Joannes|D'Hooghe
+L116 Judoca (Joanna)|Wielemaecker
+L146 Mathias|Van Hoonacker
+L147 (onbekend)|Van Nieuwenhuuse
+L150 Christine|De Coninc
+L152 Thomas|Vanden Bulcke
+L153 Cathelyne Jacoba|Vanden Berghe
+L160 Josina|De Jaeghere
+L163 Catharina|Vanden Bossche
+L169 Judoca|Snauwaert
+L173 Catharina|Van Daele
+L174 Judocus|De Vriese
+L177 Franciscus|De Vriese
+L191 (onbekend)|Verstraete
+L193 Jacobus|Lamsins
+L194 Judoca|De Laere
+L221 Jacobus|Wittenheyns
+L222 Maria|Goormachtigh
+L224 Judocus|Meulemeester
+L225 (onbekend)|Blanckaert
+L239 Anna|De Knock
+L244 Pauline|Traen
+L251 Oliverius|De Nolf
+L252 Maria|De Laere
+L254 Gilles|Puype
+L259 Nicolas|De Dryver
+L261 Martinus|Logghe
+L267 Jooris|Lampsens
+L269 Willem|Lampsens
+L291 Judocus|Vande Weghe
+L292 Judoca|Lamsins
+L296 Antonius|De Rycke
+L299 Petrus Livinus|Vande Weghe
+L300 Petronella|De Cock
+L302 Petrus|Van Eenoo
+L305 Petrus|Vander Moere
+L308 Louis|Van Haveskercke
+L309 Livina|Van Haveskercke
+L315 Jacobus|Bultinck
+L319 Joanna|De Busschere
+M105 Judoca|Van Neyrinck
+M107 Macharius|Van Hecke
+M108 Petronella|Van Craynest
+M122 Antheunis|Cogghe
+M151 Joos|Vanden Bulcke
+M154 Christianus|De Ketele
+M164 Martina|Verdinier
+M173 Pieter|De Vriese
+M178 Joanna|Puype
+M187 Bartholomeus|Traen
+M191 Marguerite|Le Clercq
+M193 Marinus|Lamsins
+M196 Jan IV|De Jonckheere
+M197 Katelijne|Vanden Heede
+M199 (onbekend)|Verstraete
+M227 Ludovica|De Clerck
+M231 Gaspar|Storme
+M234 Adrianus|De Knock
+M235 Catharina|Buuck
+M237 Egidius|D'Hondt
+M238 Jacoba|De Bake
+M244 Johannes|Van Dierendonck
+M247 Martinus|De Nolf
+M248 Martina|De Laere
+M250 Guillelmus|De Laere
+M251 Celina|Vanden Bussche
+M253 Hubertus|Puype
+M260 Petrus|Vanden Abeele
+M261 Petronilla|Van Aelemeersch
+M289 Paschasia|Van Leke
+M291 Joannes|De Rycke
+M298 Pieter|De Cock
+M301 Jan|Van Eenoo
+M310 Jean|Van Haveskercke
+M313 Jacques|Van Haveskercke
+M328 Petrus|De Busschere
+N115 Oliverius|Van Roosebeke
+N118 Maria Martina|De Jonck
+N121 Judoca|Vanden Bussche
+N143 (onbekend)|De Fraeye
+N147 (onbekend)|De Heyghere
+N153 Nicasius|De Ketele
+N171 Jacobus|De Vriese
+N172 Martina|Van Eenoo
+N178 Gilles|Puype
+N185 Hieronymus|De Caigny
+N196 Jan III|De Jonckheere
+N203 (onbekend)|Van Ryckeghem
+N204 Meresente|(onbekend)
+N214 Andries|De Clerck
+N216 Andreas|Goormachtigh
+N221 Cornelius|De Knock
+N222 Petronella|Vander Burcht
+N227 Loys|D'Hondt
+N232 Willem|De Laere
+N235 Simoen|Puype
+N242 Joorinne|Vander Hulst
+N261 Maria|Van Steelant
+N263 Roland|Van Haveskercke
+N268 Barbara|Van Meunickreede
+O142 Adriana|Vanden Broucke
+O147 Gilloote|Vanden Gheinste
+O156 Olivier|De Ketele
+O170 Wouter|De Vriese
+O171 Cathelyne|De Wulf
+O173 Ludovicus|Van Eenoo
+O177 Hubrecht|Puype
+O178 Magdalena|Doornaert
+O190 Jan II|De Jonckheere
+O202 Pieter IV|Van Ryckeghem
+O211 Petrus|De Clerck
+O219 Adrianus|De Knock
+O231 Gilles|De Laere
+O232 Houbarys|(onbekend)
+O262 Jean|Van Haveskercke
+O263 Jeanne|Van Heule
+P146 Gillis|De Brabandere
+P159 Oste|Craeye
+P164 Wouter|De Vriese
+P165 Clara|De Vos
+P194 Jan I|De Jonckheere
+P195 Catelyne|De Jonckheere
+P200 Loonis II|Vanden Heede
+P212 Margaretha|Vander Heyden
+P214 Lamsin|De Clerck
+P231 Heyndrick|De Laere
+P232 (onbekend)|Vanden Hecke
+P240 Daneel (de jonge)|Lamsins
+P276 Guislain|Van Haveskercke

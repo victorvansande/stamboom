@@ -1,0 +1,1248 @@
+# D id | geb | plaats | ovl | plaats | bron | nota      (= : laat opa's waarde staan)
+# N id | voornaam | achternaam                        nieuwe of herbenoemde persoon
+# X man vrouw | datum | plaats | bron
+# - vader moeder > kind | reden
+# + vader moeder > kind | zekerheid(A akte/register, B andere stamboom, C waarschijnlijk) | bron | nota
+D D204 | 1834 | Ruddervoorde | 1920 | | - |
+D D205 | 1835 | | 06-12-1908 | Wingene | VS |
+X D204 D205 | | | VS
+D E203 | 04-11-1805 | | 27-04-1903 | | BC | werd 97 jaar
+N E204 | Maria Joanna Catharina | Verheecke
+D E204 | 26-01-1803 | Sint-Kruis | 09-11-1877 | Ruddervoorde | BC,CD | bij opa "joanna Vereecke"
+D E210 | 1798 | | 1861 | | - |
+D E211 | 23-10-1799 | Ruddervoorde | 15-10-1861 | Ruddervoorde | GS |
+X E210 E211 | 07-05-1821 | Ruddervoorde | GS
+D E213 | 04-11-1796 | Waardamme | 09-08-1848 | Oostkamp | GN | opa schreef 1858
+X E213 E214 | 17-05-1824 | | GN
+D F190 | 27-06-1766 | Wingene | ± 1834 | Sint-Kruis of Ruddervoorde | W,BC | gedoopt 28-06-1766; een andere cel van opa geeft 1843, maar een andere stamboom zegt overleden voor 1843
+D F191 | 09-04-1771 | Ruddervoorde | 07-03-1851 | | BC | opa schreef 1776
+D F201 | 24-11-1774 | Sint-Kruis | 21-03-1827 | Sint-Kruis | CD | opa typte 827
+D F202 | ± 1775 | Oostkerke | 24-12-1847 | Sint-Kruis | WA,CD | anderhalf jaar oud in de wezenakte van 13-02-1777
+X F201 F202 | 11-04-1797 | Moerkerke | CD
+D F204 | 12-01-1766 | Ruddervoorde | 21-03-1844 | Ruddervoorde | DB |
+D F205 | 01-07-1773 | Ruddervoorde | 20-01-1855 | Ruddervoorde | DB | opa typte 173
+N F205 | Regina Francisca | Debaene
+X F204 F205 | 24-04-1797 | Ruddervoorde | DB
+D F207 | 26-01-1765 | Wingene | 1835 | | W |
+D F208 | 04-01-1772 | Wingene | 1855 | | W | opa schreef 1752
+X F207 F208 | 29-01-1793 | Wingene | W
+D F212 | 27-02-1766 | Waardamme | 31-12-1836 | Zedelgem | GN | opa schreef +1791; mogelijk is dat zijn eerste huwelijk
+D F215 | 08-03-1768 | Zwevezele | 20-09-1834 | Ruddervoorde | GS |
+D F216 | 29-08-1777 | Ruddervoorde | 27-03-1842 | Ruddervoorde | GS,AD |
+X F215 F216 | 01-05-1798 | Ruddervoorde | GS,AD
+D F221 | 27-10-1767 | Oostkamp | 29-01-1816 | Oostkamp | LA | natuurlijke zoon van Anna Maria Vande Rostyne; geen vader bekend
+D F222 | 18-07-1771 | Ruddervoorde | 09-02-1845 | Oostkamp | LA |
+X F221 F222 | 23-04-1793 | Oostkamp | LA
+N N01 | Anna Maria | Vande Rostyne
++ - N01 > F221 | B | LA | natuurlijke zoon, de vader is niet bekend
+D G182 | 10-04-1711 | Ruiselede | 23-03-1767 | Wingene | W,BC | opa schreef +1777
+D G183 | 27-10-1731 | Wingene | 02-05-1781 | Wingene | W,BC |
+X G182 G183 | 10-07-1765 | Wingene | W | zijn derde huwelijk (1737 Vanden Berge, 1753 De Pre)
+D G185 | 22-03-1738 | Egem | 10-12-1790 | Ruddervoorde | VG |
+N G185 | Josephus | Cogghe
+D G186 | 27-08-1737 | Tielt | 02-09-1802 | Ruddervoorde | DB |
+N G186 | Maria Francisca | Garcon
+X G185 G186 | 30-04-1765 | | VG
+D F193 | 06-08-1738 | Brugge Sint-Anna | 08-01-1819 | Sint-Kruis | CD | opa schreef 1739
+N F193 | Joannes Antonius Dominicus | Verheecke
+D F195 | 01-10-1729 | Sint-Kruis | 27-08-1794 | Sint-Kruis | CD |
+X F193 F195 | 30-04-1762 | Sint-Kruis | CD
+N F197 | Joseph | Berton
+D F197 | ± 1709 | | 1775 | Oostkerke | WA,CD | de doop van 04-09-1709 die opa gebruikt, is die van een neef met dezelfde naam of een foute koppeling; overleden 16-04 of 15-05-1775
+N F198 | Petronella | Vande Gehuchte
+D F198 | 29-06-1736 | Damme | 20-04-1782 | Oostkerke | WA,CD |
+X F197 F198 | 09-11-1754 | Damme | CD
+D G188 | 25-03-1692 | Sint-Andries | 12-01-1751 | Brugge Sint-Anna | CD | wever
+N G188 | Joannes Jacobus | Verheecke
+D G189 | 31-05-1705 | Brugge Sint-Anna | 26-12-1774 | Brugge Sint-Anna | CD |
+X G188 G189 | 07-11-1730 | Brugge Sint-Anna | CD
+D G191 | 18-04-1686 | Sint-Kruis | 05-04-1748 | Sint-Kruis | CD,HV | opa schreef +1741; hij trouwde eerst met Juliana Wassenhove
+N G192 | Petronella Clara | Vervisch
+D G192 | 16-09-1692 | Zande | 30-04-1743 | Sint-Kruis | CD |
+X G191 G192 | 26-04-1716 | Sint-Kruis | CD
+- G194 G195 > F197 | de wezenakte van 13-02-1777 noemt Joseph Berton uitdrukkelijk zoon van Jan (Joannes) en Joanna Restoor, niet van Petrus en Judoca Elegeer
+N N02 | Joannes Josephus | Berton
+D N02 | 10-08-1666 | Deerlijk | | | WA,CD | broer van Petrus, die opa als vader noteerde
+N N03 | Joanna | Reckstroy (Restoor)
++ N02 N03 > F197 | A | WA,CD | de akte noemt Jan Berton en Joanna Restoor; dat hij de Joannes Josephus van 1666 is, is zeer waarschijnlijk
++ H137 H138 > N02 | B | CD,WO |
+D G197 | ± 1702 | Moerkerke | 28-10-1746 | Damme | CD | opa schreef +1748
+X G197 G198 | 19-02-1727 | Damme | CD
+D G198 | 1704 | Dudzele | 09-12-1768 | Lissewege | WA,VG |
+D H140 | 04-01-1681 | Damme | 28-07-1735 | | WA |
+D H143 | 28-02-1706 | Tielt | 20-09-1761 | Ruddervoorde | DB | opa schreef +1769
+N H143 | Ambrosius | Garcon
+D H144 | 28-02-1708 | Tielt | 16-06-1786 | Ruddervoorde | DB |
+X H143 H144 | 08-04-1733 | Tielt | DB
+D G204 | 22-02-1737 | Ruddervoorde | 11-11-1777 | Ruddervoorde | DB |
+N G204 | Joannes Pantaleon | Vande Walle
+D G205 | 04-04-1744 | Ruddervoorde | 13-05-1825 | | DB | zus van Maria Francisca (G186)
+N G205 | Joanna Theresia | Garcon
+X G204 G205 | 27-09-1763 | | DB
+D G210 | 1732 | Pittem | 09-02-1785 | Wingene | W |
+D G211 | 22-04-1740 | Wingene | na 1780 | | W |
+X G210 G211 | 07-10-1760 | Wingene | W
+N N04 | Jacobus | Brouckaert
+N N05 | Maria Theresia | Cartigher
++ N04 N05 > G210 | A | W | uit Pittem
+D G213 | 24-06-1742 | Wingene | 22-07-1784 | Wingene | W |
+D G214 | 10-02-1739 | Wingene | 1797 | | W | opa schreef 1730
+N G214 | Godelieva | Van Dadiseele
+X G213 G214 | 26-06-1767 | Wingene | W
+- ?DUM ?TAV > F212 | vervangen door namen
+N N06 | Carolus | Dumolein
+D N06 | 15-11-1725 | | 04-11-1774 | | GN |
+N N07 | Isabella | Taveirne
+D N07 | 1727 | | 1767 | | GN |
+X N06 N07 | 27-06-1763 | | GN
++ N06 N07 > F212 | C | GN | de generatie die opa miste; het paar past precies tussen zijn twee ouderparen
+- H226 H227 > ?DUM | vervangen
+- H229 H230 > ?TAV | vervangen
++ H226 H227 > N06 | C | GN |
++ H229 H230 > N07 | C | GN |
+D G217 | 1723 | | 1780 | | GN |
+D G218 | ± 1735 | Beernem | | | GN |
+X G217 G218 | 1755 | | GN
+- H235 H236 > G218 | Adrianus van Acker overleed in 1726 en Petronella in 1716, dus voor haar geboorte: er ontbreekt een generatie
+N N08 | Henricus Josephus | Van Acker
+D N08 | 03-07-1706 | Beernem | 21-03-1749 | Beernem | GN |
+N N09 | Francisca Rosalia | Van Maele
+D N09 | 29-11-1710 | | 1767 | | GN |
+X N08 N09 | 17-10-1730 | | GN
++ N08 N09 > G218 | B | DD | de generatie die opa miste; hun dochter Joanna (1735) staat bij Develter
++ H235 H236 > N08 | B | DD |
+D G220 | 22-10-1739 | Zwevezele | 13-01-1781 | Zwevezele | GS |
+D G221 | 16-08-1739 | Zwevezele | 14-02-1795 | Zwevezele | VO,GS,AD |
+X G220 G221 | 11-05-1763 | Zwevezele | VO,AD
+D G223 | 26-04-1755 | Ruddervoorde | | | GS,AD | landman
+N G223 | Joannes Baptista | De Volder
+X G223 G224 | 22-07-1777 | Ruddervoorde | GS
+D G229 | 03-08-1738 | Ruddervoorde | 07-11-1805 | Ruddervoorde | LA |
+D G230 | 26-02-1737 | Zwevezele | 21-12-1828 | Ruddervoorde | LA |
+X G229 G230 | 08-01-1762 | Ruddervoorde | LA
+D H241 | 25-10-1705 | Zwevezele | 24-11-1760 | Zwevezele | VO |
+D H242 | 13-06-1711 | Zwevezele | 1804 | | VO |
+X H241 H242 | 02-05-1738 | Zwevezele | VO
+D I246 | 1663 | | 10-09-1733 | Zwevezele | VO |
+D I247 | 16-10-1676 | Zwevezele | 19-03-1720 | Zwevezele | VO,PA |
+X I246 I247 | 03-11-1699 | Zwevezele | VO
+D H244 | 25-07-1727 | Ruddervoorde | 1768 | Ruddervoorde | GS | opa schreef 1717
+N H244 | Jacobus | De Volder
+D I252 | 16-08-1684 | Ruddervoorde | 16-05-1767 | Ruddervoorde | GS | opa schreef 1668-1726; zijn moeder is van 1659, dus 1668 kan niet
+N I252 | Jacobus | De Volder
+D I253 | ± 1692 | | 01-10-1728 | Ruddervoorde | GS |
+X I252 I253 | 21-12-1710 | Lichtervelde | GS
+D J251 | 25-01-1660 | Ruddervoorde | 09-04-1737 | Ruddervoorde | GS |
+D J252 | 15-08-1659 | Ruddervoorde | 21-03-1697 | Ruddervoorde | GS |
+X J251 J252 | 30-04-1682 | Ruddervoorde | GS
+D K252 | 25-06-1624 | Ruddervoorde | 23-10-1691 | Ruddervoorde | GS |
+X K252 K253 | 22-06-1655 | Ruddervoorde | GS
+N N10 | Jacob | De Volder
+D N10 | ± 1600 | Ruddervoorde | | Ruddervoorde | GS |
+N N11 | Christina | Vansneevoorde
+D N11 | 1589 | | | | GS |
++ N10 N11 > K252 | B | GS |
+D H252 | 17-03-1712 | Ruddervoorde | 25-09-1801 | Ruddervoorde | LA |
+D H253 | 12-02-1706 | Wingene | 18-06-1745 | Ruddervoorde | LA,W |
+X H252 H253 | 10-01-1732 | Ruddervoorde | LA
+D I264 | 26-03-1681 | Wingene | 03-09-1734 | Wingene | W,LA |
+D I265 | 15-03-1683 | Wingene | 17-01-1763 | Wingene | W,LA |
+X I264 I265 | 29-11-1704 | Wingene | W,LA
+D J268 | 06-01-1639 | Wingene | 02-01-1707 | Wingene | W | of gedoopt 01-03-1646, zoals opa schreef
+D J269 | 1647 | | 13-07-1724 | Wingene | W |
+X J268 J269 | 05-11-1673 | Wingene | W
+# Wingene
+D J106 | 22-09-1707 | Wingene | 04-06-1766 | Wingene | W |
+D J107 | 17-06-1703 | Wingene | 23-06-1764 | Wingene | W | opa schreef 1705-1766
+X J106 J107 | 04-09-1729 | Wingene | W
+D K112 | 19-10-1659 | Wingene | 19-11-1719 | Wingene | W |
+D L112 | 1633 | Wingene | na 1690 | | W |
+D L113 | 04-04-1638 | Wingene | 11-03-1690 | Wingene | W |
+X L112 L113 | 22-04-1659 | Wingene | W
+D L116 | | | 15-09-1683 | Wingene | W | opa's 1655 is het huwelijksjaar
+X L115 L116 | 25-04-1655 | Wingene | W
+- K108 K109 > J106 | Maria Vande Walle was in 1707 al 72: er ontbreekt een generatie
+N N12 | Joannes | Van Daele
+D N12 | 03-04-1664 | Zwevezele | | | PA,W |
+N N13 | Joanna | Scoonheers
+D N13 | 1677 | | 06-12-1727 | | W |
+X N12 N13 | 02-11-1699 | | W
++ N12 N13 > J106 | C | W |
++ K108 K109 > N12 | C | PA | zoon Joannes van 1664 staat bij Patteeuw; dat hij de man van Joanna Scoonheers is, is waarschijnlijk
+D K108 | ± 1633 | | 06-05-1689 | Wingene | PA |
+D K109 | 08-06-1635 | Pittem | 27-05-1717 | Pittem | PA |
+X K108 K109 | 26-09-1655 | Pittem | PA
+D H161 | 19-02-1702 | Wingene | 14-08-1752 | Wingene | W |
+D H162 | 1694 | | 28-12-1750 | Wingene | W |
+X H161 H162 | 30-06-1723 | Wingene | W
+D I170 | 28-04-1676 | Wingene | 10-05-1706 | Wingene | W |
+D I171 | | | | | W | opa's 1676-1706 zijn de jaren van haar man
+D J171 | 20-02-1633 | Wingene | | | W,PA |
+D J172 | ± 1635 | | 04-06-1681 | Wingene | W,PA |
+X J171 J172 | 10-02-1664 | Wingene | W,PA
+D I166 | 1653 | Egem | 17-03-1723 | Wingene | W |
+D I167 | 25-08-1657 | Zwevezele | 02-10-1718 | Wingene | W |
+# D H164 | 01-11-1708 | Wingene | 08-06-1766 | Wingene | W |
+D H165 | 05-06-1712 | Wingene | 26-07-1750 | Wingene | W |
+X H164 H165 | 08-06-1734 | Wingene | W
+D I173 | 1682 | | 04-03-1725 | Wingene | W |
+D I174 | ± 1675 | | 12-02-1733 | Wingene | W | opa schreef 1683-1711
+X I173 I174 | 28-11-1709 | Wingene | W
+D H167 | 30-03-1709 | Wingene | 24-04-1753 | Wingene | W | opa schreef 1700-1773
+N H167 | Josephus | Van Dadiseele
+D H168 | 1707 | | 09-04-1759 | Wingene | W | opa schreef +1750
+D I179 | 24-11-1675 | Wingene | 16-04-1716 | Wingene | W |
+D I180 | 17-12-1668 | Wingene | 16-03-1716 | Wingene | W |
+X I179 I180 | 22-07-1701 | Wingene | W
+D J180 | | | 20-04-1681 | Wingene | W |
+D J181 | 1656 | | 20-06-1700 | Wingene | W |
+X J180 J181 | 17-02-1675 | Wingene | W
+D J183 | 1646 | | 02-03-1685 | Wingene | W |
+X J183 J184 | 09-10-1664 | Wingene | W
+D I163 | 14-04-1648 | Wingene | 11-06-1728 | Wingene | W |
+D I164 | 1649 | | 14-02-1732 | Wingene | W |
+X I163 I164 | 08-02-1671 | Wingene | W
+N N14 | Laurentius | De Vriese
+D N14 | | | 29-09-1665 | Wingene | W |
+N N15 | Maria | Vermuelen
+D N15 | | | 14-01-1670 | Wingene | W |
+X N14 N15 | 09-11-1627 | Wingene | W
++ N14 N15 > I163 | A | W |
+N N16 | Jonas | Van Poucke
++ N16 - > I164 | A | W |
+D I240 | 11-11-1640 | Wingene | 1696 | | W |
+D I241 | 01-02-1650 | Wingene | | | W |
+X I240 I241 | 15-04-1670 | Wingene | W
+N N17 | Petrus | Heyns
+N N18 | Anna | Patin
++ N17 N18 > I241 | A | W |
+D J231 | | | 1684 | | W |
+D J232 | | | 23-11-1684 | Wingene | W |
+X J231 J232 | 03-08-1636 | Wingene | W
+N N19 | Balduinus | De Gruytere
+D M120 | | | 26-02-1656 | Wingene | W |
+X M112 M120 | 26-05-1619 | Wingene | W
+- N117 N118 > M120 | Joannes Traen werd in 1623 geboren, na haar huwelijk van 1619: hij kan haar vader niet zijn
+N N20 | Joannes | Traen
++ N20 - > M120 | A | W | verder geen gegevens
+# Brugse tak
+- H125 - > G188 | deze Joannes Vereecke (Adegem 28-10-1666, Sint-Laureins 03-11-1742) is een naamgenoot, gehuwd met Dorothea Roelof
+N N21 | Joannes | Verheecke
+D N21 | ± 08-12-1666 | Sint-Andries | 08-11-1736 | Sint-Andries | CD |
+N N22 | Egidia | Goossens
+D N22 | ± 1665 | | 02-03-1716 | Sint-Andries | CD |
+X N21 N22 | 28-10-1688 | Sint-Andries | CD
++ N21 N22 > G188 | B | CD |
+N H128 | Christophorus | Dehaese
+D H128 | | Sint-Kruis | 03-12-1722 | Brugge Sint-Anna | CD |
+D H131 | 19-03-1663 | Sint-Kruis | ± 1725 | Sint-Kruis | CD,HV |
+D H132 | 1663 | Sint-Kruis | ± 1725 | Sint-Kruis | CD |
+X H131 H132 | ± 1684 | Sint-Kruis | CD
+D I131 | 04-08-1630 | Brugge Sint-Anna | 28-11-1692 | Sint-Kruis | CD,HV | opa gaf hem het geboortejaar van zijn zoon (1663)
+D I132 | 25-01-1633 | Brugge Sint-Anna | ± 1700 | Sint-Kruis | CD |
+X I131 I132 | 01-06-1655 | Sint-Kruis | CD
+D J133 | ± 1600 | Brugge | ± 1655 | Sint-Kruis | CD |
+D J134 | 27-10-1602 | Brugge Sint-Anna | ± 1660 | | CD |
+X J133 J134 | 08-06-1621 | Brugge Sint-Anna | CD
+D J136 | ± 1605 | Brugge | ± 1660 | Brugge | CD |
+D K135 | ± 1575 | Brugge | ± 1630 | | CD |
+X K135 K136 | ± 1600 | | CD
+N H134 | Petrus | Vervisch
+D H134 | 12-11-1662 | Brugge | 12-11-1743 | Sint-Kruis | CD |
+N H135 | Francisca | Bul (Bulsch)
+D H135 | ± 1660 | Bovekerke | 11-02-1733 | Sint-Kruis | CD,LF | opa schreef 1630; dan was ze 62 bij de geboorte van haar dochter
+X H134 H135 | 24-08-1685 | Bovekerke | CD
+- I137 I138 > H135 | in een andere stamboom, met de akten van Bovekerke, zijn haar ouders Petrus Bul en Elisabeth Oosterlinck
+N N23 | Petrus | Bul
+D N23 | | | | Bovekerke | CD |
+N N24 | Elisabeth | Oosterlinck
+D N24 | ± 1643 | Bovekerke | 10-12-1679 | Bovekerke | CD |
+X N23 N24 | 29-04-1658 | Bovekerke | CD
++ N23 N24 > H135 | B | CD |
+N N25 | Petrus | Bul
+N N26 | Joanna | Verbrugghe
++ N25 N26 > N23 | B | CD |
+D H137 | 08-02-1636 | Beveren-Leie | 09-01-1691 | Sint-Kruis | CD,WO |
+D H138 | 25-04-1638 | Beveren-Leie | 03-12-1708 | Sint-Kruis | CD | opa schreef 1622
+N H138 | Judoca | Van Hoonacker
+X H137 H138 | 11-01-1660 | Beveren-Leie | CD
+D I140 | ± 1604 | Beveren-Leie | 01-10-1675 | Beveren-Leie | CD |
+D I141 | 22-10-1605 | Beveren-Leie | 09-03-1656 | Beveren-Leie | CD | opa schreef +1653
+D I143 | ± 1590-1605 | Beveren-Leie | 21-11-1678 | Beveren-Leie | CD | heet daar Judocus, bij opa Simon
+- I143 ?BUL > H138 | vervangen door naam
+- J147 J148 > ?BUL | vervangen
+N N27 | Christina | Vanden Bulcke
+D N27 | ± 1596 | | 30-08-1684 | Beveren-Leie | CD |
++ I143 N27 > H138 | B | CD | opa liet de moeder open
++ J147 J148 > N27 | B | CD |
+D J147 | ± 1564 | | ± 1616 | Beveren-Leie | CD |
+D K151 | ± 1534 | Harelbeke | ± 1568 | Beveren-Leie | CD |
+D K152 | ± 1525 | | 1582 | Beveren-Leie | CD |
+X K151 K152 | 1559 | Beveren-Leie | CD
+D L152 | ± 1500 | | 14-01-1572 | Harelbeke | CD |
+D L155 | ± 1490 | | 1559 | Beveren-Leie | CD |
+D L156 | 1502 | Beveren-Leie | 1557 | Beveren-Leie | CD |
+X L155 L156 | 1521 | | CD
+D M155 | ± 1462 | | | | CD | opa schreef 1440
+N M155 | Catharina | De Blois
+D M154 | ± 1455 | Beveren-Leie | 1542 | Beveren-Leie | CD |
+D K145 | ± 1526 | Beveren-Leie | ± 1579 | Beveren-Leie | CD |
+D K146 | ± 1530 | | 1582 | Beveren-Leie | CD |
+X K145 K146 | 1554 | Beveren-Leie | CD
+D L146 | 1494 | Beveren-Leie | 08-05-1540 | Beveren-Leie | CD | opa schreef 1505
+D M142 | ± 1475 | Beveren-Leie | 07-02-1546 | Beveren-Leie | CD |
+D M143 | ± 1477 | | 04-1549 | Beveren-Leie | CD |
+D N142 | ± 1430 | Beveren-Leie | 01-08-1486 | Beveren-Leie | CD |
+# Garcon
+D I150 | 04-09-1676 | Gottem | 16-04-1713 | Tielt | DB | opa's 1700 is het huwelijksjaar
+N I150 | Judocus | Garcon
+D I151 | 16-02-1674 | Tielt | 11-02-1739 | Tielt | DB |
+X I150 I151 | 12-09-1700 | Tielt | DB
+N J156 | Joannes | Garcon
+X J156 J157 | 06-01-1673 | Gottem | DB
+D J159 | 18-11-1647 | Tielt | 20-04-1681 | Tielt | DB |
+D J160 | 1645 | Tielt | 1719 | Tielt | DB | heet daar Judoca, bij opa Joanna
+D K161 | ± 1615 | Tielt | 04-07-1677 | Tielt | DB |
+D K162 | 18-04-1621 | Tielt | 19-11-1690 | Tielt | DB |
+X K161 K162 | 09-01-1640 | | DB
+D L165 | ± 1590 | | 10-10-1640 | | DB |
+D L166 | ± 1589 | | 13-05-1633 | | DB |
+N L166 | Francisca | Donseyne
+X L165 L166 | 1613 | | DB
+D L168 | | | 24-08-1621 | | DB |
+N L168 | Amand | Pieters
+D L169 | 1582 | | 1628 | | DB |
+N N28 | Joannes | Kimpe
++ N28 - > H144 | B | DB |
+# Cogghe
+D J111 | ± 1706 | Egem | 07-12-1739 | Egem | VG |
+D J112 | | | 26-05-1778 | Pittem | VG |
+X J111 J112 | 21-04-1725 | Meulebeke | VG
+D K114 | 16-07-1659 | Pittem | 07-09-1721 | Pittem | VG | opa's 1695 is het huwelijksjaar
+D K115 | 21-07-1664 | | 17-10-1721 | | VG |
+X K114 K115 | 27-04-1695 | Pittem | VG
+D L118 | 10-02-1630 | Tielt | ± 1663 | Pittem | VG,PA |
+D L119 | 12-11-1629 | Pittem | 01-06-1667 | Pittem | VG,PA |
+X L118 L119 | 16-08-1654 | Tielt | PA | Vergote geeft 03-05-1655
+N L121 | Joannes | Vermeersch
+X L121 L122 | 27-02-1656 | Egem | VG
+D M122 | ± 1590 | | 28-12-1662 | Tielt | VG,PA | opa's 1614 is het huwelijksjaar
+X M122 M123 | 30-08-1614 | Tielt | VG,PA
+D M123 | ± 1590 | | 04-04-1654 | Tielt | VG,PA |
+D M125 | ± 1595 | | 04-03-1643 | Pittem | VG,PA | opa's 1618 is het huwelijksjaar
+D M126 | ± 1594 | | 07-1640 | Pittem | VG,PA |
+X M125 M126 | 29-04-1618 | Tielt | VG,PA
+D N126 | | | 08-08-1640 | | VG |
+D N127 | ± 1565 | | 20-06-1633 | | VG |
+X N126 N127 | ± 1588 | | VG
+N N124 | Maria | Craeymeersch
+D N123 | ± 1560 | | 22-06-1623 | Tielt | PA |
+D N124 | ± 1560 | | 12-09-1625 | Tielt | PA,VG |
+N N29 | Egidius | Beyts
++ N29 - > N123 | B | VG,PA |
+N N30 | Judocus | Craeymeersch
++ N30 - > N124 | B | VG,PA |
+N N31 | Willem | Livoye
++ N31 - > N127 | B | VG |
+N N32 | Antonius | Duyck
+D N32 | ± 1560 | | 21-05-1641 | | VG |
+N N33 | Magdalena | Bibau
+D N33 | 1560 | | 1641 | | VG |
+X N32 N33 | 1585 | | VG
++ N32 N33 > M126 | B | VG,PA |
+N N34 | Lieven | Duyck
+D N34 | 1535 | | | | VG |
+N N35 | Maria | Van Ryckeghem
+D N35 | 1540 | | 1636 | | VG |
+X N34 N35 | ± 1560 | | VG
++ N34 N35 > N32 | B | VG |
+N N36 | Antheunis | Duyck
++ N36 - > N34 | B | VG |
+N N37 | Adrianus | Van Ryckeghem
++ N37 - > N35 | B | VG |
+N N38 | Alexander | Bibau
+D N38 | 11-02-1517 | | 27-02-1574 | | VG |
+N N39 | Isabella | Tanghe
+D N39 | ± 1520 | | 1579 | | VG |
+X N38 N39 | ± 1547 | | VG
++ N38 N39 > N33 | B | VG |
+N N40 | Adrian | Bibau
+D N40 | ± 1487 | | ± 1540 | | VG |
+N N41 | Cathelyne | Van Nieuwenhuus
+D N41 | ± 1487 | | 1543 | | VG |
+X N40 N41 | 1514 | | VG
++ N40 N41 > N38 | B | VG |
++ O244 O245 > N39 | B | VG,PA | hetzelfde echtpaar Tanghe x Hermans dat opa al op een andere plaats heeft
+D O244 | ± 1482 | | ± 1555 | Zwevezele | VG,PA |
+D O245 | ± 1482 | | 1550 | Zwevezele | VG,PA |
+X O244 O245 | 1507 | | VG
+# Vande Walle x Debaecke
+D H155 | 1708 | Ruddervoorde | 23-02-1780 | Ruddervoorde | DB | opa's 1737 is het geboortejaar van zijn zoon
+N H155 | Pantaleon | Vande Walle
+D H156 | 1703 | | 26-08-1747 | Ruddervoorde | DB | opa schreef 1750-1780
+X H155 H156 | 02-09-1731 | Ruddervoorde | DB
+- I154 I155 > H155 | Joannes Vande Walle is van 1710 en kan geen vader zijn van iemand uit 1708
+- I157 I158 > H156 | Lodewijk De Baecke is van 1712 en kan geen vader zijn van iemand uit 1703
+- H158 H159 > G208 | deze Barbara Theresia Tijtgat (1712-1736) stierf 37 jaar voor de geboorte van Regina Debaene; ze trouwde in 1734 met Andreas De Vriese
+D G208 | | | | | | een naamgenote: de echte moeder van Regina is nog niet gevonden
+# Taveirne en Dumolein
+D H229 | 21-02-1692 | Aartrijke | 04-06-1763 | Waardamme | VO,JV |
+X H229 H230 | 06-09-1721 | Ruddervoorde | VO,JV | zijn tweede van drie huwelijken
+D I228 | 08-12-1653 | Ruddervoorde | ± 1704 | Ruddervoorde | PA,JV | opa schreef 1716, het sterfjaar van zijn vrouw
+D I229 | 10-08-1660 | Ruddervoorde | 21-12-1716 | Waardamme | JV |
+X I228 I229 | 06-04-1680 | Ruddervoorde | VO,JV
+D J219 | 03-11-1610 | Ruddervoorde | 05-11-1678 | Ruddervoorde | JV,PA |
+D J220 | ± 1612 | | 27-05-1678 | Ruddervoorde | JV,PA |
+N J220 | Anna | De Coninck
+X J219 J220 | ± 1640 | Ruddervoorde | JV
+N N42 | Marcus | De Coninck
+N N43 | Christina | De Wilde
+X N42 N43 | 29-05-1620 | Adinkerke | JV
++ N42 N43 > J220 | C | JV | het huwelijk van 1620 past slecht bij een geboorte rond 1612
+# Van Neste, Traen, Heyns ...
+D J165 | 08-12-1637 | Ruddervoorde | 12-03-1699 | Ruddervoorde | PA | opa schreef +1722
+D J166 | 22-01-1640 | Ruddervoorde | | | PA |
+X J165 J166 | 07-03-1666 | Ruddervoorde | PA
+D I160 | 1677 | Ruddervoorde | | | | opa's 1699 is vermoedelijk het huwelijksjaar: zijn zoon werd in 1700 geboren
+D K182 | ± 1625 | | 04-11-1677 | Ruddervoorde | PA,WA |
+D K183 | 29-10-1617 | Wingene | 28-07-1682 | Oostkamp | PA |
+X K182 K183 | 18-07-1649 | Ruddervoorde | PA
+X L186 L187 | 03-11-1616 | Wingene | PA,W
+N N44 | Petrus | Heyns
+N N45 | Catharina | Van Loo
+D N44 | 1576 | | 1636 | | - | dezelfde als opa's P122
++ N44 N45 > L187 | B | PA |
++ Q123 Q124 > N44 | D | - |
++ Q120 Q121 > M187 | D | - |
+D M187 | ± 1550 | Wingene | ± 1630 | Wingene | PA |
+D M188 | ± 1565 | | 16-05-1627 | Wingene | PA |
+# Van Ryckeghem - De Caigny
+- K197 K198 > J178 | Maria is van 1637, Guillelmus de Caigny van 1624: hij kan haar vader niet zijn
+N N46 | Jan | De Caigny
+D N46 | ± 1606 | | 23-10-1645 | Kortrijk | WR,PA |
+N N47 | Elisabeth | D'Haene
++ N46 N47 > J178 | B | WR |
++ L205 L206 > N46 | C | PA | bij Patteeuw is een Joannes van ± 1606 de oudste zoon van dit paar
+X J177 J178 | 1672 | | WR
+D L205 | ± 1580 | | 12-06-1653 | Tielt | PA |
+D L206 | ± 1580 | | 19-09-1660 | Tielt | PA |
+# D'Hondt
+- L241 L242 > K230 | tussen 1515 en 1568 zit een generatie: Lanssens heeft een zoon Jooris van ± 1540
+N N48 | Jooris | D'Hondt
+D N48 | ± 1540 | | | | LA |
++ M237 M238 > N48 | B | LA |
++ N48 - > K230 | C | LA |
+- K261 K262 > J255 | Marie Belten was 12 bij de geboorte van Martina; Patteeuw geeft Mattheus Logghe en Maria Lievens (bij opa K283 en K284)
+N N49 | Petrus | Logghe
+N N50 | Martina | De Ketelaere
++ N49 N50 > K283 | B | PA |
+- L296 L297 > K295 | Antonius Derycke is van 1596 en Judicus van 1600: vier jaar verschil
+- L272 L273 > K290 | Judoca Kesteloot is van ± 1580 of 1596 en kan geen moeder zijn van iemand uit 1595
++ L272 L273 > K300 | B | PA | hun dochter Maria is van ± 1612: dat is de vrouw van Petrus Van Eenoo
+D K300 | ± 1612 | Egem | 02-08-1689 | Wingene | PA,W |
+D K299 | 07-10-1613 | Wingene | 23-07-1676 | Wingene | PA,W |
+X K299 K300 | 25-10-1636 | Egem | PA
+D J281 | ± 1643 | | 1715 | | | opa's 1613 kan niet (haar vader is van 1611, haar dochter van 1668); vermoedelijk 1643
+D I267 | 1678 | | | | | opa's 1699 is vermoedelijk het huwelijksjaar
+D I255 | 1673 | | 1710 | | | opa typte 1573
+D L172 | 1580 | | 1624 | | | opa typte 1324
+D K219 | | | 1636 | | | opa typte 1336
+D I177 | | | 1735 | Tielt | | opa noteerde 1735 als geboorte, dat kan enkel het overlijden zijn
+D N242 | ± 1505 | | | | | opa's 1527 is het huwelijksjaar
+D N241 | ± 1490 | Zwevezele | ± 1559 | Zwevezele | LA | opa's 1527 is het huwelijksjaar
+D O149 | | | | | | opa's 1452-1456 kan niet kloppen
+D O150 | | | | | | opa's 1452-1456 kan niet kloppen
+D P164 | ± 1440 | | 1469 | | | jaren omgewisseld bij opa
+D M203 | ± 1550 | | | | | opa schreef 1525, vijf jaar na zijn vader
+- O244 O245 > M245 | tussen 1485 en 1550 zit een generatie
+N N51 | (onbekend) | Tanghe
++ O244 O245 > N51 | C | PA | een van hun zonen (Simon, Judocus, Christianus of Jacobus)
++ N51 - > M245 | C | PA |
+D M193 | 1542 | | 1606 | | | opa typte 1506
+# Haveskercke
+D J271 | ± 1657 | | | | W |
+D J272 | ± 1663 | | 1741 | | - | haar afstamming steunt op één notitie bij Patteeuw: natuurlijke dochter van Sophia Bultinck en de heer van Wingene
+D L308 | 1609 | | 30-11-1663 | | W,HW | opa's 1638 is het sterfjaar van zijn vader
+D K309 | 1648 | | 04-11-1678 | | W |
+D J242 | 30-03-1636 | Koolskamp | 01-07-1693 | Zwevezele | PA,VO | opa's 1645-1709 zijn de jaren van een naamgenoot, gehuwd met Livina De Jaeghere
+D J243 | ± 1640 | Zwevezele | | | PA |
+N N52 | Jacobus | Willaert
+N N53 | Anna | De Leersnyder
++ N52 N53 > J243 | B | PA |
+N N54 | Egidius | Vande Walle
+N N55 | Mechelina | (onbekend)
++ N54 N55 > L108 | B | PA |
+N N56 | Walterius | Traen
+D N56 | ± 1480 | | ± 1532 | | - | staat bij opa verderop in de boom (R121)
+N N57 | Catharina | Van Ryckeghem
+D N57 | ± 1480 | | ± 1540 | | - | staat bij opa verderop in de boom (R122)
++ N56 N57 > M241 | B | PA |
+N N58 | Joannes | Van Neste
++ N58 - > M242 | B | PA |
+# N N59 | Judocus | De Vriese
+# + N59 - > O170 | B | PA |
+N N60 | Joannes | Provoost
++ N60 - > K176 | B | PA |
+N N61 | Joannes | Reynaert
++ N61 - > K177 | B | PA |
+N N62 | Joannes | Inghelbeen
+N N63 | Jacoba | Van Biesbrouck
++ N62 N63 > K213 | B | PA |
+# N N64 | Cornelius | De Knock
+# + N64 - > N221 | B | PA |
+N N65 | Michiel | Vander Burcht
+N N66 | Anna | De Heye
++ N65 N66 > N222 | B | PA |
+# N N67 | Jacobus | Buuck
+# + N67 - > N224 | B | PA | 
+N N68 | Amandus | Lievens
++ N68 - > M288 | B | PA |
+N N69 | Judocus | Van Leke
+N N70 | (onbekend) | Vande Weghe
++ N69 N70 > M289 | B | PA |
+D H164 | 01-11-1708 | Wingene | 08-06-1766 | Wingene | W | die doop valt een jaar voor het huwelijk van zijn ouders (28-11-1709): een van beide jaren klopt niet
+! O170 | bij Patteeuw heet zijn vader Judocus De Vriese
+! N221 | bij Patteeuw heet zijn vader Cornelius De Knock
+! N224 | bij Patteeuw heet zijn vader Jacobus Buuck
+- M237 M238 > L241 | dezelfde persoon stond twee keer onder elkaar
+- P122 - > O119 | dubbel
+D J232 | 1595 | | 23-11-1684 | Wingene | W |
+N J232 | Judoca | De Honte
+D H226 | 1696 | | 1729 | Waardamme | - |
+D H250 | 1699 | | 1774 | | - | opa typte 7774
+D I255 | 1673 | | | | | opa noteerde 1573-1710; geen van beide jaren kan kloppen, want zijn dochter is van 1726
+D L224 | | | | | | opa's 1585-1586 kan niet kloppen
+D L225 | | | 1635 | | | opa's 1600 kan niet kloppen
+D L273 | ± 1590 | | 23-04-1652 | Egem | PA | opa schreef 1596, Patteeuw ± 1580
+D P282 | ± 1465 | | | | | opa's 1494 is vermoedelijk het huwelijksjaar
+D P283 | ± 1470 | | | | | opa's 1494 is vermoedelijk het huwelijksjaar
+D O217 | ± 1500 | | | | |
+D G198 | 20-08-1704 | Dudzele | 09-12-1768 | Lissewege | WA,VG |
+D H140 | 08-02-1680 | Moerkerke | 28-07-1735 | Damme | WA,VG | opa's 04-01-1681 is de geboortedatum van zijn vrouw
+N H140 | Petrus | Bonte
+N H141 | Jacoba | Van Simaey
+D H141 | 04-01-1681 | Damme | 10-10-1738 | Damme | WA,VG |
+X H140 H141 | 16-01-1700 | Moerkerke | VG
+N N71 | Joannes | Bonte
+D N71 | 01-06-1640 | Brugge | 10-07-1698 | Moerkerke | VG |
+N N72 | Maria | Verburgh
+D N72 | 25-12-1657 | Lissewege | 11-05-1690 | Lissewege | VG |
+X N71 N72 | 14-12-1679 | Moerkerke | VG
++ N71 N72 > H140 | B | VG |
+N N73 | Judocus | Bonte
+D N73 | 1591 | Oostkamp | 02-11-1667 | Brugge | VG |
+N N74 | Joanna | Verhouve
+D N74 | ± 1603 | Oostkamp | | | VG |
+X N73 N74 | ± 1627 | Oostkamp | VG
++ N73 N74 > N71 | B | VG |
+N N75 | Thomas | Bonte
+D N75 | ± 1565 | | | | VG |
+N N76 | Radegonde | De Sabran
+D N76 | 29-01-1569 | Knokke | | | VG |
++ N75 N76 > N73 | B | VG |
+N N77 | Christiaen | Verburgh
+N N78 | Levynken | Daneels
+D N78 | | | 05-05-1694 | Lapscheure | VG |
++ N77 N78 > N72 | B | VG |
+N N79 | Livinus | Daneels
++ N79 - > N78 | B | VG |
+N I146 | Joannes | Van Simaey
+D I146 | 02-05-1644 | Brugge | na 12-03-1693 | | VG |
+D I148 | 17-09-1654 | Sijsele | 11-12-1685 | Damme | VG |
+X I146 I148 | 13-02-1675 | Damme | VG
+D J150 | ± 1620 | | | | VG |
+D J151 | ± 1620 | | | | VG |
+D J153 | 17-04-1635 | Leffinge | 14-10-1674 | Sint-Kruis | VG |
+D J154 | 07-05-1628 | Oedelem | 20-03-1709 | Sint-Kruis | VG | opa schreef +1726
+X J153 J154 | 25-07-1651 | Sijsele | VG | hij zou dan zestien geweest zijn: zijn doop of het huwelijk is na te kijken
+D K156 | | | | | VG |
+D K158 | 21-12-1596 | Brugge | 31-12-1664 | Sijsele | VG |
+D K159 | ± 1608 | Oedelem | 01-10-1675 | Sijsele | VG |
+X K158 K159 | 22-08-1627 | Oedelem | VG
+D L159 | ± 1578 | | | | VG |
+D L160 | | | | | VG |
+D L162 | ± 1573 | Oedelem | 26-08-1633 | Oedelem | VG |
+D L163 | ± 1570 | | 17-09-1647 | Oedelem | VG |
+X L162 L163 | ± 1593 | Oedelem | VG
+! I237 | een Livinus Van Acker met dezelfde jaren (1630-1672) trouwde volgens Vergote in Aalter met Francisca Decuypere; Develter volgt opa
+D H235 | 02-07-1672 | | 24-04-1726 | | DD |
+D H236 | 1677 | | 1716 | | DD | haar man en kinderen bevestigd, haar jaren niet
+D I237 | 1630 | | 1672 | | DD | 
+D I238 | 1632 | | 1676 | | DD |
+N I238 | Adriana | Schatteman
+D J248 | 13-01-1621 | Ruddervoorde | | | DB |
+D K249 | ± 1580 | | 28-07-1651 | Ruddervoorde | DB |
+D K250 | ± 1585 | | | | DB | opa's overlijden in 1678 (93 jaar) is niet bevestigd
+X K249 K250 | 25-01-1604 | Brugge | DB
+D J254 | 19-04-1617 | Waardamme | 1670 | | BC |
+D K255 | ± 1592 | | 28-02-1633 | Ruddervoorde | BC |
+D K256 | ± 1592 | | | | BC |
+N K256 | Joanna | Dumon
+D J165 | 08-12-1637 | Ruddervoorde | 12-03-1699 | Ruddervoorde | PA,NA,VT | opa schreef +1722
+D K173 | ± 1610 | Ruddervoorde | 04-01-1646 | Ruddervoorde | PA,NA,VT | opa's 1635 is het huwelijksjaar
+X K173 K174 | 20-04-1635 | Ruddervoorde | NA,PA
+D L172 | ± 1580 | | 24-11-1624 | Ruddervoorde | NA | opa typte 1324; de stamboom Verstraete geeft als overlijden 12-03-1644
+D L173 | ± 1580 | | | | NA |
+D J169 | 24-04-1650 | Ruddervoorde | 28-09-1736 | Ruddervoorde | PA,CB |
+D J168 | 1648 | Ruddervoorde | 1724 | | CB |
+X J168 J169 | 30-04-1672 | Ruddervoorde | CB
+D L183 | ± 1590 | | 14-12-1640 | Ruddervoorde | PA,CB | opa schreef 1630; Cammaert-Buijsse geeft 14-02-1640
+D L184 | ± 1590 | | 27-05-1677 | Ruddervoorde | PA,CB | opa schreef 1577-1667
+D I160 | 1677 | Ruddervoorde | | | VT | opa's 1699 is vermoedelijk het huwelijksjaar: zijn zoon werd in 1700 geboren
+N N08 | Josephus Henricus | Van Acker
+D N08 | 03-07-1706 | Sint-Joris-ten-Distel | 21-03-1749 | Beernem | DD,GN |
+D N09 | 29-11-1710 | Beernem | 02-12-1767 | Loppem | DD,GN |
+D G218 | 1735 | Beernem | | | DD,GN | opa schreef 1731
+D H236 | ± 1677 | Beernem | 07-05-1716 | Sint-Joris-ten-Distel | DD |
+D J101 | 1654 | Ruiselede | 1725 | | SZ |
+D I271 | 08-03-1663 | Koolskamp | 05-07-1742 | Zwevezele | VG | opa schreef 1668
+X I270 I271 | 04-07-1688 | Koolskamp | VG
+D H230 | 14-08-1700 | Aartrijke | 27-11-1742 | Ruddervoorde | JV,DB | Deboysere geeft 14-02-1700 en 29-11-1742
+D H242 | 13-06-1711 | Zwevezele | 1804 | | VO,BC |
+D I270 | 26-12-1660 | Ardooie | | | VG |
+D H257 | 03-11-1701 | Zwevezele | 18-05-1771 | Zwevezele | VG | eerder gehuwd met Joannes Gevaert (1721)
+N H257 | Maria Catharina | Van Neste
+D H256 | 1701 | | | | VG | heet in de bronnen ook Van Doorne
+X H256 H257 | 28-05-1736 | Zwevezele | VG
+D I243 | 1678 | | | | | opa noteerde als overlijden 1768, maar dat is vermoedelijk dat van een jongere Guillielmus Steyaert (Zwevezele, 22-03-1724 tot 08-01-1768)
+
+- M268 M269 > L267 | opa's cel zegt niet wiens ouders dit zijn; volgens Lanssens zijn ze de ouders van Willem (L269), niet van Jooris
++ M268 M269 > L269 | B | LA |
+D L267 | ± 1553 | Zwevezele | | | LA | opa schreef 1575-1645
+N N80 | Joos | Lamsins
+D N80 | ± 1526 | Zwevezele | ± 1559 | | LA |
+N N81 | Grietje | De Corte
+X N80 N81 | ± 1551 | | LA
++ N80 N81 > L267 | B | LA |
+N N82 | Michiel | Lamsins
+D N82 | ± 1485 | Zwevezele | ± 1537 | Zwevezele | LA | landbouwer-eigenaar
+N N83 | Cornelie | Lievens
+D N83 | ± 1500 | | ± 1577 | Zwevezele | LA |
+X N82 N83 | ± 1525 | Zwevezele | LA
++ N82 N83 > N80 | B | LA |
+N N84 | Olivier | Lamsins
+D N84 | ± 1460 | Zwevezele | ± 1505 | Zwevezele | LA | landbouwer-eigenaar
++ N84 - > N82 | B | LA |
+D K319 | 1604 | | ± 1664 | | VD |
+D M334 | ± 1580 | | 10-12-1658 | Ardooie | VD |
+D L319 | ± 1580 | Ardooie | 11-12-1658 | Ardooie | VD |
+D M328 | | | | | VD |
+D K320 | | | | | VD |
+N N85 | Jan | Verbeure
+N N86 | Catharina | Vanden Berghe
+D N86 | | | 25-11-1635 | Brugge | VD |
++ N85 N86 > M334 | B | VD |
+D J280 | 1639 | | | | VD |
+= K183 | C | betwist: Patteeuw en opa nemen Jacoba, gedoopt in Wingene op 29-10-1617, dochter van Rolandus Traen; Cammaert-Buijsse en Vanduynslager nemen Jacoba, gedoopt op 05-10-1631, dochter van diens broer Joannes en Joanna De Winter. Vanaf Bartholomeus Traen zijn beide lijnen dezelfde
+D L186 | ± 1590 | | ± 1643 | Wingene | PA,VD | opa schreef +1676
+
+# Isidorus, Franciscus Dumolin
+D D204 | 1834 | Ruddervoorde | 1920 | | VS | Vandeginste-Schotte: geboren rond 1835
+D E210 | 20-01-1798 | Ruddervoorde | 1861 | | GS |
+# Bultinck, Pantin, Van Ryckeghem (Tielt)
+D L315 | 27-09-1615 | Tielt | 1648 | Wingene | PA,DP | opa schreef 1610; de doop bij Patteeuw is van 1615
+D L316 | ± 1610 | | na 1648 | Wingene | PA,DP |
+X L315 L316 | 21-12-1638 | Brugge | PA |
++ L315 L316 > K309 | B | PA,DP |
+D K309 | ± 1645 | Wingene | 04-11-1678 | Wingene | W,PA | geboren tussen 1640 en 1648: haar zus werd gedoopt op 01-05-1639, haar vader stierf in 1648. Het jaar 1648 dat overal staat, komt van haar leeftijd bij de begrafenis (30, een rond getal)
+D J272 | ± 1663 | | 1741 | | W | kreeg vanaf 15-03-1683 kinderen met Petrus Merveille, dus geboren rond 1665 of vroeger. Dat zij de natuurlijke dochter is van Sophia Bultinck en Jacob van Haveskercke, heer van Wingene, staat in één notitie bij Patteeuw
+D O275 | 1515 | Tielt | 1569 | | DP,PA |
+N N96 | Anna | (onbekend)
++ O275 N96 > N270 | B | PA,DP |
+D N271 | ± 1550 | Tielt | | Brugge | PA,DP |
+N N87 | Romeyn | Van Ryckeghem
+D N87 | ± 1525 | Ruiselede | 1584 | | PA,DP | kreeg volgens Patteeuw (op gezag van Marnix Van Ryckeghem) in 1549 een gift van Willem van Oranje en bouwde eigendommen op in Roeselare. De Prest laat hem in 1615 in Gent sterven
+N N88 | Joanna | De Meyere
+D N88 | ± 1525 | Tielt | 1578 | Roeselare | PA,DP |
++ N87 N88 > N271 | B | PA,DP |
+N N89 | Pieter | Van Ryckeghem
+D N89 | ± 1495 | Tielt | 16-04-1539 | Brugge | PA,DP | zoon van Sander
+N N90 | (onbekend) | Van Ackere
++ N89 N90 > N87 | B | PA,DP |
+N N91 | Sander | Van Ryckeghem
++ N91 - > N89 | B | PA |
+N N92 | Willem | De Meyere
+D N92 | ± 1495 | Tielt | 1578 | Tielt | PA,DP | stadhouder van Tielt in de protestantse periode (1578)
+N N93 | Maria | Werrebrouck
+D N93 | ± 1500 | Roeselare | | | PA,DP |
++ N92 N93 > N88 | B | PA,DP |
+N N94 | Jan | De Meyere
+D N94 | ± 1470 | | | | PA,DP |
+N N95 | Jenne | Crocx
++ N94 N95 > N92 | B | DP,PA |
+- O275 ?ANNA > N270 | dezelfde persoon als N96
+
+# verwantschappen die op de gezinspagina's van Patteeuw staan
++ K185 K186 > J171 | B | PA |
+D K185 | ± 1605 | | vóór 1694 | | PA |
+D K186 | ± 1607 | | 24-06-1694 | Wingene | PA |
+X K185 K186 | 03-06-1628 | Wingene | PA
++ K188 K189 > J174 | B | PA |
+D K188 | ± 1600 | | vóór 1647 | Zwevezele | PA | opa schreef +1656
+D K189 | ± 1605 | | 20-06-1670 | Zwevezele | PA | opa schreef +1647: dat is ongeveer het overlijden van haar man
+X K188 K189 | ± 1626 | | PA
++ M203 M204 > L199 | B | PA |
+D M203 | ± 1540 | | | | PA | opa schreef 1525
+D M204 | ± 1545 | | | | PA |
+X M203 M204 | ± 1570 | | PA
+D L199 | ± 1582 | | 1643 | | PA |
++ M190 M191 > L205 | B | PA |
+D M190 | ± 1550 | | tussen 1602 en 1623 | Chemy (Fr.) | PA |
+D M191 | ± 1550 | | na 1602 | Chemy (Fr.) | PA |
++ K210 K211 > J216 | B | PA |
+D K210 | ± 1580 | | | Ardooie | PA |
+D K211 | ± 1580 | | | Ardooie | PA |
++ L221 L222 > K217 | B | PA,CD |
+D K217 | ± 1580 | | 26-02-1635 | Oostkamp | PA,CD | opa schreef +1642
+D L221 | ± 1545 | | | | PA,CD |
+D L222 | ± 1550 | | | | PA |
+X L221 L222 | ± 1574 | | PA
+
+# verwantschappen die op reeds opgehaalde pagina's van genealogieonline staan (pag.py, prom4.py)
++ L121 L122 > K115 | B | VG |
++ J156 J157 > I150 | B | DB |
++ M163 M164 > L166 | B | DB |
++ K164 K165 > J160 | B | DB |
++ I134 I135 > H134 | B | CD |
++ J141 J142 > I141 | B | CD |
++ K145 K146 > J144 | B | CD |
++ O141 O142 > N142 | B | CD |
++ M157 M158 > L156 | B | CD |
++ N153 - > M154 | B | CD |
++ F204 F205 > E206 | B | DB |
++ I240 I241 > H236 | B | DD |
++ K258 K259 > J252 | B | GS |
+= I143 | C | de vader is zeker; Cuenen-Duelen noemt als moeder zijn eerste vrouw Joanna Van de Mandele (1557-1594), opa zijn tweede, Christina De Brabandere (gehuwd rond 1600). Het hangt af van het geboortejaar van Judocus, dat tussen 1590 en 1605 ligt
+= I140 | C | Cuenen-Duelen noemt ook Bartholomeus als vader, maar laat hem pas op 01-10-1675 sterven, 71 jaar na de geboorte van zijn zoon: mogelijk een naamgenoot
+= L152 | D | Cuenen-Duelen noemt de vader Jan Vanden Bulcke, opa Joos
+= G220 | D | Govaert-Sanders noemt de vader Ludovicus Steyaert (gehuwd met een Maria), opa Lucas
+
+# ouders die Patteeuw of Lanssens op de gezinspagina noemen
++ L189 - > K185 | B | PA |
++ M229 - > L222 | B | PA |
++ K219 - > J223 | B | PA |
++ N224 N225 > M235 | B | PA |
++ L251 L252 > K241 | B | PA |
++ M247 M248 > L251 | B | PA |
++ L193 L194 > K189 | B | PA |
++ K295 K296 > J265 | B | LA |
++ L267 - > K286 | B | LA |
+X L199 L200 | ± 1605 | | PA
+N L191 | Joannes | Verstraete
++ L191 - > K188 | B | PA |
+
+# gegevens van ouders en kinderen van wie de verwantschap al bevestigd was
+D E206 | 25-01-1805 | Ruddervoorde | 18-01-1888 | Ruddervoorde | DB |
+D L121 | ± 1630 | | | | VG |
+D L122 | ± 1635 | | | | VG |
+D J156 | ± 1646 | | | | DB |
+D J157 | ± 1646 | | | | DB |
+D J144 | 1557 | Beveren-Leie | 24-06-1648 | Beveren-Leie | CD | opa schreef +1614
+D J228 | 17-11-1641 | Loppem | 1691 | Loppem | PA |
+D K233 | ± 1603 | | ± 1648 | Zwevezele | PA |
+D K228 | ± 1610 | | 21-03-1646 | Zedelgem | PA | opa schreef 1603, bij Patteeuw het geboortejaar van haar zus Joanna
+D J255 | ± 1625 | | | | PA | opa schreef 1618
+D K258 | | | 1678 | | GS |
+D M157 | ± 1460 | | | | CD |
+D M158 | ± 1466 | | | | CD |
+D M212 | ± 1550 | | | | PA |
+D N153 | ± 1420 | | | | CD |
+D P288 | ± 1490 | | ± 1545 | | PA |
+D N50 | ± 1568 | | 06-1606 | Zedelgem | PA |
+D N52 | ± 1610 | | | | PA |
+D N53 | ± 1610 | | vóór 1652 | Zwevezele | PA |
+D N62 | ± 1560 | | ± 1640 | Zwevezele | PA |
+D N63 | ± 1560 | | vóór 1640 | | PA |
+D N68 | ± 1500 | | ± 1548 | Zedelgem | PA |
+D N69 | ± 1510 | | | | PA |
+
+S E214 | LA
+S G224 | AD,GS
+S N03 | WA,CD
+S H245 | GS
+S K111 | W
+S H129 | CD
+S I134 | CD
+S I135 | CD
+S L115 | W
+S J137 | CD
+S J141 | CD
+S J142 | CD
+S J184 | W
+S I226 | PA
+S J262 | LA
+S M112 | W
+S K136 | CD
+S K164 | DB
+S K165 | DB
+S J178 | WR
+S N47 | WR
+S J223 | PA
+S K219 | PA
+S K253 | GS
+S K259 | GS
+S K286 | LA
+S K287 | LA
+S K295 | LA
+S K296 | LA
+S K308 | W
+S N20 | W
+S L147 | CD
+S L153 | CD
+S L189 | PA
+S L191 | PA
+S L193 | PA
+S L194 | PA
+S L251 | PA
+S L252 | PA
+S M163 | DB
+S M164 | DB
+S M229 | PA
+S M247 | PA
+S M248 | PA
+S N81 | LA
+S M301 | PA
+S M277 | PA
+S M279 | PA
+S M280 | PA
+S N143 | CD
+S N212 | PA
+S N214 | PA
+S N224 | PA
+S N225 | PA
+S O141 | CD
+S O142 | CD
+S O213 | PA
+S O214 | PA
+S O216 | PA
+S O217 | PA
+S O225 | PA
+S N96 | PA,DP
+S O283 | PA
+S N01 | LA
+S N04 | W
+S N05 | W
+S N17 | W
+S N18 | W
+S N25 | CD
+S N26 | CD
+S J148 | CD
+S N28 | DB
+S N30 | VG,PA
+S N31 | VG
+S N36 | VG
+S N37 | VG
+S N49 | PA
+S N54 | PA
+S N55 | PA
+S N65 | PA
+S N66 | PA
+S N70 | PA
+S N77 | VG
+S N79 | VG
+S N85 | VD
+S N90 | PA,DP
+S N91 | PA
+S N95 | DP,PA
+
+# === verder omhoog bij Patteeuw, vanaf gezinnen die al bevestigd zijn (nieuwe personen Z01 en verder) ===
+# Lievens-De Proost: dezelfde Catharina Buuck, uit haar andere huwelijk (f1100, f1108)
+N Z01 | Petrus | De Proost
+D Z01 | ± 1535 | | 1574 | Zedelgem | PA |
++ Z01 M235 > L289 | B | PA | Catharina Buuck komt twee keer voor: ook als vrouw van Adrianus De Knock
+# De Laere (naam werd door de vergelijker niet herkend)
++ J222 J223 > I229 | B | PA,CD | 
+D J222 | ± 1609 | | 16-12-1669 | Oostkamp | PA |
++ K216 K217 > J222 | B | PA,CD |
+D I229 | 10-08-1660 | Ruddervoorde | 21-12-1716 | Waardamme | PA,JV |
++ M250 M251 > L252 | B | PA |
++ N232 N233 > M250 | B | PA |
+D M250 | ± 1550 | | vóór 1627 | Zwevezele | PA | opa schreef +1611
+D M251 | ± 1550 | | na 1627 | | PA | bij Patteeuw heet zij Egidia
+D N232 | ± 1520 | | ± 1571 | Ingelmunster | PA |
+D N233 | ± 1520 | | ± 1573 | Ingelmunster | PA |
++ O231 O232 > N232 | B | PA | de vader is bevestigd, de moeder staat enkel bij opa
+# Vanden Bussche (f3896, f3380, f3381)
+N Z02 | Egidius | Vanden Bussche
+D Z02 | ± 1520 | | ± 1579 | | PA |
++ Z02 - > M251 | B | PA |
+N Z03 | Germanus | Vanden Bussche
+D Z03 | ± 1485 | | 1545 | Zwevezele | PA |
+N Z04 | Catharina | Vande Couttere
+D Z04 | ± 1485 | | ± 1545 | Zwevezele | PA |
++ Z03 Z04 > Z02 | B | PA |
+N Z05 | Jacobus | Vanden Bussche
+D Z05 | ± 1455 | | | | PA |
++ Z05 - > Z03 | B | PA |
+# Van Dierendonck (f3374, f3377, f3378)
+N Z06 | Christianus | Van Dierendonck
+D Z06 | ± 1510 | | ± 1571 | Zwevezele | PA |
+N Z07 | Anna | Vanden Bussche
+D Z07 | ± 1515 | | ± 1540 | Zwevezele | PA |
++ Z06 Z07 > M244 | B | PA |
+X Z06 Z07 | ± 1535 | | PA
++ Z03 Z04 > Z07 | B | PA |
+N Z08 | Joannes | Van Dierendonck
+D Z08 | ± 1480 | | ± 1547 | | PA |
+N Z09 | Catharina | Vander Meersch
+D Z09 | ± 1480 | | ± 1536 | | PA |
++ Z08 Z09 > Z06 | B | PA |
+X Z08 Z09 | ± 1508 | | PA
+N Z10 | Joannes | Van Dierendonck
+D Z10 | ± 1450 | | | | PA |
++ Z10 - > Z08 | B | PA |
+# Tanghe: de ontbrekende generatie heeft nu een naam (f3817)
+N N51 | Simon | Tanghe
+D N51 | ± 1515 | | 10-09-1578 | Zwevezele | PA |
+N Z11 | Maria | De Witte
+D Z11 | ± 1520 | | na 1585 | | PA |
+- N51 - > M245 | dezelfde vader, nu met naam en met de moeder erbij
++ N51 Z11 > M245 | B | PA |
++ O244 O245 > N51 | B | PA |
+# Logghe, De Ketelaere (f1096, f1097, f1090, f3425)
+D N49 | ± 1557 | | 07-11-1653 | Zedelgem | PA | volgens Patteeuw werd hij dus zo'n 96 jaar; het geboortejaar is een schatting
+N Z12 | Mattheus | Logghe
+D Z12 | ± 1520 | | ± 1574 | Zedelgem | PA |
+N Z13 | Alexandra | Casteleyn
+D Z13 | ± 1520 | | ± 1574 | Zedelgem | PA |
++ Z12 Z13 > N49 | B | PA |
+N Z14 | Egidius | Casteleyn
+D Z14 | ± 1490 | | | | PA |
++ Z14 - > Z13 | B | PA |
+N Z15 | Wouter | De Ketelaere
+D Z15 | ± 1525 | | ± 1584 | Loppem | PA |
+N Z16 | Catharina | Notebaert
+D Z16 | ± 1525 | | ± 1584 | Loppem | PA |
++ Z15 Z16 > N50 | B | PA |
+X Z15 Z16 | ± 1550 | | PA
+N Z17 | Rogier | Notebaert
+D Z17 | ± 1495 | | | | PA |
++ Z17 - > Z16 | B | PA |
+# Lievens, Van Leke (f3548, f2619)
+N Z18 | Nicasius | Lievens
+D Z18 | ± 1475 | | | | PA |
++ Z18 - > N68 | B | PA |
+N Z19 | Jacobus | Vande Weghe
+D Z19 | ± 1470 | | | | PA |
++ Z19 - > N70 | B | PA |
+D N70 | ± 1500 | | | | PA | voornaam onbekend
+# Willaert, De Leersnyder, Vervisch (f4606, f4604, f4673, f4605)
+N Z20 | Adrianus | Willaert
+D Z20 | ± 1580 | | | Zwevezele | PA |
++ Z20 - > N52 | B | PA |
+N Z21 | Guillielmus | De Leersnyder
+D Z21 | ± 1580 | | 1637 | Zwevezele | PA |
+N Z22 | Margaretha | Vervisch
+D Z22 | ± 1580 | | 1628 | Zwevezele | PA |
++ Z21 Z22 > N53 | B | PA |
+N Z23 | Guillielmus | De Leersnyder
+D Z23 | ± 1550 | | | | PA |
++ Z23 - > Z21 | B | PA |
+N Z24 | Petrus | Vervisch
+D Z24 | ± 1550 | | | | PA |
++ Z24 - > Z22 | B | PA |
+# Coppens (f4098, f4100, f4101, f4099)
+D K225 | ± 1610 | | 11-02-1657 | Brugge | PA |
+N Z25 | Petrus | Coppens
+D Z25 | ± 1570 | | 03-04-1650 | Loppem | PA |
+N Z26 | Philipotte | Leenmahieu
+D Z26 | ± 1585 | | 28-12-1619 | Loppem | PA |
++ Z25 Z26 > K225 | B | PA |
+X Z25 Z26 | ± 1612 | | PA
+N Z27 | Guillielmus | Coppens
+D Z27 | ± 1540 | | | | PA |
+N Z28 | Maria | Galle
+D Z28 | ± 1540 | | | | PA |
++ Z27 Z28 > Z25 | B | PA |
+N Z29 | Guillielmus | Galle
+D Z29 | ± 1510 | | | | PA |
++ Z29 - > Z28 | B | PA |
+N Z30 | Anthonius | Leenmahieu
+D Z30 | ± 1555 | | | | PA |
++ Z30 - > Z26 | B | PA |
+# Inghelbeen, De Langhe, Van Aelst (f2992, f2993, f4266, f4267)
+N Z31 | Eloy | Inghelbeen
+D Z31 | ± 1530 | | | | PA |
++ Z31 - > N62 | B | PA |
+N Z32 | Petrus | De Langhe
+D Z32 | ± 1530 | | | | PA |
++ Z32 - > M223 | B | PA |
+N Z33 | Livinus | Van Aelst
+D Z33 | ± 1520 | | vóór 1568 | Dentergem | PA |
+N Z34 | Judoca | Van Betsbrugghe
+D Z34 | ± 1520 | | na 1568 | Dentergem | PA |
++ Z33 Z34 > M212 | B | PA |
+N Z35 | Loys | Van Betsbrugghe
+D Z35 | | | | | PA |
++ Z35 - > Z34 | B | PA |
+# Ramondt, Keurse (f3439, f3541)
+N Z36 | Daneel | Ramondt
+D Z36 | ± 1520 | | | | PA |
+N Z37 | Maria | Keurse
+D Z37 | ± 1520 | | vóór 1571 | | PA |
++ Z36 Z37 > M232 | B | PA |
+N Z38 | Laurentius | Keurse
+D Z38 | ± 1490 | | | | PA |
++ Z38 - > Z37 | B | PA |
+# Goormachtigh (f3679)
+D M229 | ± 1515 | | | | PA |
+D N216 | ± 1485 | | | | PA |
+N Z39 | Margaretha | (onbekend)
+D Z39 | ± 1485 | | | | PA |
+- N216 - > M229 | dezelfde vader, nu met de moeder erbij
++ N216 Z39 > M229 | B | PA |
+# Lampsens: beide takken komen samen bij Michiel (f3561, f3562, f3564, f3565, f3566, f3567)
+D L193 | ± 1575 | | | | PA |
+D M193 | ± 1540 | | | | PA | opa schreef +1606
++ M193 M194 > L193 | B | PA | de vader is bevestigd, de moeder staat enkel bij opa
+N Z40 | Marinus | Lampsens
+D Z40 | ± 1512 | | | | PA |
++ Z40 - > M193 | B | PA |
+N Z41 | Margaretha | Vander Stockt
+D Z41 | ± 1490 | | ± 1524 | | PA |
++ N82 Z41 > Z40 | B | PA | eerste vrouw van Michiel; Cornelie Lievens was de tweede
+N Z42 | Vincentius | Vander Stockt
+D Z42 | ± 1460 | | ± 1535 | | PA |
+N Z43 | Maria | Nombroot
+D Z43 | ± 1465 | | ± 1546 | | PA |
++ Z42 Z43 > Z41 | B | PA |
+N Z44 | Daniel | Vander Stockt
+D Z44 | ± 1430 | | | | PA |
++ Z44 - > Z42 | B | PA |
+# Bibau, Van Nieuwenhuyse (f2610, f2611)
+N Z45 | Wouter | Bibau
+D Z45 | ± 1460 | | na 1522 | | PA |
+N Z46 | Maria | De Dryvere
+D Z46 | ± 1465 | | ± 1511 | Tielt | PA |
++ Z45 Z46 > N40 | B | PA |
+N Z47 | Boudewijn | Van Nieuwenhuyse
+D Z47 | ± 1450 | | | | PA |
++ Z47 - > N41 | B | PA |
+# De Heye, Buuck, De Knock: opa had hier voor de generatie erboven een naam die bij Patteeuw anders is (f3424, f4349, f2636)
+N Z48 | Jacobus | De Heye
+D Z48 | ± 1470 | | ± 1546 | | PA |
+D N66 | ± 1490 | | | | PA |
+D N225 | ± 1495 | | ± 1540 | Loppem | PA | opa schreef 1510-1545
++ Z48 - > N66 | B | PA |
+- O223 - > N225 | opa zette haar eigen naam nog eens bij de ouders; bij Patteeuw is Jacobus De Heye haar vader
++ Z48 - > N225 | B | PA | Joanna en Anna De Heye waren zussen
+D N224 | ± 1490 | | ± 1565 | Loppem | PA | opa schreef 1510
+N Z49 | Jacobus | Buuck
+D Z49 | ± 1460 | | | | PA |
+- O222 - > N224 | bij Patteeuw heet zijn vader Jacobus, niet Joannes
++ Z49 - > N224 | B | PA |
+N Z50 | Cornelius | De Knock
+D Z50 | ± 1490 | | | | PA |
+- O219 - > N221 | bij Patteeuw heet zijn vader Cornelius, niet Adrianus
++ Z50 - > N221 | B | PA |
+# Vanden Berghe, Peelaert (f3924, f3925); Vanden Bussche in Tielt (f4632)
+N Z51 | Elisabeth | Peelaert
+D Z51 | ± 1490 | | ± 1583 | | PA |
+- P288 - > O272 | dezelfde vader, nu met de moeder erbij
++ P288 Z51 > O272 | B | PA |
+N Z52 | Jacobus | Peelaert
+D Z52 | ± 1460 | | | | PA |
++ Z52 - > Z51 | B | PA |
+N Z53 | Amandus | Vanden Bussche
+D Z53 | ± 1530 | Tielt | | | PA | geboorteplaats onzeker
++ Z53 - > N121 | B | PA |
+# laatste losse eindjes: Snauwaert (Deboysere), Van Oosthuyse, Vandenberghe en De Clerck (Cuenen-Duelen)
+N Z54 | Pieter | Snauwaert
+D Z54 | ± 1530 | | 1604 | Tielt | DB |
+N Z55 | Neelke | Vande Walle
+D Z55 | ± 1540 | | 03-04-1601 | Tielt | DB |
++ Z54 Z55 > L169 | B | DB |
+N Z56 | Joannes | Van Oosthuyse
+D Z56 | | | | | CD |
++ Z56 - > K146 | B | CD |
+N Z57 | Joannes | Vanden Berghe
+D Z57 | ± 1474 | Harelbeke | 1531 | | CD |
+N Z58 | Margaretha | Vander Campt
+D Z58 | | | | | CD |
++ Z57 Z58 > L153 | B | CD |
+# Blomme (Cuenen-Duelen I31129)
+D J148 | ± 1568 | | 1635 | | CD |
+N Z59 | Victor | Blomme
+D Z59 | | | | | CD |
++ Z59 - > J148 | B | CD |
+# Van Ryckeghem uit Tielt, tak van Adrianus (Vergote I3542 tot I3555)
+D N35 | ± 1540 | Pittem | 1636 | Tielt | VG |
+N Z60 | Lauwers | Van Ryckeghem
+D Z60 | | | | | VG |
+N Z61 | Pierijne | Bibau
+D Z61 | | | | | VG |
++ Z60 Z61 > N37 | B | VG |
+N Z62 | Lauwers | Van Ryckeghem
+D Z62 | | | | | VG |
++ Z62 - > Z60 | B | VG |
+N Z63 | Pieter | Van Ryckeghem
+D Z63 | ± 1415 | | 1453 | Tielt | VG |
+N Z64 | Maeseline | Veldekin
+D Z64 | ± 1421 | | | | VG |
++ Z63 Z64 > Z62 | C | VG | enkel in één andere stamboom; zo vroeg is dit zonder akte niet hard te maken
+X Z63 Z64 | 1440 | | VG
+N Z65 | Pieter | Van Ryckeghem
+D Z65 | ± 1390 | Tielt | 1445 | Tielt | VG |
+N Z66 | Maeseline | De Brune
+D Z66 | ± 1395 | Gent | 1435 | Tielt | VG |
++ Z65 Z66 > Z63 | C | VG | enkel in één andere stamboom; zo vroeg is dit zonder akte niet hard te maken
+N Z67 | Steven | Van Ryckeghem
+D Z67 | ± 1360 | Ruiselede | 1400 | Tielt | VG |
++ Z67 - > Z65 | C | VG | enkel in één andere stamboom; zo vroeg is dit zonder akte niet hard te maken
+N Z68 | Joannes Baptiste | De Brune
+D Z68 | ± 1372 | Gent | | | VG |
+N Z69 | Claire | Le Noir
+D Z69 | | | | | VG |
++ Z68 Z69 > Z66 | C | VG | enkel in één andere stamboom; zo vroeg is dit zonder akte niet hard te maken
+N Z70 | Gerardus | De Brune
+D Z70 | ± 1350 | Gent | | | VG |
+N Z71 | Gertrude | Pennemans
+D Z71 | | | | | VG |
++ Z70 Z71 > Z68 | C | VG | enkel in één andere stamboom; zo vroeg is dit zonder akte niet hard te maken
+N Z72 | Chrétien | Le Noir
+D Z72 | | | | | VG |
++ Z72 - > Z69 | C | VG | enkel in één andere stamboom; zo vroeg is dit zonder akte niet hard te maken
+# --- 27-12-2026: akten uit de Database Akten West-Vlaanderen (vrijwilligersrab.be) en vergeten bevestigingen
++ E203 E204 > D204 | A | RAB | huwelijksakte Caerels x Vandewalle, Ruddervoorde 09-05-1862, akte 103
++ E206 E207 > D205 | A | RAB | huwelijksakte Caerels x Vandewalle, Ruddervoorde 09-05-1862, akte 103
+X D204 D205 | 09-05-1862 | Ruddervoorde | RAB,VS | akte 103
++ E210 E211 > D209 | A | RAB | huwelijksakte Dumolin x Neutens, Ruddervoorde 04-05-1849, akte 86
++ E213 E214 > D210 | A | RAB | huwelijksakte Dumolin x Neutens, Ruddervoorde 04-05-1849, akte 86
+X D209 D210 | 04-05-1849 | Ruddervoorde | RAB,GN | akte 86
++ F190 F191 > E203 | A | RAB | huwelijksakte Carels x Verheecke, Ruddervoorde 23-02-1832, akte 29; ook zijn overlijdensakte van 27-04-1903, akte 37
++ F201 F202 > E204 | A | RAB | huwelijksakte Carels x Verheecke, Ruddervoorde 23-02-1832, akte 29
+X E203 E204 | 23-02-1832 | Ruddervoorde | RAB | akte 29
++ F204 F205 > E206 | A | RAB | huwelijksakte Vandewalle x Brouckaert, Ruddervoorde 09-10-1834, akte 175
++ F207 F208 > E207 | A | RAB | huwelijksakte Vandewalle x Brouckaert, Ruddervoorde 09-10-1834, akte 175
+X E206 E207 | 09-10-1834 | Ruddervoorde | RAB | akte 175
++ F212 F213 > E210 | A | RAB | huwelijksakte Dumoleyn x Steyaert, Ruddervoorde 07-05-1821, akte 56
++ F215 F216 > E211 | A | RAB | huwelijksakte Dumoleyn x Steyaert, Ruddervoorde 07-05-1821, akte 56
+X E210 E211 | 07-05-1821 | Ruddervoorde | RAB,GS | akte 56
++ F218 F219 > E213 | A | RAB | huwelijksakte Neutens x Vandewoestijne, Oostkamp 17-05-1824, akte 109
++ F221 F222 > E214 | A | RAB | huwelijksakte Neutens x Vandewoestijne, Oostkamp 17-05-1824, akte 109
+X E213 E214 | 17-05-1824 | Oostkamp | RAB,GN | akte 109
+N E213 | Joannes | Neutens
+D D204 | 1834 | Ruddervoorde | 1920 | | GE |
+D E203 | 04-11-1805 | | 27-04-1903 | Ruddervoorde | RAB,BC | werd 97 jaar; overlijdensakte 37 van Ruddervoorde
+D E204 | 26-01-1803 | Sint-Kruis | 09-11-1877 | Ruddervoorde | RAB,BC,CD | bij opa "joanna Vereecke"; de overlijdensakte is van 11-11-1877
++ G185 G186 > F191 | A | RAB | overlijdensakte van Victoria Cogghe, Ruddervoorde 08-03-1851, akte 41, noemt haar ouders
+D F191 | 09-04-1776 | Ruddervoorde | 07-03-1851 | Ruddervoorde | RAB,CO | Beernaert-Corneillie geeft 1771, maar in dat jaar werd volgens de genealogie Cogghe-DeBruyne haar broer Josephus geboren
++ J101 J102 > G182 | B | GN | twee stambomen op Geneanet (martincarels en whoswho) geven dezelfde ouders
++ K99 K100 > J101 | B | GN | twee stambomen op Geneanet (martincarels en whoswho) geven dezelfde ouders
++ D204 D205 > C207 | B | GE | Geni kent Adolphus Augustus als zoon van Isidorius
+D D210 | 1825 | | 1890 | Ruddervoorde | GN | Ruddervoorde of Oostkamp volgens twee stambomen
+D F219 | 1765 | | 11-06-1837 | Oostkamp | RAB | overlijdensakte 132; opa schreef 1835
++ G226 G227 > F219 | A | RAB | overlijdensakte van Barbara Theresia Verhelst, Oostkamp 11-06-1837, akte 132, noemt haar ouders
++ G207 G208 > F205 | A | RAB | huwelijksakte Vandewalle x Debaene, Ruddervoorde 24-04-1797; haar overlijdensakte van 1855 noemt de moeder Anna Marie Tijtgat
++ G204 G205 > F204 | A | RAB | huwelijksakte Vandewalle x Debaene, Ruddervoorde 24-04-1797
+X F204 F205 | 24-04-1797 | Ruddervoorde | RAB,DB |
++ N06 N07 > F212 | A | RAB | huwelijksakte van zijn tweede huwelijk met Maria Anna Teetaert, Zedelgem 03-07-1829, akte 118, noemt zijn ouders
+D D205 | 1835 | | 06-12-1908 | Wingene | RAB,VS | overlijdensakte 175
+D D209 | | | 02-01-1885 | Ruddervoorde | RAB | overlijdensakte 2; opa had geen data
+D D210 | 1825 | | 06-08-1890 | Ruddervoorde | RAB,GN | overlijdensakte 199
+D E206 | 25-01-1805 | Ruddervoorde | 18-01-1888 | Ruddervoorde | RAB,DB | overlijdensakte 14
+D E207 | 1804 | | 17-02-1858 | Ruddervoorde | RAB | overlijdensakte 33
+D E210 | 20-01-1798 | Ruddervoorde | 05-07-1880 | Lichtervelde | RAB,GS | opa schreef 1861, maar dat is het sterfjaar van zijn vrouw; hij hertrouwde op 22-12-1862 in Lichtervelde met Rosalia Demeestere
+D E211 | 23-10-1799 | Ruddervoorde | 15-10-1861 | Ruddervoorde | RAB,GS | overlijdensakte 189
+D E213 | 04-11-1796 | Waardamme | 09-08-1848 | Oostkamp | RAB,GN | opa schreef 1858; overlijdensakte 167
+D E214 | 1793 | | 30-10-1863 | Oostkamp | RAB | opa schreef 1868; overlijdensakte 267
+D F205 | 01-07-1773 | Ruddervoorde | 20-01-1855 | Ruddervoorde | RAB,DB | opa typte 173; overlijdensakte 13
+D F207 | 26-01-1765 | Wingene | 24-12-1835 | Ruddervoorde | W,RAB | overlijdensakte 215
+D F208 | 04-01-1772 | Wingene | 26-05-1855 | Ruddervoorde | W,RAB | opa schreef 1752; overlijdensakte 114 noemt haar ouders
++ G223 G224 > F216 | A | RAB | overlijdensakte van Barbara De Volder, Ruddervoorde 27-03-1842, akte 87, noemt haar ouders
++ G220 G221 > F215 | A | RAB | overlijdensakte van Ludovicus Steyaert, Ruddervoorde 20-09-1834, akte 159, noemt zijn ouders
+D G185 | 22-03-1738 | Egem | 10-12-1790 | Ruddervoorde | RAB,VG |
++ J111 J112 > G185 | A | RAB | doop in Egem, 22-03-1738, met beide ouders
+D G208 | | | | | - | haar naam staat in de huwelijksakte van haar dochter (1797); opa's jaartallen 1712-1736 horen bij een naamgenote
+D F213 | 1773 | | 23-01-1829 | Ruddervoorde | RAB | overlijdensakte 15
++ G217 G218 > F213 | A | RAB | overlijdensakte van Brigitta Clara Willem(s), Ruddervoorde 23-01-1829, akte 15, noemt haar ouders
+N Y01 | Adrianus | Vande Walle
+D Y01 | | | | | RAB |
+N Y02 | Anna Maria | Goormachtigh
+D Y02 | | | | | RAB |
++ Y01 Y02 > G224 | A | RAB | overlijdensakte van Joanna Vandewalle, vrouw van Joannes Devolder, Ruddervoorde 27-01-1826, akte 31; dit had opa nog niet
+D G224 | | | 27-01-1826 | Ruddervoorde | RAB | overlijdensakte 31
+D G223 | 26-04-1755 | Ruddervoorde | 06-06-1808 | Ruddervoorde | DB,RAB | overlijdensakte 24
++ H244 H245 > G223 | A | RAB | overlijdensakte van Joannes De Volder, Ruddervoorde 06-06-1808, akte 24, noemt zijn ouders
+# --- 27-12-2026, dopen Verhelst en Willems
+D G226 | 05-01-1733 | Ruddervoorde | | | RAB | doop in Ruddervoorde op dezelfde dag als opa noteerde
+N Y03 | Matheus | Verhelst
+D Y03 | 24-12-1699 | Ruddervoorde | | | RAB | waarschijnlijk deze doop; de registers van 1700 tot 1706 ontbreken
+N Y04 | Maria | Verhelst
+D Y04 | | | | | RAB |
+- H247 - > G226 | de doopakte van 05-01-1733 noemt Matheus Verhelst als vader, niet Alexandre
++ Y03 Y04 > G226 | A | RAB | doop in Ruddervoorde, 05-01-1733, met beide ouders
+N Y05 | Judocus | Verhelst
+D Y05 | | | | | RAB |
+N Y06 | Adriana | De Wilde
+D Y06 | | | | | RAB |
++ Y05 Y06 > Y03 | C | RAB | enige gevonden doop van een Matheus Verhelst in Ruddervoorde (24-12-1699); de registers hebben een gat
+D I231 | 28-03-1669 | Zedelgem | 1734 | | RAB | opa had enkel het jaar
++ J225 J226 > I231 | A | RAB | doop in Zedelgem, 28-03-1669, met beide ouders
+# --- 27-12-2026, geboorteakten
+D C207 | 09-04-1863 | Ruddervoorde | | | RAB | geboorteakte 68
++ D204 D205 > C207 | A | RAB | geboorteakte van Adolphus, Ruddervoorde 09-04-1863, akte 68, noemt zijn ouders
+D D204 | 30-08-1834 | Ruddervoorde | 1920 | | RAB | geboorteakte 150; het overlijdensjaar komt van opa
+X Y03 Y04 | 01-10-1726 | Ruddervoorde | RAB |
+X Y05 Y06 | 25-05-1688 | Ruddervoorde | RAB |
+X J225 J226 | 21-09-1662 | Zedelgem | RAB |
+D C208 | 15-12-1867 | Ruddervoorde | | | RAB | geboorteakte 267; niet te verwarren met Octavia Dumolin van 10-05-1862, die een andere moeder had
++ D209 D210 > C208 | A | RAB | geboorteakte van Octavia, Ruddervoorde 15-12-1867, akte 267, noemt haar ouders
+D D209 | 23-10-1825 | Ruddervoorde | 02-01-1885 | Ruddervoorde | RAB | geboorteakte 190, overlijdensakte 2; opa had geen data
+D E210 | 26-01-1798 | Ruddervoorde | 05-07-1880 | Lichtervelde | RAB,GS | geboorteakte 9. Opa schreef 1861 als sterfjaar, maar dat is dat van zijn vrouw; hij hertrouwde op 22-12-1862 in Lichtervelde met Rosalia Demeestere
+X F212 F213 | 01-02-1791 | Ruddervoorde | RAB | akte 194; opa noteerde 1791 als sterfjaar
+X I231 I232 | 29-06-1692 | Zedelgem | RAB | akte 306
+D D210 | 20-07-1825 | Oostkamp | 06-08-1890 | Ruddervoorde | RAB,GN | geboorteakte 150, overlijdensakte 199
+X G207 G208 | 06-05-1770 | Ruddervoorde | RAB | akte 54; hij hertrouwde op 06-01-1779 met Rosalia Genoveva Noë
+D G207 | 09-12-1745 | Ruddervoorde | | | RAB | doop van Petrus Jacobus; zijn broer Jacobus (22-08-1748) had dezelfde ouders
+N Y07 | Jacobus | Debaene
+D Y07 | | | | | RAB |
+N Y08 | Joanna | De Gruytere
+D Y08 | | | | | RAB |
+X Y07 Y08 | 04-05-1738 | Oostkamp | RAB |
++ Y07 Y08 > G207 | C | RAB | de enige Petrus Jacobus en de enige Jacobus Debaene die in die jaren in Ruddervoorde gedoopt zijn, zijn allebei kinderen van dit paar; dit had opa nog niet
+X G226 G227 | 11-11-1760 | Waardamme | RAB | akte 3
+D D205 | 18-05-1835 | Ruddervoorde | 06-12-1908 | Wingene | RAB,VS | geboorteakte 106, overlijdensakte 175
+D E206 | 25-01-1805 | Ruddervoorde | 18-01-1888 | Ruddervoorde | RAB,DB | geboorteakte 5, overlijdensakte 14
+# --- 27-12-2026, grootouders van de overgrootouders
+N N01 | Anna Maria | Vande Woestyne
+D N01 | | | | | RAB,LA | bij Lanssens heet ze Vande Rostyne, wat een leesfout lijkt: de overlijdensakte van haar zoon (1816) noemt haar Anne Vandewoestijne. Hij kreeg als natuurlijk kind haar naam
++ - N01 > F221 | A | RAB | overlijdensakte van Louis Vandewoestijne, Oostkamp 30-01-1816, akte 15: enkel de moeder wordt genoemd
+D F221 | 27-10-1767 | Oostkamp | 29-01-1816 | Oostkamp | LA,RAB | natuurlijke zoon van Anna Maria Vande Woestyne; geen vader bekend
++ G229 G230 > F222 | A | RAB | overlijdensakte van Isabella Lanssens, Oostkamp 10-02-1845, akte 19, noemt haar ouders
+D G205 | 04-04-1744 | Ruddervoorde | 13-05-1825 | Ruddervoorde | RAB,DB | opa schreef 04-05-1825; overlijdensakte 116
++ H143 H144 > G205 | A | RAB | overlijdensakte van Joanna Garcon, weduwe van Pantaleon Vandewalle, Ruddervoorde 13-05-1825, akte 116, noemt haar ouders
+D H144 | 28-02-1708 | Tielt | 16-06-1786 | Ruddervoorde | DB,RAB | bij de dopen van haar kinderen Kimpe, in latere akten Himpe of Himpens
++ H256 H257 > G230 | A | RAB | overlijdensakte van Maria Anna Vandooren, Ruddervoorde 23-12-1828, akte 214, noemt haar ouders (de vader zonder voornaam)
+D G227 | 20-01-1741 | Ruddervoorde | | | RAB | opa had de juiste dag, maar schreef 1744
++ H249 H250 > G227 | A | RAB | doop in Ruddervoorde, 20-01-1741, met beide ouders
+D G217 | 18-11-1723 | Ruddervoorde | 1780 | | RAB | opa had enkel het jaar, en dat klopt
++ H232 H233 > G217 | A | RAB | doop in Ruddervoorde, 18-11-1723, met beide ouders
+D H233 | 17-11-1697 | Ruddervoorde | | | RAB | opa had het juiste jaar
+N I235 | Judoca | De Coster
+D I235 | | | | | RAB | opa schreef De Kokere; de doopakte van haar dochter (1697) noemt haar De Coster
++ I234 I235 > H233 | A | RAB | doop in Ruddervoorde, 17-11-1697, met beide ouders
+D I259 | 12-08-1659 | Ruddervoorde | | | RAB | opa had het juiste jaar
++ J254 J255 > I259 | A | RAB | doop in Ruddervoorde, 12-08-1659, met beide ouders
+D I228 | 08-12-1653 | Ruddervoorde | ± 1704 | Ruddervoorde | RAB,PA,JV | opa schreef 1716, het sterfjaar van zijn vrouw
++ J219 J220 > I228 | A | RAB | doop in Ruddervoorde, 08-12-1653, met beide ouders
++ K255 K256 > J254 | A | RAB | doop in Ruddervoorde, 19-04-1617: vader Jacobus Reynaert, moeder enkel als Tanneken; bij zijn broer en zussen heet ze Joanna Dumon
++ J228 J229 > I232 | C | RAB | het ouderpaar bestond en liet in 1684 in Ruddervoorde een zoon Josephus dopen; haar eigen doop is niet gevonden
++ I231 I232 > H232 | C | RAB | het ouderpaar trouwde in 1692 in Zedelgem en liet er in 1694 een zoon Paulus dopen; de doop van Ambrosius zelf (1702) is niet gevonden
++ J245 J246 > I249 | C | RAB | het ouderpaar bestond en liet in 1676 en 1677 in Waregem twee zonen dopen; zijn eigen doop (1674) is niet gevonden
++ J280 J281 > I271 | C | RAB | het ouderpaar liet in 1666, 1669 en 1672 in Koolskamp kinderen dopen; haar eigen doop (1663) is niet gevonden
+# --- Carels in Ruiselede: de rechte lijn
+D J101 | 01-10-1654 | Ruiselede | 1725 | | RAB,SZ | in de registers heet de familie Carels. Hij trouwde drie keer
++ K99 K100 > J101 | A | RAB | doop in Ruiselede, 01-10-1654, met beide ouders (Joannes Carels en Guillielma Houtaman)
++ J101 J102 > G182 | A | RAB | doop in Ruiselede, 10-04-1711, met beide ouders
+X J101 J102 | 18-04-1697 | Ruiselede | RAB | zijn derde huwelijk (1681 Adriana De Windt, 1694 Petronella Vander Putte)
+D J102 | 10-03-1668 | Ruiselede | 1725 | | RAB | opa had het juiste jaar
++ K103 K104 > J102 | A | RAB | doop in Ruiselede, 10-03-1668. De moeder heet daar Francisca, bij drie andere kinderen Judoca. Opa noteerde beide namen
++ H155 H156 > G204 | A | RAB | doop in Ruddervoorde, 22-02-1737, met beide ouders
+D I255 | 02-02-1673 | Ruddervoorde | | | RAB | opa had het juiste jaar
++ J248 J249 > I255 | A | RAB | doop in Ruddervoorde, 02-02-1673, met beide ouders
+X H155 H156 | 02-09-1731 | Ruddervoorde | RAB |
++ K221 K222 > J225 | C | RAB | het ouderpaar liet tussen 1631 en 1643 in Ruddervoorde vijf kinderen dopen; zijn eigen doop is niet gevonden
+X J248 J249 | 23-11-1666 | Ruddervoorde | RAB |
+D H137 | 08-12-1636 | Beveren-Leie | 1691 | | RAB | in een andere stamboom staat 08-02-1636; de index op het doopregister geeft december
++ I140 I141 > H137 | A | RAB | doop in Beveren-aan-de-Leie, 08-12-1636, met beide ouders

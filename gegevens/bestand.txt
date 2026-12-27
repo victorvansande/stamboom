@@ -1,0 +1,18 @@
+Soort|Een kwartierstaat: enkel voorouders, geen broers, zussen of neven. Opa Roger staat in kolom A (cel A204).
+Leesrichting|Van links naar rechts. Elke kolom is één generatie ouder: B zijn ouders, C zijn grootouders, tot kolom CD.
+Vader en moeder|De vader staat boven, de moeder eronder. Tussen haakjes achter de vader staat de cel van hun kind, bijvoorbeeld (E204).
+Codes|"oke" betekent dat opa het had nagekeken. "Zie elders" betekent dat dezelfde persoon al ergens anders staat. Streepjes zijn verbindingslijnen, xxxx is een scheiding.
+Omvang|62.093 cellen met een persoon, verspreid over ruim 80 kolommen. Door herhaling zijn dat zo'n 19.000 verschillende mensen. Lodewijk de Vrome staat er 139 keer in.
+Verdeling|492 cellen gaan over 1500 tot 2000, de eigenlijke familie. De rest is adel, middeleeuwen en oudheid.
+Schade 1: een kolom verdween|Ergens vóór 9 november 2026 viel tussen AR en AS een volledige kolom weg. Vanaf daar wijzen verwijzingen één kolom te ver. 1.210 verwijzingen in 1.141 cellen vonden hun doel niet meer terug.
+Schade 2: verschoven rijen|Bij het invoegen van rijen past Excel zulke verwijzingen niet aan, want voor Excel is "(E204)" gewone tekst. Hele blokken wijzen daardoor tot 1.109 rijen verkeerd. Met herstel klopt 81 % van de controleerbare verwijzingen, zonder herstel 57 %.
+Schade 3: verborgen kolommen|Kolom AX (zo'n 1.281 cellen), BD en BE staan verborgen.
+Schade 4: ballast|Kolom BC bevat 1.048.067 keer ONWAAR. Dat maakt het bestand traag. Er zijn ook 49 foutieve formules.
+Ouder blok|Rijen 97 tot 126, kolommen H tot W, zijn een oudere versie van een deel van de boom, twee kolommen opgeschoven. Daarin staan ook voorouders die nergens anders staan.
+Beste versie|"Version 7" (opgeslagen op 27 december 2026) is de meest volledige. De versie van november verschilt in 57 cellen, de "Kopie van" in 206. Die is ouder.
+Terug te zetten in version 7|G220 = Steyaert Martinus 1739-1781 (F214)
+Terug te zetten in version 7|M244 = Johannes vandierendonck 1540-1583 (L246)
+Terug te zetten in version 7|AJ636 = Ramelin de Créquy 966-989 (AI555)
+Terug te zetten in version 7|AJ637 = Avoisne d'Avesnes +966
+Terug te zetten in version 7|O275 = Anna NN, vrouw van Jan Pantin (overschreven)
+Wat nog kan helpen|Oudere versies (1 tot 6), een back-up of de versiegeschiedenis van OneDrive kunnen de verdwenen kolom teruggeven. Geen van de vier bestanden die ik kreeg, heeft ze nog.
