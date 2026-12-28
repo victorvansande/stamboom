@@ -81,6 +81,7 @@ Voor de kaart staan de gemeenten uit [GeoNames](https://www.geonames.org/) (CC B
 De meeste akten komen uit de index van de Vrijwilligers Rijksarchief Brugge. Hun resultaten staan hier niet integraal, enkel wat over deze familie gaat. `scripts/zoekwerk/haal_rab.py` wacht tien seconden tussen twee aanvragen, zoals die site vraagt: laat dat zo.
 
 - [Database Akten West-Vlaanderen](https://www.vrijwilligersrab.be/), Vrijwilligers Rijksarchief Brugge
+- [Open Archives](https://www.openarchieven.nl/), voor de kant van Rogers moeder: akten van het Rijksarchief Antwerpen (Mol, Geel), het Brabants Historisch Informatie Centrum (Bladel, Reusel, Oirschot) en het RHC Eindhoven (schepenbank en begraafboeken), en bidprentjes
 - [Parochieregisters van Wingene](http://scherrens.free.fr/WINGENE/ix43n2.html), D. Scherrens
 - [Wezenregisters van het Brugse Vrije](https://www.geneaknowhow.net/script/wvl/WezenregistersBrugseVrije3.pdf), G. Tavernier
 - [Wikidata](https://www.wikidata.org/) en [Medieval Lands](https://fmg.ac/Projects/MedLands/), C. Cawley, voor de adel
@@ -92,4 +93,4 @@ De volledige lijst staat op het laatste blad van het Excel-bestand.
 
 ## Wat nog open staat
 
-De kant van Maria Bosmans, de moeder van Roger, is leeg: dat is de helft van zijn afkomst. De huwelijksakte of het trouwboekje van Aimé Caerels en Maria Bosmans noemt haar ouders. De andere open vragen staan in `gegevens/vragen.txt` en op de site bij [Nog te vinden](https://victorvansande.github.io/stamboom/#/namen/zoek).
+De kant van Maria Bosmans, de moeder van Roger, gaat terug tot rond 1660, met 53 voorouders. Elke schakel staat met haar akte in `gegevens/akten-bosmans.txt`, en daar staat ook waar het zoeken stopte. Dat Maria de dochter is van Baptist Bosmans en Clementine Ooms, weet enkel de familie: de huwelijksakte of het trouwboekje van Aimé Caerels en Maria Bosmans zou het bewijzen. De andere open vragen staan in `gegevens/vragen.txt` en op de site bij [Nog te vinden](https://victorvansande.github.io/stamboom/#/namen/zoek).

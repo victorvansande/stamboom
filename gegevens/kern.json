@@ -25,14 +25,17 @@
 "ruw": "Caerels Aimé",
 "ob": "",
 "od": "",
-"g": "",
-"gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
-"jb": null,
-"jd": null
+"g": "27-04-1913",
+"gp": "Halle",
+"o": "30-06-1998",
+"op": "Herentals",
+"src": [
+"BI"
+],
+"nota": "het bidprentje noemt een Bosmans als zijn vrouw",
+"hand": 1,
+"jb": 1913,
+"jd": 1998
 },
 "B206": {
 "id": "B206",
@@ -17301,6 +17304,1141 @@
 "hand": 1,
 "jb": null,
 "jd": null
+},
+"MB01": {
+"id": "MB01",
+"cel": "",
+"v": "Baptist",
+"n": "Bosmans",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "02-01-1873",
+"gp": "Mol",
+"o": "10-10-1952",
+"op": "Herentals",
+"src": [
+"AN",
+"BI"
+],
+"nota": "geboren in Postel, dat bij Mol hoort. In de akten heet hij Joannes Baptista",
+"nieuw": 1,
+"hand": 1,
+"jb": 1873,
+"jd": 1952
+},
+"MB02": {
+"id": "MB02",
+"cel": "",
+"v": "Clementine",
+"n": "Ooms",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "23-12-1874",
+"gp": "Mol",
+"o": "20-09-1951",
+"op": "",
+"src": [
+"AN",
+"BI"
+],
+"nota": "in de akten Clementina",
+"nieuw": 1,
+"hand": 1,
+"jb": 1874,
+"jd": 1951
+},
+"MB03": {
+"id": "MB03",
+"cel": "",
+"v": "Joannes Baptista",
+"n": "Bosmans",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"AN"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB04": {
+"id": "MB04",
+"cel": "",
+"v": "Helena",
+"n": "Van Hoof",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "22-02-1842",
+"gp": "Bladel",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "geboorteakte 5",
+"nieuw": 1,
+"hand": 1,
+"jb": 1842,
+"jd": null
+},
+"MB05": {
+"id": "MB05",
+"cel": "",
+"v": "Joannes Baptista",
+"n": "Ooms",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "16-11-1914",
+"op": "Bladel",
+"src": [
+"BH"
+],
+"nota": "overlijdensakte 26",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1914
+},
+"MB06": {
+"id": "MB06",
+"cel": "",
+"v": "Anna Catharina",
+"n": "Boorts",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"AN"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB07": {
+"id": "MB07",
+"cel": "",
+"v": "Theodorus",
+"n": "Bosmans",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"AN"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB08": {
+"id": "MB08",
+"cel": "",
+"v": "Elisabeth",
+"n": "Bockx",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"AN"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB09": {
+"id": "MB09",
+"cel": "",
+"v": "Willem",
+"n": "Van Hoof",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "31-12-1802",
+"gp": "Bladel",
+"o": "26-07-1882",
+"op": "Bladel",
+"src": [
+"BH"
+],
+"nota": "overlijdensakte 15. In 1809 lieten zijn ouders nog een Willem dopen, maar volgens de bevolkingslijst van 1849 was hij toen 47",
+"nieuw": 1,
+"hand": 1,
+"jb": 1802,
+"jd": 1882
+},
+"MB10": {
+"id": "MB10",
+"cel": "",
+"v": "Catharina",
+"n": "Van Limpt",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "17-06-1816",
+"gp": "Reusel",
+"o": "13-04-1882",
+"op": "Bladel",
+"src": [
+"BH"
+],
+"nota": "overlijdensakte 6",
+"nieuw": 1,
+"hand": 1,
+"jb": 1816,
+"jd": 1882
+},
+"MB11": {
+"id": "MB11",
+"cel": "",
+"v": "Ludovicus",
+"n": "Ooms",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"AN",
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB12": {
+"id": "MB12",
+"cel": "",
+"v": "Dymphna",
+"n": "Willekens",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"AN",
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB13": {
+"id": "MB13",
+"cel": "",
+"v": "Guilielmus",
+"n": "Boorts",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"AN"
+],
+"nota": "woonde in 1858 in Geel, waar hij een dochtertje van negen verloor",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB14": {
+"id": "MB14",
+"cel": "",
+"v": "Maria Theresia",
+"n": "Laenen",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"AN"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB15": {
+"id": "MB15",
+"cel": "",
+"v": "Martinus",
+"n": "Van Hoof",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "31-05-1754",
+"gp": "Bladel",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "gedoopt op 02-06-1754",
+"nieuw": 1,
+"hand": 1,
+"jb": 1754,
+"jd": null
+},
+"MB16": {
+"id": "MB16",
+"cel": "",
+"v": "Maria",
+"n": "Aerts",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "03-05-1768",
+"gp": "Bladel",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "woonde in Tilburg toen ze trouwde",
+"nieuw": 1,
+"hand": 1,
+"jb": 1768,
+"jd": null
+},
+"MB17": {
+"id": "MB17",
+"cel": "",
+"v": "Adriaan",
+"n": "Van Limpt",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "14-11-1786",
+"gp": "Reusel",
+"o": "11-04-1865",
+"op": "Reusel",
+"src": [
+"BH"
+],
+"nota": "overlijdensakte 8",
+"nieuw": 1,
+"hand": 1,
+"jb": 1786,
+"jd": 1865
+},
+"MB18": {
+"id": "MB18",
+"cel": "",
+"v": "Maria Helena",
+"n": "Kerkhofs",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "08-08-1787",
+"gp": "Reusel",
+"o": "21-12-1844",
+"op": "Reusel",
+"src": [
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": 1787,
+"jd": 1844
+},
+"MB19": {
+"id": "MB19",
+"cel": "",
+"v": "Franciscus",
+"n": "Van Hoof",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB20": {
+"id": "MB20",
+"cel": "",
+"v": "Joanna",
+"n": "Jansen",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "14-11-1720",
+"gp": "Bladel",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": 1720,
+"jd": null
+},
+"MB21": {
+"id": "MB21",
+"cel": "",
+"v": "Willem",
+"n": "Aerts",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "kwam uit Reusel. Hij en zijn vrouw maakten op 30-10-1767 hun testament",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB22": {
+"id": "MB22",
+"cel": "",
+"v": "Henrica",
+"n": "Swaenen",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "22-01-1729",
+"gp": "Bladel",
+"o": "",
+"op": "",
+"src": [
+"SB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": 1729,
+"jd": null
+},
+"MB23": {
+"id": "MB23",
+"cel": "",
+"v": "Willem",
+"n": "Van Limpt",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "02-10-1752",
+"gp": "Reusel",
+"o": "11-07-1828",
+"op": "Reusel",
+"src": [
+"BH"
+],
+"nota": "gedoopt als Van Liemdt. Overlijdensakte 8",
+"nieuw": 1,
+"hand": 1,
+"jb": 1752,
+"jd": 1828
+},
+"MB24": {
+"id": "MB24",
+"cel": "",
+"v": "Catharina",
+"n": "Verbeken",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "18-04-1753",
+"gp": "Reusel",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": 1753,
+"jd": null
+},
+"MB25": {
+"id": "MB25",
+"cel": "",
+"v": "Jan Baptist",
+"n": "Kerkhofs",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "08-12-1755",
+"gp": "Reusel",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "hertrouwde op 27-05-1792 met Anna van de Put",
+"nieuw": 1,
+"hand": 1,
+"jb": 1755,
+"jd": null
+},
+"MB26": {
+"id": "MB26",
+"cel": "",
+"v": "Joanna",
+"n": "Van der Heijden",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "17-08-1757",
+"gp": "Reusel",
+"o": "voor 1792",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": 1757,
+"jd": 1792
+},
+"MB27": {
+"id": "MB27",
+"cel": "",
+"v": "Marten",
+"n": "Jansen",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "kwam uit Casteren",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB28": {
+"id": "MB28",
+"cel": "",
+"v": "Maria",
+"n": "Winckels",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB29": {
+"id": "MB29",
+"cel": "",
+"v": "Joannes Baptist",
+"n": "Swaenen",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "22-06-1696",
+"gp": "Oirschot",
+"o": "voor 1762",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "kwam volgens zijn huwelijksakte uit Oirschot. Het is de enige doop met die naam daar",
+"nieuw": 1,
+"hand": 1,
+"jb": 1696,
+"jd": 1762
+},
+"MB30": {
+"id": "MB30",
+"cel": "",
+"v": "Jenneken",
+"n": "Peeters",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB31": {
+"id": "MB31",
+"cel": "",
+"v": "Jan",
+"n": "Van Limpt",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "kwam uit Well en woonde in Reusel",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB32": {
+"id": "MB32",
+"cel": "",
+"v": "Margareta",
+"n": "Maas",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "woonde in Arendonk toen ze trouwde",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB33": {
+"id": "MB33",
+"cel": "",
+"v": "Michael",
+"n": "Verbeken",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "maakte op 01-12-1778 met zijn vrouw een testament",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB34": {
+"id": "MB34",
+"cel": "",
+"v": "Petronella",
+"n": "Hoefmans",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "was weduwe van Dirck Mollen, met wie ze in 1736 trouwde",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB35": {
+"id": "MB35",
+"cel": "",
+"v": "Joannes",
+"n": "Kerkhofs",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "voor 1788",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "was weduwnaar van Antonetta Driedoncx",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1788
+},
+"MB36": {
+"id": "MB36",
+"cel": "",
+"v": "Willemina",
+"n": "Mollen",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "voor 1788",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1788
+},
+"MB37": {
+"id": "MB37",
+"cel": "",
+"v": "Jan",
+"n": "Van der Heijden",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "tussen 1786 en 1787",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "maakte op 22-03-1786 een testament. Op 20-09-1787 verdeelden de kinderen zijn bezit",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1786
+},
+"MB38": {
+"id": "MB38",
+"cel": "",
+"v": "Helena",
+"n": "Sol",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB39": {
+"id": "MB39",
+"cel": "",
+"v": "Hendrik",
+"n": "Peeters",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "voor 1732",
+"op": "",
+"src": [
+"SB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1732
+},
+"MB40": {
+"id": "MB40",
+"cel": "",
+"v": "Clara",
+"n": "Anthonis",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"SB"
+],
+"nota": "in de akte Clara Jan Anthonis: haar vader heette dus Jan",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB41": {
+"id": "MB41",
+"cel": "",
+"v": "Goris",
+"n": "Swaenen",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB42": {
+"id": "MB42",
+"cel": "",
+"v": "Maria",
+"n": "Jordens",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB43": {
+"id": "MB43",
+"cel": "",
+"v": "Bartholomeus",
+"n": "Hoefmans",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "10-01-1733",
+"op": "Reusel",
+"src": [
+"BH",
+"SB"
+],
+"nota": "datum van de begrafenis",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1733
+},
+"MB44": {
+"id": "MB44",
+"cel": "",
+"v": "Hendrik",
+"n": "Kerkhofs",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "10-08-1687",
+"gp": "Reusel",
+"o": "voor 1744",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "was in 1723 schepen van Reusel",
+"nieuw": 1,
+"hand": 1,
+"jb": 1687,
+"jd": 1744
+},
+"MB45": {
+"id": "MB45",
+"cel": "",
+"v": "Catharina",
+"n": "Fabrij",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB46": {
+"id": "MB46",
+"cel": "",
+"v": "Marten",
+"n": "Mollen",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "08-03-1732",
+"op": "Reusel",
+"src": [
+"BH",
+"SB"
+],
+"nota": "kwam uit Postel, waar anderhalve eeuw later ook Baptist Bosmans geboren werd. Datum van de begrafenis",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1732
+},
+"MB47": {
+"id": "MB47",
+"cel": "",
+"v": "Margo",
+"n": "Bruijninckx",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "voor 1749",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "hertrouwde op 21-02-1734 met Jan Louvrijsen",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1749
+},
+"MB48": {
+"id": "MB48",
+"cel": "",
+"v": "Antonius",
+"n": "Sol",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "14-07-1696",
+"gp": "Reusel",
+"o": "",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": 1696,
+"jd": null
+},
+"MB49": {
+"id": "MB49",
+"cel": "",
+"v": "Margareta",
+"n": "Leppens",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "na 1759",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "was in 1759 weduwe",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1759
+},
+"MB50": {
+"id": "MB50",
+"cel": "",
+"v": "Christianus",
+"n": "Kerkhofs",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB51": {
+"id": "MB51",
+"cel": "",
+"v": "Adriana",
+"n": "(onbekend)",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"BH"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"MB52": {
+"id": "MB52",
+"cel": "",
+"v": "Gerit",
+"n": "Sol",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "voor 1732",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1732
+},
+"MB53": {
+"id": "MB53",
+"cel": "",
+"v": "Jenna",
+"n": "Maas",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "voor 1732",
+"op": "",
+"src": [
+"BH",
+"SB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1732
 }
 },
 "R": {
@@ -22453,6 +23591,308 @@
 ],
 "nota": "doop in Waregem, 19-09-1623. Naam, jaar en parochie passen, en vanaf 1649 laat ze daar met Judocus De Leersnyder kinderen dopen"
 }
+],
+"B206": [
+{
+"f": "MB01",
+"m": "MB02",
+"conf": "C",
+"src": [
+"BI"
+],
+"nota": "dat Maria hun dochter was, weet de familie. Het bidprentje van Baptist noemt Clementina Ooms als zijn vrouw. Een akte met Maria erop is nog niet gevonden"
+}
+],
+"MB01": [
+{
+"f": "MB03",
+"m": "MB04",
+"conf": "A",
+"src": [
+"AN"
+],
+"nota": "geboorteakte, Mol 02-01-1873"
+}
+],
+"MB02": [
+{
+"f": "MB05",
+"m": "MB06",
+"conf": "A",
+"src": [
+"AN"
+],
+"nota": "geboorteakte, Mol 23-12-1874"
+}
+],
+"MB03": [
+{
+"f": "MB07",
+"m": "MB08",
+"conf": "A",
+"src": [
+"AN"
+],
+"nota": "huwelijksakte van hun zoon, Mol 30-03-1864. Waar zij vandaan kwamen, is nog niet gevonden"
+}
+],
+"MB04": [
+{
+"f": "MB09",
+"m": "MB10",
+"conf": "A",
+"src": [
+"BH",
+"AN"
+],
+"nota": "geboorteakte, Bladel 22-02-1842, en huwelijksakte, Mol 30-03-1864"
+}
+],
+"MB05": [
+{
+"f": "MB11",
+"m": "MB12",
+"conf": "A",
+"src": [
+"AN",
+"BH"
+],
+"nota": "huwelijksakte, Mol 10-02-1862, en overlijdensakte, Bladel 16-11-1914"
+}
+],
+"MB06": [
+{
+"f": "MB13",
+"m": "MB14",
+"conf": "A",
+"src": [
+"AN"
+],
+"nota": "huwelijksakte, Mol 10-02-1862"
+}
+],
+"MB09": [
+{
+"f": "MB15",
+"m": "MB16",
+"conf": "A",
+"src": [
+"BH"
+],
+"nota": "doop, huwelijksakte en overlijdensakte, Bladel 1802, 1838 en 1882"
+}
+],
+"MB10": [
+{
+"f": "MB17",
+"m": "MB18",
+"conf": "A",
+"src": [
+"BH"
+],
+"nota": "geboorteakte, Reusel 17-06-1816, en huwelijksakte, Bladel 26-05-1838"
+}
+],
+"MB15": [
+{
+"f": "MB19",
+"m": "MB20",
+"conf": "A",
+"src": [
+"BH"
+],
+"nota": "doop, Bladel 02-06-1754"
+}
+],
+"MB16": [
+{
+"f": "MB21",
+"m": "MB22",
+"conf": "A",
+"src": [
+"BH"
+],
+"nota": "doop, Bladel 03-05-1768"
+}
+],
+"MB17": [
+{
+"f": "MB23",
+"m": "MB24",
+"conf": "A",
+"src": [
+"BH"
+],
+"nota": "huwelijksakte, Reusel 30-11-1815, en overlijdensakte, Reusel 11-04-1865"
+}
+],
+"MB18": [
+{
+"f": "MB25",
+"m": "MB26",
+"conf": "A",
+"src": [
+"BH"
+],
+"nota": "doop, Reusel 08-08-1787, en huwelijksakte, Reusel 30-11-1815"
+}
+],
+"MB20": [
+{
+"f": "MB27",
+"m": "MB28",
+"conf": "A",
+"src": [
+"BH"
+],
+"nota": "doop, Bladel 14-11-1720. Haar broer en zussen waren peter en meter van haar kinderen"
+}
+],
+"MB22": [
+{
+"f": "MB29",
+"m": "MB30",
+"conf": "A",
+"src": [
+"SB"
+],
+"nota": "doop, Bladel 22-01-1729, en de verdeling van hun bezit, 05-02-1762"
+}
+],
+"MB23": [
+{
+"f": "MB31",
+"m": "MB32",
+"conf": "A",
+"src": [
+"BH"
+],
+"nota": "doop, Reusel 02-10-1752, en overlijdensakte, Reusel 11-07-1828"
+}
+],
+"MB24": [
+{
+"f": "MB33",
+"m": "MB34",
+"conf": "A",
+"src": [
+"BH"
+],
+"nota": "doop, Reusel 18-04-1753. Haar zus Elisabeth en schoonbroer Joannes Reijkens waren meter en peter van haar kinderen"
+}
+],
+"MB25": [
+{
+"f": "MB35",
+"m": "MB36",
+"conf": "A",
+"src": [
+"BH",
+"SB"
+],
+"nota": "doop, Reusel 08-12-1755, en de verdeling van hun bezit, 30-07-1788"
+}
+],
+"MB26": [
+{
+"f": "MB37",
+"m": "MB38",
+"conf": "A",
+"src": [
+"BH",
+"SB"
+],
+"nota": "doop, Reusel 17-08-1757, en de verdeling van 20-09-1787, die haar met haar man noemt"
+}
+],
+"MB30": [
+{
+"f": "MB39",
+"m": "MB40",
+"conf": "A",
+"src": [
+"SB"
+],
+"nota": "verdeling van hun bezit, Bladel 30-04-1732"
+}
+],
+"MB29": [
+{
+"f": "MB41",
+"m": "MB42",
+"conf": "C",
+"src": [
+"BH"
+],
+"nota": "doop, Oirschot 22-06-1696. Naam, plaats en leeftijd passen, maar geen akte in Bladel noemt zijn ouders"
+}
+],
+"MB34": [
+{
+"f": "MB43",
+"m": "-",
+"conf": "A",
+"src": [
+"BH"
+],
+"nota": "bij haar eerste huwelijk, Bladel 05-02-1736, heet ze Petronella Bartel Hoefmans: dochter van Bartel. In 1701 werd al een Petronella gedoopt, maar die zou bij haar jongste kind 52 geweest zijn"
+}
+],
+"MB35": [
+{
+"f": "MB44",
+"m": "MB45",
+"conf": "A",
+"src": [
+"SB"
+],
+"nota": "verdeling van hun bezit onder de kinderen, 15-03-1753"
+}
+],
+"MB36": [
+{
+"f": "MB46",
+"m": "MB47",
+"conf": "A",
+"src": [
+"SB"
+],
+"nota": "twee akten van 1753 noemen Willemina hun dochter"
+}
+],
+"MB38": [
+{
+"f": "MB48",
+"m": "MB49",
+"conf": "C",
+"src": [
+"BH"
+],
+"nota": "Antonius, Margareta en hun familie waren peter en meter van Helena's kinderen tussen 1743 en 1763. Haar eigen doop is niet bewaard: het doopboek heeft een gat van 1706 tot 1725"
+}
+],
+"MB44": [
+{
+"f": "MB50",
+"m": "MB51",
+"conf": "A",
+"src": [
+"BH"
+],
+"nota": "doop, Reusel 10-08-1687. Hij noemde een zoon Corstiaan en een dochter Adriana, naar zijn ouders"
+}
+],
+"MB48": [
+{
+"f": "MB52",
+"m": "MB53",
+"conf": "A",
+"src": [
+"BH",
+"SB"
+],
+"nota": "doop, Reusel 14-07-1696, en de verdeling onder de kinderen, 24-04-1732"
+}
 ]
 },
 "X": {
@@ -23614,6 +25054,142 @@
 "",
 [
 "RM"
+],
+""
+],
+"MB03+MB04": [
+"30-03-1864",
+"Mol",
+[
+"AN"
+],
+""
+],
+"MB05+MB06": [
+"10-02-1862",
+"Mol",
+[
+"AN"
+],
+""
+],
+"MB09+MB10": [
+"26-05-1838",
+"Bladel",
+[
+"BH"
+],
+"akte 1"
+],
+"MB15+MB16": [
+"15-05-1791",
+"Bladel",
+[
+"BH"
+],
+""
+],
+"MB17+MB18": [
+"30-11-1815",
+"Reusel",
+[
+"BH"
+],
+"akte 4"
+],
+"MB21+MB22": [
+"05-06-1757",
+"Bladel",
+[
+"BH"
+],
+""
+],
+"MB23+MB24": [
+"02-03-1783",
+"Reusel",
+[
+"BH"
+],
+""
+],
+"MB25+MB26": [
+"15-02-1784",
+"Reusel",
+[
+"BH"
+],
+""
+],
+"MB27+MB28": [
+"02-04-1714",
+"Bladel",
+[
+"BH"
+],
+""
+],
+"MB29+MB30": [
+"13-10-1719",
+"Bladel",
+[
+"BH"
+],
+""
+],
+"MB31+MB32": [
+"18-01-1750",
+"Bladel",
+[
+"BH"
+],
+""
+],
+"MB33+MB34": [
+"19-08-1743",
+"Bladel",
+[
+"BH"
+],
+""
+],
+"MB35+MB36": [
+"22-07-1753",
+"Reusel",
+[
+"BH"
+],
+""
+],
+"MB37+MB38": [
+"03-02-1743",
+"Reusel",
+[
+"BH"
+],
+""
+],
+"MB44+MB45": [
+"10-07-1712",
+"Bladel",
+[
+"BH"
+],
+""
+],
+"MB46+MB47": [
+"01-03-1726",
+"Bladel",
+[
+"BH"
+],
+""
+],
+"MB48+MB49": [
+"31-01-1717",
+"Bladel",
+[
+"BH"
 ],
 ""
 ]
@@ -28544,6 +30120,324 @@
 2,
 3
 ]
+],
+"MB01": [
+[
+3,
+6
+]
+],
+"MB03": [
+[
+4,
+12
+]
+],
+"MB07": [
+[
+5,
+24
+]
+],
+"MB08": [
+[
+5,
+25
+]
+],
+"MB04": [
+[
+4,
+13
+]
+],
+"MB09": [
+[
+5,
+26
+]
+],
+"MB15": [
+[
+6,
+52
+]
+],
+"MB19": [
+[
+7,
+104
+]
+],
+"MB20": [
+[
+7,
+105
+]
+],
+"MB27": [
+[
+8,
+210
+]
+],
+"MB28": [
+[
+8,
+211
+]
+],
+"MB16": [
+[
+6,
+53
+]
+],
+"MB21": [
+[
+7,
+106
+]
+],
+"MB22": [
+[
+7,
+107
+]
+],
+"MB29": [
+[
+8,
+214
+]
+],
+"MB41": [
+[
+9,
+428
+]
+],
+"MB42": [
+[
+9,
+429
+]
+],
+"MB30": [
+[
+8,
+215
+]
+],
+"MB39": [
+[
+9,
+430
+]
+],
+"MB40": [
+[
+9,
+431
+]
+],
+"MB10": [
+[
+5,
+27
+]
+],
+"MB17": [
+[
+6,
+54
+]
+],
+"MB23": [
+[
+7,
+108
+]
+],
+"MB31": [
+[
+8,
+216
+]
+],
+"MB32": [
+[
+8,
+217
+]
+],
+"MB24": [
+[
+7,
+109
+]
+],
+"MB33": [
+[
+8,
+218
+]
+],
+"MB34": [
+[
+8,
+219
+]
+],
+"MB43": [
+[
+9,
+438
+]
+],
+"MB18": [
+[
+6,
+55
+]
+],
+"MB25": [
+[
+7,
+110
+]
+],
+"MB35": [
+[
+8,
+220
+]
+],
+"MB44": [
+[
+9,
+440
+]
+],
+"MB50": [
+[
+10,
+880
+]
+],
+"MB51": [
+[
+10,
+881
+]
+],
+"MB45": [
+[
+9,
+441
+]
+],
+"MB36": [
+[
+8,
+221
+]
+],
+"MB46": [
+[
+9,
+442
+]
+],
+"MB47": [
+[
+9,
+443
+]
+],
+"MB26": [
+[
+7,
+111
+]
+],
+"MB37": [
+[
+8,
+222
+]
+],
+"MB38": [
+[
+8,
+223
+]
+],
+"MB48": [
+[
+9,
+446
+]
+],
+"MB52": [
+[
+10,
+892
+]
+],
+"MB53": [
+[
+10,
+893
+]
+],
+"MB49": [
+[
+9,
+447
+]
+],
+"MB02": [
+[
+3,
+7
+]
+],
+"MB05": [
+[
+4,
+14
+]
+],
+"MB11": [
+[
+5,
+28
+]
+],
+"MB12": [
+[
+5,
+29
+]
+],
+"MB06": [
+[
+4,
+15
+]
+],
+"MB13": [
+[
+5,
+30
+]
+],
+"MB14": [
+[
+5,
+31
+]
 ]
 },
 "BR": {
@@ -28702,6 +30596,22 @@
 "CO": [
 "Genealogie Cogghe-DeBruyne",
 "http://cogghe-debruyne.blogspot.com/"
+],
+"AN": [
+"Akten uit Mol en Geel (Rijksarchief Antwerpen), via Open Archives",
+"https://www.openarchieven.nl/"
+],
+"BH": [
+"Doop-, trouw- en overlijdensakten van Bladel, Reusel en Oirschot (BHIC), via Open Archives",
+"https://www.openarchieven.nl/"
+],
+"SB": [
+"Schepenbank en begraafboeken van Bladel en Reusel (RHC Eindhoven), via Open Archives",
+"https://www.openarchieven.nl/"
+],
+"BI": [
+"Bidprentjes, via Open Archives",
+"https://www.openarchieven.nl/"
 ],
 "HW": [
 "'t Hof van Wingene (Wikipedia)",

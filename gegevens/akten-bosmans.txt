@@ -1,0 +1,93 @@
+De kant van Maria Bosmans, de moeder van Roger: elke schakel met haar akte (december 2026).
+
+Alles is gevonden via Open Archives. Zo open je een akte: https://www.openarchieven.nl/ gevolgd door de code.
+abb = Rijksarchief Antwerpen (Mol, Geel), bhi = Brabants Historisch Informatie Centrum (Bladel, Reusel, Oirschot),
+rhe = RHC Eindhoven (schepenbank en begraafboeken), rmd, fvo, dbe en cfg = verzamelingen bidprentjes.
+Gelezen is de index op de akte, niet de ingescande bladzijde. De codes MB01 enzovoort zijn die uit corr.txt.
+
+GENERATIE 2 EN 3
+Aimé Caerels (B205), geboren Halle 27-04-1913, overleden Herentals 30-06-1998, partner Bosmans
+  bidprentje dbe:2db93ab9-3adb-edca-627a-5b62b4d4b5c7, cfg:519f35f0-152a-865f-966f-4a52e017468b
+  Welk Halle het is, zegt het bidprentje niet. Hij staat er dus niet mee op de kaart.
+Baptist Bosmans (MB01)
+  geboorte Mol 02-01-1873 abb:9b28ab06-3a97-1a0e-4c51-d51ca1eed896
+  bidprentje, met Clementina Ooms als partner rmd:B8998CD5-01EB-4D29-B356-32B6FE726F74
+Clementine Ooms (MB02)
+  geboorte Mol 23-12-1874 abb:8fde1ea9-051d-b4b6-ea4d-0c209fb2151d
+  bidprentje fvo:3f6c2871-2ba5-4217-46d8-8c87753eb978
+Dat Maria Bosmans (B206) hun dochter was, weet de familie. Er is nog geen akte met haar naam gevonden.
+
+GENERATIE 4 EN 5
+Joannes Baptista Bosmans x Helena van Hoof (MB03, MB04), Mol 30-03-1864 abb:e39aeaa4-d5fe-ca42-922d-12744623fa3f
+  noemt zijn ouders Theodorus Bosmans en Elisabeth Bockx (MB07, MB08)
+  huwelijk van zijn zus Anna Catharina, 1867 abb:4f497cd5-d592-e8eb-51b3-154e1d850551
+Joannes Baptista Ooms x Anna Catharina Boorts (MB05, MB06), Mol 10-02-1862 abb:42c440a7-b1ab-a095-b326-a1c4bb9548de
+  noemt zijn ouders Ludovicus Ooms en Dymphna Willekens (MB11, MB12), en de hare Guilielmus Boorts en Maria Theresia Laenen (MB13, MB14)
+  overlijden J.B. Ooms, Bladel 16-11-1914 bhi:4b6880e3-fe4d-4398-4a1d-468a6fbab82e
+  overlijden Elisabetha Boorts, dochtertje van negen, Geel 14-06-1858 abb:e00acfa7-897f-002c-c73c-9c6a1694e0b1
+  huwelijk Carolus Boorts, broer, 1864 abb:5c17e4b7-777f-bc43-f6e2-23cace0703f3
+Helena van Hoof (MB04), geboorte Bladel 22-02-1842 bhi:810733c4-14e8-fc0d-e7e0-791c28e2003d
+Willem van Hoof x Catharina van Limpt (MB09, MB10), Bladel 26-05-1838 bhi:ae1a8cea-151d-be40-0574-98cc05eca717
+  doop Willem 31-12-1802 bhi:9a75be55-ed01-9a70-f35c-0cf13c2d4e52, overlijden bhi:6154712f-810e-056a-6dc1-ce49836c59fe
+  een tweede Wilhelmus met dezelfde ouders, 10-10-1809 bhi:f2372de5-472d-714a-2314-862015ab2991
+  geboorte Catharina 17-06-1816 bhi:c5f0449b-1332-c07c-bead-1b40a31350f4, overlijden bhi:76d92ead-9f1b-3510-7bf4-cda8e027f5e3
+
+GENERATIE 6
+Martinus van Hoof x Maria Aerts (MB15, MB16), Bladel 15-05-1791 bhi:e757172e-1cb4-6d98-9f13-83fd4ff812a8
+  doop Martinus bhi:334182b0-0121-8bec-b41d-3966fe100bf1, doop Maria bhi:a45bb9a6-2364-a3f8-8eb1-3415c324fd9d
+Adriaan van Limpt x Maria Helena Kerkhofs (MB17, MB18), Reusel 30-11-1815 bhi:0cf1dcaf-b894-5d29-644b-5a3071f32421
+  doop Adriaan 14-11-1786 bhi:1102ea4f-e43d-bb2d-8c87-b3d8003db606, overlijden bhi:343c50e9-f395-64d5-bdfb-2824eaf954c4
+  doop Maria Helena bhi:8433d759-def8-1089-8801-435257d4abcd, overlijden bhi:64bbccbd-52be-fafb-1eb8-2d4d6cc85133
+
+GENERATIE 7
+Franciscus van Hoof x Joanna Jansen (MB19, MB20): uit de doop van Martinus, 02-06-1754
+  doop Joanna bhi:6eec2d45-8039-0e6e-d83a-bd4676169481
+Willem Aerts x Henrica Swaenen (MB21, MB22), Bladel 05-06-1757 bhi:d805d631-bd05-c118-4774-93604b82ed20
+  doop Henrica 22-01-1729 rhe:05617AF9-25C5-4E91-88CB-3AEBE6283C6C, testament 30-10-1767 rhe:05958A67-290B-4AF1-9256-3E6B62982293
+Willem van Limpt x Catharina Verbeken (MB23, MB24), Reusel 02-03-1783 bhi:3377a972-a109-979a-c86e-f443089440d3, ook Bladel bhi:8136683c-fa08-688a-2909-232d5aff8a12
+  doop Willem 02-10-1752 bhi:0b44d22a-1cf0-390c-278e-9db322f0274b, overlijden bhi:42fb7691-ec20-a912-cd69-4210c4ff061f
+  doop Catharina 18-04-1753 bhi:a0fef814-89d3-9277-57d1-68dc24385ee3, doop zus Elisabeth 1751 bhi:36551a14-ca38-9521-3ec8-2caab622570b
+  de familie Verbeken als peter en meter, 1784 bhi:0ef7b9bd-ce33-a6e1-bb29-4ab67a5e5193, 1791 bhi:4b5c699c-c3bb-9b8f-3137-c4636ac702e1
+Jan Baptist Kerkhofs x Joanna van der Heijden (MB25, MB26), Reusel 15-02-1784 bhi:236ba800-8c26-90a3-0e36-b8911edbcfad
+  doop J.B. bhi:180710b2-8610-5382-a13e-ae40ef4a08fc, doop Joanna bhi:94fc5462-c5c4-511f-c4d5-686725475fcd
+  hij hertrouwde op 27-05-1792 bhi:6a0e28d7-0c91-b1df-b334-3b64c7d0670c
+
+GENERATIE 8
+Marten Jansen x Maria Winckels (MB27, MB28), Bladel 02-04-1714 bhi:ed04a5a2-c1f2-8366-972c-e0236a40ebc9
+Joannes Baptist Swaenen x Jenneken Peeters (MB29, MB30), Bladel 13-10-1719 bhi:5f670786-407c-1f0f-89e2-36a12880ca4b
+  verdeling van hun bezit 05-02-1762 rhe:BDA86584-8BE3-42CD-A919-44AD56CF9004
+Jan van Limpt x Margareta Maas (MB31, MB32), Bladel 18-01-1750 bhi:9b4956ee-6fa1-0dde-369c-c7c795bf80b4
+Michael Verbeken x Petronella Hoefmans (MB33, MB34), Bladel 19-08-1743 bhi:da9fd0a4-c70b-ff93-dbbf-75571cf6dfae
+  testament 01-12-1778 rhe:69D1878B-C49A-4FAD-BBBE-76C5842174F6
+  haar eerste huwelijk, met Dirck Mollen, 05-02-1736 bhi:ab4d904d-a546-78d9-1304-b8b09a87fac7
+Joannes Kerkhofs x Willemina Mollen (MB35, MB36), Reusel 22-07-1753 bhi:b10a1f0f-3486-1b13-0689-6f75c9907a0e, ook bhi:c57b7572-8271-d3d6-cab4-a17a75e6bf33
+  verdeling 30-07-1788 rhe:6BBCA1B8-FF76-4632-B1D5-10C7AF4491B4
+Jan van der Heijden x Helena Sol (MB37, MB38), Reusel 03-02-1743 bhi:c92fab4f-13a0-4e49-b27c-ad91eb44de2d
+  testament 22-03-1786 rhe:E2FE99C9-DB2E-4542-A1A9-6D6ABB92E56A, verdeling 20-09-1787 rhe:22BDB4FB-B394-4A20-AB19-056C02BA828D
+
+GENERATIE 9
+Hendrik Peeters x Clara Jan Anthonis (MB39, MB40): verdeling 30-04-1732 rhe:2716C818-2942-4734-8BF8-A54D8647BCB7
+Goris Swaenen x Maria Jordens (MB41, MB42), waarschijnlijk: doop Joannes Baptist, Oirschot 22-06-1696 bhi:287998fb-27e2-ddcc-a1d7-38f27a09ec39
+Bartholomeus Hoefmans (MB43): begraven 10-01-1733 rhe:CC37B9B1-8649-4E34-ACB4-4077914981CB
+Hendrik Kerkhofs x Catharina Fabrij (MB44, MB45), Bladel 10-07-1712 bhi:87d77d72-7c06-34b3-d7c0-25c861f8bd81
+  verdeling 15-03-1753 rhe:63C82817-D1E9-46DA-AA2B-58B75CF16103
+Marten Mollen x Margo Bruijninckx (MB46, MB47), Bladel 01-03-1726 bhi:380deac4-2612-ce36-0b04-e27b4ede4523
+  begraven 08-03-1732 rhe:ECE38FF8-8F9E-4BC2-8164-7AFC73E663D8, zij hertrouwd 21-02-1734 bhi:36ea8998-d3ed-c780-2dbe-3637608a1227
+  akten van 1753 over Willemina rhe:2708980B-ECFD-4916-B65A-B9BD975D521A, rhe:BA09D7FA-8C56-4D59-A870-0B32373673F3
+Antonius Sol x Margareta Leppens (MB48, MB49), Bladel 31-01-1717 bhi:7ca590d8-ea23-ce19-1a48-154d8058dfc0
+  Waarschijnlijk: de doop van Helena is niet bewaard, maar hun familie was peter en meter van haar kinderen.
+
+GENERATIE 10
+Christianus Kerkhofs x Adriana (MB50, MB51): doop Hendrik, Reusel 10-08-1687 bhi:c951cfeb-b72f-efd4-8a8b-5ad912a44d2b
+Gerit Sol x Jenna Maas (MB52, MB53): doop Antonius, Reusel 14-07-1696 bhi:38000581-5d66-6a6a-2860-705b45f5788b
+  verdeling 24-04-1732 rhe:A4E6D772-9A31-4AF6-93F8-6F6953C7B383
+
+WAAR HET ZOEKEN STOPTE
+- Theodorus Bosmans en Elisabeth Bockx: geen eigen akte in Open Archives. Hun huwelijk moet van voor 1840 zijn.
+- Ludovicus Ooms en Dymphna Willekens, Guilielmus Boorts en Maria Theresia Laenen: idem.
+  Mogelijk, maar niet bewezen: Ludovicus Ooms, overleden Mol 21-10-1878 (65 jaar), zoon van Guillielmus Ooms en Helena De Roy,
+  in 1850 hertrouwd met Rosalia van Leuven (abb:c728b1ec-1a97-a5bd-9333-5515b181b7fa).
+- Franciscus van Hoof: geen doop gevonden.
+- Jan van der Heijden: mogelijk een zoon van Jan van der Heijden en Anthonet Spoormans, Reusel 1696. Niet bewezen.
+- Petronella Hoefmans: een doop van 1701 past niet, want dan was ze 52 bij haar jongste kind.
+- Catharina Fabrij, Margareta Leppens, Margo Bruijninckx: geen doop gevonden. Het doopboek van Reusel heeft een gat van 1706 tot 1725.

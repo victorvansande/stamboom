@@ -110,7 +110,7 @@ async function alles(b) {
   await p.evaluate(() => { const r = $('.tijdvak input'); r.value = 5; r.dispatchEvent(new Event('input')); }); await wacht(1400);
   ok('een vroege eeuw toont Europa met de adel', await stand() == 'europa' && await p.evaluate(() => $$('.plaatsen circle.adel').length > 9), await p.textContent('.tijdvak output'));
   await p.click('.gaten summary');
-  ok('de kaart zegt wat er ontbreekt', /van de 759 familieleden.*Maria Bosmans/s.test(await p.textContent('.gaten')));
+  ok('de kaart zegt wat er ontbreekt', /van de 812 familieleden.*Maria Bosmans/s.test(await p.textContent('.gaten')));
   await naar('#/kaart/Brugge');
   ok('de kaart opent op een plaats', /Brugge/.test(await p.textContent('.pl-kop')));
   await p.click('.pl-kop button'); await wacht(200);
@@ -225,8 +225,9 @@ async function terug(b) {
   const tak = await p.evaluate(() => V1.focus);
   await p.click('.kaartje [data-inzoom]'); await wacht(1100);
   ok('de tak van het kind is één vertakking terug', await p.evaluate(t => V1.focus == N[t][K], tak));
+  const voor = await stand();
   await p.mouse.move(700, 400); for (let i = 0; i < 5; i++) { await p.mouse.wheel(0, -200); await wacht(50); } await wacht(500);
-  await knop(); ok('Terug: een reeks keer zoomen is één stap', await p.evaluate(t => V1.focus == N[t][K] && V1.stand.z == 0, tak));
+  const gezoomd = await stand() != voor; await knop(); ok('Terug: een reeks keer zoomen is één stap', gezoomd && await stand() == voor);
   const na = []; for (let i = 0; i < 3; i++) { await knop(); na.push(await stand()); }
   ok('Terug: van tak naar persoon naar de hele boom, stap voor stap', na.join() == s.reverse().join(), na.join(' '));
   await p.click('.zoomers [data-z="+"]'); await wacht(500); await p.keyboard.press('Escape'); await wacht(1000);

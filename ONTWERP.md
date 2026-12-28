@@ -4,7 +4,7 @@ De regels komen uit het ontwerp van victorvansande.be, aangepast aan een stamboo
 
 ## Kleur
 
-De acht families van de betovergrootouders hebben elk een kleur (`--t0` tot `--t7` in `style.css`). `--t8` is de adel en `--tx` de kant van Rogers moeder. In de boom en de eenvoudige versie neemt de hele grond de kleur aan van de familie waar je zit (`body[data-tak]` zet `--toon`). De andere pagina's hebben elk hun eigen kleur.
+De acht families van de betovergrootouders aan de kant van Rogers vader hebben elk een kleur (`--t0` tot `--t7` in `style.css`). `--t8` is de adel en `--t9` Bosmans, de familie van zijn moeder: die is veel minder ver uitgezocht en krijgt daarom één kleur voor alles. In de boom heeft haar kant per lijn wat meer plaats, anders loopt ze als één streep langs de onderrand. In de boom en de eenvoudige versie neemt de hele grond de kleur aan van de familie waar je zit (`body[data-tak]` zet `--toon`). De andere pagina's hebben elk hun eigen kleur.
 
 De kleuren zijn getest op kleurenblindheid en contrast. Een kleur staat nooit alleen: elke lijn heeft ook een naam.
 
@@ -22,7 +22,9 @@ Niets beweegt uit zichzelf, behalve de opening van de startpagina. Daar groeit d
 
 ## Namen op de boom
 
-De acht families staan in de titelletter en in de kleur van hun tak, op een recht stuk van die tak dat er plaats voor laat. Een persoon staat in de gewone letter en in de inktkleur. Waar een naam toch over een lijn valt, vervaagt de lijn zacht rond de letters. Een harde omlijning vond Victor lelijk. In de code: eerst alle vervaging, dan pas alle letters, want anders gomt de ene naam de andere weg.
+De negen families staan in de titelletter en in de kleur van hun tak, op een recht stuk van die tak dat er plaats voor laat. Een persoon staat in de gewone letter en in de inktkleur. Waar een naam toch over een lijn valt, vervaagt de lijn zacht rond de letters. Een harde omlijning vond Victor lelijk. In de code: eerst alle vervaging, dan pas alle letters, want anders gomt de ene naam de andere weg.
+
+Bij een leven staat ° voor de geboorte en † voor het overlijden, met de geboorteplaats meteen na het geboortejaar: "° 1834 Ruddervoorde  † 1920". Naast een naam staat een klein teken voor man of vrouw (`mv()` in `hulp.js`), in de kleur van de tak. Victor vroeg dat enkel waar het logisch is. Het staat dus niet in kolommen tot 215 px, op de tijdlijn en in de hele boom, want daar staan de namen al dicht op elkaar. Is er naast een lange naam geen plaats, dan valt het teken weg en niet het einde van de naam.
 
 ## Wie dit maakte
 
@@ -68,7 +70,7 @@ Roger staat gewoon links en de oudste voorouders rechts. Met "Draai om" is het a
 
 ## De hele boom
 
-Op "Alles" zijn 2.294 namen te klein om te lezen. In het paneel staat daarom wat er gebeurt met wie je aanwijst, en die keuze blijft bewaard:
+Op "Alles" zijn 2.347 namen te klein om te lezen. In het paneel staat daarom wat er gebeurt met wie je aanwijst, en die keuze blijft bewaard:
 
 - **Groter** (de standaard) werkt zoals de apps op een Apple Watch: rond de muis rekt de boom op tot de namen leesbaar zijn. Enkel de buurt maakt plaats, de rest blijft staan. Er is niets om te leren, dus dit is ook de duidelijkste keuze voor wie de computer minder kent.
 - **Hele tak** klapt de tak open van wie je aanwijst, als een boompje op een blad boven de rest. Bij "Jaren" krijgt daar iedereen een eigen regel.
@@ -92,7 +94,7 @@ Bij "Jaren" staat bovenaan een balk met twee jaartallen, het eerste en het laats
 - een jaartal is een zwarte knop met pijltjes, zodat je ziet dat hij schuift. Het werkt ook met de pijltjes van het toetsenbord. Wat erachter ligt, toont hoeveel mensen er toen leefden.
 - de boom schuift mee terwijl je sleept, en rechts staat hoeveel voorouders er in beeld zijn. Bij weinig mensen verschijnen de namen vanzelf.
 - het wiel, de zoomknoppen en slepen in de boom veranderen dezelfde twee jaartallen. Er is dus maar één manier waarop iets in beeld komt.
-- valt het begin van de acht families buiten beeld, dan staan hun namen aan de rechterrand, op de hoogte van hun lijnen. Ze vagen weg zolang je iemand aanwijst.
+- valt het begin van de families buiten beeld, dan staan hun namen aan de rechterrand, op de hoogte van hun lijnen. Ze vagen weg zolang je iemand aanwijst.
 - "Wie leefde er in" staat er niet: daar dient de balk al voor.
 
 Het paneel links klapt in met "Verberg", zodat enkel de boom overblijft. Dan staat er een zwarte knop "Toon opties" linksonder, op de hoogte van de zoomknoppen, waar de boom nooit komt. De keuze blijft bewaard.
@@ -109,7 +111,7 @@ Ze opent op de streek tussen Brugge en Tielt. Een kaartje van heel België toont
 
 De knop onderaan heeft drie standen: de streek, heel België en heel Europa. Europa is er voor de adel, die goud kleurt; van dichtbij staan zijn lijnen zwak, anders verdwijnt de streek eronder. Tot 1500 gaat de schuiver per eeuw, daarna per 25 jaar, en de kaart vliegt vanzelf naar waar de mensen van dat tijdvak zitten.
 
-Elke cirkel is een geboorteplaats, of de plaats van overlijden als de geboorteplaats niet bekend is. Onder "Wat er nog ontbreekt" staat hoeveel mensen een plaats hebben, en dat de kant van Maria Bosmans leeg is. Dat blijft staan: zonder die uitleg lijkt het alsof iedereen uit West-Vlaanderen kwam.
+Elke cirkel is een geboorteplaats, of de plaats van overlijden als de geboorteplaats niet bekend is. Onder "Wat er nog ontbreekt" staat hoeveel mensen een plaats hebben, en hoe weinig er aan de kant van Maria Bosmans gevonden is. Dat blijft staan. De kaart opent op West-Vlaanderen, want daar woonden de meesten. De woorden "Rogers vader" en "zijn moeder" in de uitleg vliegen naar elk hun streek, anders lijkt het alsof iedereen uit West-Vlaanderen kwam.
 
 ## Half venster
 

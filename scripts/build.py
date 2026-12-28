@@ -41,6 +41,10 @@ BR={'W':('Parochieregisters van Wingene (index Scherrens)','http://scherrens.fre
 'RAB':('Database Akten West-Vlaanderen (Vrijwilligers Rijksarchief Brugge), index op de akten','https://www.vrijwilligersrab.be/'),
 'GE':('Geni, zoekresultaten','https://www.geni.com/search?search_type=people&names=Caerels'),
 'CO':('Genealogie Cogghe-DeBruyne','http://cogghe-debruyne.blogspot.com/'),
+'AN':('Akten uit Mol en Geel (Rijksarchief Antwerpen), via Open Archives','https://www.openarchieven.nl/'),
+'BH':('Doop-, trouw- en overlijdensakten van Bladel, Reusel en Oirschot (BHIC), via Open Archives','https://www.openarchieven.nl/'),
+'SB':('Schepenbank en begraafboeken van Bladel en Reusel (RHC Eindhoven), via Open Archives','https://www.openarchieven.nl/'),
+'BI':('Bidprentjes, via Open Archives','https://www.openarchieven.nl/'),
 'HW':("'t Hof van Wingene (Wikipedia)","https://nl.wikipedia.org/wiki/'t_Hof_van_Wingene")}
 ALIAS={'O118':'L186','O119':'L187','P119':'M187','P120':'M188','Q120':'M241','Q121':'M242','P122':'N44','L241':'M237','L242':'M238'}
 def net(s):

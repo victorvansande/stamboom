@@ -12,8 +12,9 @@ const FAM=N.map((p,i)=>i).filter(i=>N[i][TK]!=ADEL);
 // alle kinderen die in de boom staan, en langs hoeveel wegen iemand bij Roger uitkomt (kwartierverlies)
 const KI=N.map(()=>[]); N.forEach((p,i)=>[p[F],p[M]].forEach(o=>o>=0&&KI[o].push(i)));
 const WEG=N.map(()=>0); const wegen=i=>WEG[i]||=i?KI[i].reduce((s,k)=>s+wegen(k),0):1;
-const TAKKEN=[16,17,18,19,20,21,22,23].map(n=>IX.get(String(n)));
-const kleur=i=>'var(--t'+(N[i][TK]<0?'x':N[i][TK])+')';
+// de acht families aan de kant van Rogers vader, en de familie van zijn moeder (tak 9, want 8 is de adel)
+const MOEDER=9, TAKKEN=[16,17,18,19,20,21,22,23,3].map(n=>IX.get(String(n)));
+const kleur=i=>'var(--t'+N[i][TK]+')';
 
 const naam=i=>(N[i][V]+' '+N[i][NM]).trim();
 const kortNaam=i=>N[i][TK]==ADEL?naam(i):(N[i][V].split(' ')[0]+' '+N[i][NM]).trim();
@@ -24,13 +25,16 @@ const MND=['januari','februari','maart','april','mei','juni','juli','augustus','
 const vast=s=>/^\d\d-\d\d-\d{4}$/.test(s);
 const datum=s=>{s=String(s);const m=s.match(/^(± )?(?:(\d\d)-)?(\d\d)-(\d{4})$/);return m?(m[1]?'rond ':'')+(m[2]?+m[2]+' ':'')+MND[m[3]-1]+' '+m[4]:s.replace(/^± ?/,'rond ').replace(/^voor /,'vóór ')};
 const opDatum=s=>vast(s)?'op '+datum(s):/^(\d\d-)?\d{3,4}$/.test(s)?'in '+datum(s):datum(s);
-const jaren=(i,pl)=>{const p=N[i],a=jaar(p[GB]),b=jaar(p[OV]),r=teken(p[GB])+a,e=teken(p[OV])+b;return (a&&b?r+' - '+e:a?'° '+r:b?'† '+e:'')+(pl&&p[GP]?', '+p[GP].split(' of ')[0]:'')};
+// ° 1834 Wingene  † 1920: de plaats staat bij de geboorte, want daar hoort ze bij
+const jaren=(i,pl)=>{const p=N[i],a=jaar(p[GB]),b=jaar(p[OV]),r=teken(p[GB])+a,e=teken(p[OV])+b;return [a&&'°\u00a0'+r+(pl&&p[GP]?' '+p[GP].split(' of ')[0]:''),b&&'†\u00a0'+e,!a&&pl&&p[GP]&&'uit '+p[GP].split(' of ')[0]].filter(Boolean).join('\u2002')};
 const ouders=i=>[N[i][F],N[i][M]].filter(x=>x>=0);
 const pad=i=>{const r=[];for(;i>=0;i=N[i][K])r.push(i);return r};
 const voorouders=i=>{const s=new Set,r=[i];while(r.length)for(const p of ouders(r.pop()))if(!s.has(p)){s.add(p);r.push(p)}return s};
 const AANTAL=(()=>{const c=[];return i=>c[i]??=voorouders(i).size})();
 // S zegt of iemand als vader of moeder in de boom staat, dus over Roger zelf zegt het niets
 const vrouw=i=>i>0&&N[i][S]=='m', hij=i=>vrouw(i)?'zij':'hij', Hij=i=>vrouw(i)?'Zij':'Hij', zijn=i=>vrouw(i)?'haar':'zijn';
+// het teken voor man of vrouw, naast een naam. Een schermlezer hoort het al in de verwantschap (moeder van Roger)
+const mv=i=>`<svg class="mv" viewBox="0 0 20 20" aria-hidden="true"><use href="#g-${vrouw(i)?'v':'m'}"/></svg>`;
 const n1=(n,e,m)=>n+' '+(n==1?e:m), dui=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 
 // Wie kijkt er? 0 = Roger zelf, 1 = kind, 2 = kleinkind, 3 = achterkleinkind: elke verwantschap schuift mee op
@@ -59,16 +63,18 @@ const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘
 const ga=h=>{location.hash=h};
 const voorNaam=i=>N[i][TK]==ADEL?naam(i):N[i][V].split(' ')[0]||naam(i);
 const tip=(h,x,y)=>{const t=$('#tip');if(!h){t.hidden=true;return}t.innerHTML=h;t.hidden=false;const r=t.getBoundingClientRect();t.style.translate=Math.max(8,Math.min(innerWidth-r.width-8,x+16))+'px '+(y+r.height+24>innerHeight?y-r.height-14:y+18)+'px'};
-const tipPersoon=i=>`<b>${esc(naam(i))}</b><span>${esc(jaren(i,1))}</span><span>${esc(relatie(i))}</span>`;
+const tipPersoon=i=>`<b>${esc(naam(i))} ${mv(i)}</b><span>${esc(jaren(i,1))}</span><span>${esc(relatie(i))}</span>`;
 
 // de boom als silhouet, met de weg naar één persoon erop. De vormen staan één keer in de pagina (<defs>).
 // hoe ver elke generatie van Roger staat (0 tot 1): voorbij de familie dichter op elkaar, en breder waar een tak ver opzij springt
 const GENS=Math.max(...N.map(p=>p[G])), GX=[0,0];
 {const sprong=Array(GENS+1).fill(0);N.forEach((p,i)=>{if(i)sprong[p[G]]=Math.max(sprong[p[G]],Math.abs(p[Y]-N[p[K]][Y]))});
  for(let g=2;g<=GENS;g++)GX[g]=GX[g-1]+(g<=20?1:.55)+(g>13?Math.max(0,sprong[g]-.09)*7:0);for(let g=2,t=GX[GENS];g<=GENS;g++)GX[g]/=t}
-const SX=i=>4+GX[N[i][G]]*190, SY=i=>6+(({0:.5,1:.47,2:.6})[i]??N[i][Y])*88, tak1=(a,b)=>{const m=(SX(a)+SX(b))/2;return `M${SX(a).toFixed(1)} ${SY(a).toFixed(1)}C${m.toFixed(1)} ${SY(a).toFixed(1)} ${m.toFixed(1)} ${SY(b).toFixed(1)} ${SX(b).toFixed(1)} ${SY(b).toFixed(1)}`};
+// Roger en zijn vader iets dichter bij het midden, dan zijn de eerste stappen niet zo steil
+const YB={0:.6,1:.45}, yv=i=>YB[i]??N[i][Y];
+const SX=i=>4+GX[N[i][G]]*190, SY=i=>6+yv(i)*88, tak1=(a,b)=>{const m=(SX(a)+SX(b))/2;return `M${SX(a).toFixed(1)} ${SY(a).toFixed(1)}C${m.toFixed(1)} ${SY(a).toFixed(1)} ${m.toFixed(1)} ${SY(b).toFixed(1)} ${SX(b).toFixed(1)} ${SY(b).toFixed(1)}`};
 {const p={};for(const i of N.keys())if(i)p[N[i][TK]]=(p[N[i][TK]]||'')+tak1(N[i][K],i);
- document.body.insertAdjacentHTML('afterbegin',`<svg class="defs" aria-hidden="true"><defs><g id="g-sil">${Object.entries(p).map(([t,d])=>`<path style="stroke:var(--t${t<0?'x':t})" d="${d}"/>`).join('')}</g><path id="g-be" vector-effect="non-scaling-stroke" d="${LAND.be}"/><path id="g-buur" d="${LAND.buur}"/><path id="g-prov" vector-effect="non-scaling-stroke" d="${LAND.prov}"/></defs></svg>`)}
+ document.body.insertAdjacentHTML('afterbegin',`<svg class="defs" aria-hidden="true"><defs><path id="g-m" d="M12.6 7.4 17.5 2.5M12.8 2.5h4.7v4.7M13.5 11.7a5.2 5.2 0 1 1-10.4 0a5.2 5.2 0 1 1 10.4 0"/><path id="g-v" d="M10 12.2v6.6M6.9 15.8h6.2M15.2 7a5.2 5.2 0 1 1-10.4 0a5.2 5.2 0 1 1 10.4 0"/><g id="g-sil">${Object.entries(p).map(([t,d])=>`<path style="stroke:var(--t${t})" d="${d}"/>`).join('')}</g><path id="g-be" vector-effect="non-scaling-stroke" d="${LAND.be}"/><path id="g-buur" d="${LAND.buur}"/><path id="g-prov" vector-effect="non-scaling-stroke" d="${LAND.prov}"/></defs></svg>`)}
 const silhouet=i=>{const r=i==null?[]:pad(i);return `<svg class="sil" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use class="gewoon" href="#g-sil"/>${r.length?`<path class="weg" d="${r.slice(0,-1).map((q,n)=>tak1(r[n+1],q)).join('')}"/>`:''}</svg>`};
 // Europa ligt eronder als grove kaart, met een gat waar de fijne kaart van België en de buren komt
 const EU='<use class="eu" href="europa.svg?v=1#e"/><rect class="zeevak" x="-918" y="-1272" width="5596" height="4934"/>';

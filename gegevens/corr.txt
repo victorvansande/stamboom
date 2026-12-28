@@ -1334,3 +1334,155 @@ D N263 | | | 1604 | | RM |
 N N261 | Maria | Lampsins
 D N261 | | | | | WD,QG | opa noteerde Maria van Steelant
 + N260 N261 > M315 | B | WD,QG |
+# ---- De kant van Maria Bosmans, Rogers moeder: Mol, Bladel en Reusel, 28-12-2026 (de akten staan in gegevens/akten-bosmans.txt)
+D B205 | 27-04-1913 | Halle | 30-06-1998 | Herentals | BI | het bidprentje noemt een Bosmans als zijn vrouw
+N MB01 | Baptist | Bosmans
+D MB01 | 02-01-1873 | Mol | 10-10-1952 | Herentals | AN,BI | geboren in Postel, dat bij Mol hoort. In de akten heet hij Joannes Baptista
+N MB02 | Clementine | Ooms
+D MB02 | 23-12-1874 | Mol | 20-09-1951 | | AN,BI | in de akten Clementina
++ MB01 MB02 > B206 | C | BI | dat Maria hun dochter was, weet de familie. Het bidprentje van Baptist noemt Clementina Ooms als zijn vrouw. Een akte met Maria erop is nog niet gevonden
+N MB03 | Joannes Baptista | Bosmans
+D MB03 | | | | | AN |
+N MB04 | Helena | Van Hoof
+D MB04 | 22-02-1842 | Bladel | | | BH | geboorteakte 5
+X MB03 MB04 | 30-03-1864 | Mol | AN |
++ MB03 MB04 > MB01 | A | AN | geboorteakte, Mol 02-01-1873
+N MB05 | Joannes Baptista | Ooms
+D MB05 | | | 16-11-1914 | Bladel | BH | overlijdensakte 26
+N MB06 | Anna Catharina | Boorts
+D MB06 | | | | | AN |
+X MB05 MB06 | 10-02-1862 | Mol | AN |
++ MB05 MB06 > MB02 | A | AN | geboorteakte, Mol 23-12-1874
+N MB07 | Theodorus | Bosmans
+D MB07 | | | | | AN |
+N MB08 | Elisabeth | Bockx
+D MB08 | | | | | AN |
++ MB07 MB08 > MB03 | A | AN | huwelijksakte van hun zoon, Mol 30-03-1864. Waar zij vandaan kwamen, is nog niet gevonden
+N MB09 | Willem | Van Hoof
+D MB09 | 31-12-1802 | Bladel | 26-07-1882 | Bladel | BH | overlijdensakte 15. In 1809 lieten zijn ouders nog een Willem dopen, maar volgens de bevolkingslijst van 1849 was hij toen 47
+N MB10 | Catharina | Van Limpt
+D MB10 | 17-06-1816 | Reusel | 13-04-1882 | Bladel | BH | overlijdensakte 6
+X MB09 MB10 | 26-05-1838 | Bladel | BH | akte 1
++ MB09 MB10 > MB04 | A | BH,AN | geboorteakte, Bladel 22-02-1842, en huwelijksakte, Mol 30-03-1864
+N MB11 | Ludovicus | Ooms
+D MB11 | | | | | AN,BH |
+N MB12 | Dymphna | Willekens
+D MB12 | | | | | AN,BH |
++ MB11 MB12 > MB05 | A | AN,BH | huwelijksakte, Mol 10-02-1862, en overlijdensakte, Bladel 16-11-1914
+N MB13 | Guilielmus | Boorts
+D MB13 | | | | | AN | woonde in 1858 in Geel, waar hij een dochtertje van negen verloor
+N MB14 | Maria Theresia | Laenen
+D MB14 | | | | | AN |
++ MB13 MB14 > MB06 | A | AN | huwelijksakte, Mol 10-02-1862
+N MB15 | Martinus | Van Hoof
+D MB15 | 31-05-1754 | Bladel | | | BH | gedoopt op 02-06-1754
+N MB16 | Maria | Aerts
+D MB16 | 03-05-1768 | Bladel | | | BH | woonde in Tilburg toen ze trouwde
+X MB15 MB16 | 15-05-1791 | Bladel | BH |
++ MB15 MB16 > MB09 | A | BH | doop, huwelijksakte en overlijdensakte, Bladel 1802, 1838 en 1882
+N MB17 | Adriaan | Van Limpt
+D MB17 | 14-11-1786 | Reusel | 11-04-1865 | Reusel | BH | overlijdensakte 8
+N MB18 | Maria Helena | Kerkhofs
+D MB18 | 08-08-1787 | Reusel | 21-12-1844 | Reusel | BH |
+X MB17 MB18 | 30-11-1815 | Reusel | BH | akte 4
++ MB17 MB18 > MB10 | A | BH | geboorteakte, Reusel 17-06-1816, en huwelijksakte, Bladel 26-05-1838
+N MB19 | Franciscus | Van Hoof
+D MB19 | | | | | BH |
+N MB20 | Joanna | Jansen
+D MB20 | 14-11-1720 | Bladel | | | BH |
++ MB19 MB20 > MB15 | A | BH | doop, Bladel 02-06-1754
+N MB21 | Willem | Aerts
+D MB21 | | | | | BH,SB | kwam uit Reusel. Hij en zijn vrouw maakten op 30-10-1767 hun testament
+N MB22 | Henrica | Swaenen
+D MB22 | 22-01-1729 | Bladel | | | SB |
+X MB21 MB22 | 05-06-1757 | Bladel | BH |
++ MB21 MB22 > MB16 | A | BH | doop, Bladel 03-05-1768
+N MB23 | Willem | Van Limpt
+D MB23 | 02-10-1752 | Reusel | 11-07-1828 | Reusel | BH | gedoopt als Van Liemdt. Overlijdensakte 8
+N MB24 | Catharina | Verbeken
+D MB24 | 18-04-1753 | Reusel | | | BH |
+X MB23 MB24 | 02-03-1783 | Reusel | BH |
++ MB23 MB24 > MB17 | A | BH | huwelijksakte, Reusel 30-11-1815, en overlijdensakte, Reusel 11-04-1865
+N MB25 | Jan Baptist | Kerkhofs
+D MB25 | 08-12-1755 | Reusel | | | BH | hertrouwde op 27-05-1792 met Anna van de Put
+N MB26 | Joanna | Van der Heijden
+D MB26 | 17-08-1757 | Reusel | voor 1792 |  | BH |
+X MB25 MB26 | 15-02-1784 | Reusel | BH |
++ MB25 MB26 > MB18 | A | BH | doop, Reusel 08-08-1787, en huwelijksakte, Reusel 30-11-1815
+N MB27 | Marten | Jansen
+D MB27 | | | | | BH | kwam uit Casteren
+N MB28 | Maria | Winckels
+D MB28 | | | | | BH |
+X MB27 MB28 | 02-04-1714 | Bladel | BH |
++ MB27 MB28 > MB20 | A | BH | doop, Bladel 14-11-1720. Haar broer en zussen waren peter en meter van haar kinderen
+N MB29 | Joannes Baptist | Swaenen
+D MB29 | 22-06-1696 | Oirschot | voor 1762 | | BH,SB | kwam volgens zijn huwelijksakte uit Oirschot. Het is de enige doop met die naam daar
+N MB30 | Jenneken | Peeters
+D MB30 | | | | | BH,SB |
+X MB29 MB30 | 13-10-1719 | Bladel | BH |
++ MB29 MB30 > MB22 | A | SB | doop, Bladel 22-01-1729, en de verdeling van hun bezit, 05-02-1762
+N MB31 | Jan | Van Limpt
+D MB31 | | | | | BH | kwam uit Well en woonde in Reusel
+N MB32 | Margareta | Maas
+D MB32 | | | | | BH | woonde in Arendonk toen ze trouwde
+X MB31 MB32 | 18-01-1750 | Bladel | BH |
++ MB31 MB32 > MB23 | A | BH | doop, Reusel 02-10-1752, en overlijdensakte, Reusel 11-07-1828
+N MB33 | Michael | Verbeken
+D MB33 | | | | | BH,SB | maakte op 01-12-1778 met zijn vrouw een testament
+N MB34 | Petronella | Hoefmans
+D MB34 | | | | | BH,SB | was weduwe van Dirck Mollen, met wie ze in 1736 trouwde
+X MB33 MB34 | 19-08-1743 | Bladel | BH |
++ MB33 MB34 > MB24 | A | BH | doop, Reusel 18-04-1753. Haar zus Elisabeth en schoonbroer Joannes Reijkens waren meter en peter van haar kinderen
+N MB35 | Joannes | Kerkhofs
+D MB35 |  |  | voor 1788 |  | BH,SB | was weduwnaar van Antonetta Driedoncx
+N MB36 | Willemina | Mollen
+D MB36 |  |  | voor 1788 |  | BH,SB |
+X MB35 MB36 | 22-07-1753 | Reusel | BH |
++ MB35 MB36 > MB25 | A | BH,SB | doop, Reusel 08-12-1755, en de verdeling van hun bezit, 30-07-1788
+N MB37 | Jan | Van der Heijden
+D MB37 |  |  | tussen 1786 en 1787 |  | BH,SB | maakte op 22-03-1786 een testament. Op 20-09-1787 verdeelden de kinderen zijn bezit
+N MB38 | Helena | Sol
+D MB38 | | | | | BH,SB |
+X MB37 MB38 | 03-02-1743 | Reusel | BH |
++ MB37 MB38 > MB26 | A | BH,SB | doop, Reusel 17-08-1757, en de verdeling van 20-09-1787, die haar met haar man noemt
+N MB39 | Hendrik | Peeters
+D MB39 |  |  | voor 1732 |  | SB |
+N MB40 | Clara | Anthonis
+D MB40 | | | | | SB | in de akte Clara Jan Anthonis: haar vader heette dus Jan
++ MB39 MB40 > MB30 | A | SB | verdeling van hun bezit, Bladel 30-04-1732
+N MB41 | Goris | Swaenen
+D MB41 | | | | | BH |
+N MB42 | Maria | Jordens
+D MB42 | | | | | BH |
++ MB41 MB42 > MB29 | C | BH | doop, Oirschot 22-06-1696. Naam, plaats en leeftijd passen, maar geen akte in Bladel noemt zijn ouders
+N MB43 | Bartholomeus | Hoefmans
+D MB43 | | | 10-01-1733 | Reusel | BH,SB | datum van de begrafenis
++ MB43 - > MB34 | A | BH | bij haar eerste huwelijk, Bladel 05-02-1736, heet ze Petronella Bartel Hoefmans: dochter van Bartel. In 1701 werd al een Petronella gedoopt, maar die zou bij haar jongste kind 52 geweest zijn
+N MB44 | Hendrik | Kerkhofs
+D MB44 | 10-08-1687 | Reusel | voor 1744 |  | BH,SB | was in 1723 schepen van Reusel
+N MB45 | Catharina | Fabrij
+D MB45 | | | | | BH,SB |
+X MB44 MB45 | 10-07-1712 | Bladel | BH |
++ MB44 MB45 > MB35 | A | SB | verdeling van hun bezit onder de kinderen, 15-03-1753
+N MB46 | Marten | Mollen
+D MB46 | | | 08-03-1732 | Reusel | BH,SB | kwam uit Postel, waar anderhalve eeuw later ook Baptist Bosmans geboren werd. Datum van de begrafenis
+N MB47 | Margo | Bruijninckx
+D MB47 |  |  | voor 1749 |  | BH,SB | hertrouwde op 21-02-1734 met Jan Louvrijsen
+X MB46 MB47 | 01-03-1726 | Bladel | BH |
++ MB46 MB47 > MB36 | A | SB | twee akten van 1753 noemen Willemina hun dochter
+N MB48 | Antonius | Sol
+D MB48 | 14-07-1696 | Reusel | | | BH,SB |
+N MB49 | Margareta | Leppens
+D MB49 |  |  | na 1759 |  | BH,SB | was in 1759 weduwe
+X MB48 MB49 | 31-01-1717 | Bladel | BH |
++ MB48 MB49 > MB38 | C | BH | Antonius, Margareta en hun familie waren peter en meter van Helena's kinderen tussen 1743 en 1763. Haar eigen doop is niet bewaard: het doopboek heeft een gat van 1706 tot 1725
+N MB50 | Christianus | Kerkhofs
+D MB50 | | | | | BH |
+N MB51 | Adriana | (onbekend)
+D MB51 | | | | | BH |
++ MB50 MB51 > MB44 | A | BH | doop, Reusel 10-08-1687. Hij noemde een zoon Corstiaan en een dochter Adriana, naar zijn ouders
+N MB52 | Gerit | Sol
+D MB52 |  |  | voor 1732 |  | BH,SB |
+N MB53 | Jenna | Maas
+D MB53 |  |  | voor 1732 |  | BH,SB |
++ MB52 MB53 > MB48 | A | BH,SB | doop, Reusel 14-07-1696, en de verdeling onder de kinderen, 24-04-1732

@@ -2,10 +2,8 @@
 const LABEL_VAST=new Map([[0,'Roger'],...TAKKEN.map(i=>[i,N[i][NM]])]);
 {for(const n of ['Karel de Grote','Clovis I','Boudewijn V van Vlaanderen','Margaretha II van Vlaanderen']){const i=N.findIndex(p=>p[TK]==ADEL&&p[NM]==n);if(i>=0)LABEL_VAST.set(i,n+', '+N[i][J])}
  LABEL_VAST.set(IX.get('759'),'Joanna van Haveskercke')}
-// Roger, zijn vader en zijn moeder dichter bij het midden: zijn moeder heeft (nog) geen voorouders
-const YB={0:.5,1:.47,2:.6}, yv=i=>YB[i]??N[i][Y];
 // op de startpagina staat de titel linksboven: de stam vertrekt daar lager en de eerste stappen zijn breder
-const YS=new Map([[0,.66],[1,.64],[2,.78],[IX.get('4'),.5],[IX.get('5'),.74],[IX.get('8'),.33],[IX.get('9'),.43],[IX.get('10'),.63],[IX.get('11'),.815]]), XS=[0,.03,.11,.22,.315,.4];
+const YS=new Map([[0,.72],[1,.62],[IX.get('4'),.5],[IX.get('5'),.74],[IX.get('8'),.33],[IX.get('9'),.43],[IX.get('10'),.63],[IX.get('11'),.815]]), XS=[0,.03,.11,.22,.315,.4];
 
 // de boom als takken: wie hangt achter wie, van boven naar onder, en hoeveel mensen telt elke tak
 const KINDEREN=N.map(()=>[]),TAKMAAT=N.map(()=>1);N.forEach((p,i)=>{if(p[K]>=0)KINDEREN[p[K]].push(i)});KINDEREN.forEach(k=>k.sort((a,b)=>N[a][Y]-N[b][Y]));
@@ -22,7 +20,7 @@ function veld(c,o={}){
   const liggend=()=>!(start&&innerWidth<=900);
   // omgedraaid staan de oudste links en Roger rechts. Bij Jaren is dat altijd zo, en rechtop staat Roger onderaan
   const spiegel=()=>om&&!s.tijd&&liggend(), kantK=()=>spiegel()?-1:1;
-  function kleuren(){const g=getComputedStyle(c),e=document.createElement('i'),k=v=>{e.style.color='var('+v+')';return getComputedStyle(e).color};c.parentNode.append(e);kl={bg:k('--bg'),ink:k('--ink'),dim:k('--dim'),lijn:k('--lijn')};e.remove();for(const t of [0,1,2,3,4,5,6,7,8,'x'])kl['t'+t]=g.getPropertyValue('--t'+t).trim()}
+  function kleuren(){const g=getComputedStyle(c),e=document.createElement('i'),k=v=>{e.style.color='var('+v+')';return getComputedStyle(e).color};c.parentNode.append(e);kl={bg:k('--bg'),ink:k('--ink'),dim:k('--dim'),lijn:k('--lijn')};e.remove();for(const t of [0,1,2,3,4,5,6,7,8,9])kl['t'+t]=g.getPropertyValue('--t'+t).trim()}
   function maat(){W=c.clientWidth;H=c.clientHeight;dpr=Math.min(2,devicePixelRatio||1);c.width=W*dpr;c.height=H*dpr;leg()}
   const xg=g=>.015+GX[g]*.97;
   /* Bij Jaren kies je welke jaren je ziet. xj zegt waar een jaar op de hele tijdas ligt (voor 1330 dichter op elkaar), en jx het
@@ -51,9 +49,9 @@ function veld(c,o={}){
   const schuifJaren=d=>{const [a,b]=BER;d=Math.max(VOL[0]-a,Math.min(VOL[1]-b,d));return [a+d,b+d]};
   // een kritisch gedempte veer: ongeveer een halve seconde, zonder schok aan het begin en zonder terugveren
   function veer(P_,U,D,d,w=7.5,kort){const ek=Math.exp(-w*d);let m=0;for(let i=0;i<P_.length;i++){if(kort){P_[i]=D[i];U[i]=0;continue}const a=P_[i]-D[i],j=(U[i]+w*a)*d;P_[i]=D[i]+(a+j)*ek;U[i]=(U[i]-w*j)*ek;m=Math.max(m,Math.abs(P_[i]-D[i]),Math.abs(U[i])*.03)}return m}
-  /* Op de startpagina krijgt elk van de acht families een recht stuk stengel, met de naam erbovenop: zo staan de namen onder elkaar
+  /* Op de startpagina krijgt elke familie een recht stuk stengel, met de naam erbovenop: zo staan de namen onder elkaar
      en raken ze geen enkele tak. klein: op een smal of laag scherm. */
-  let stengel=0;const klein=()=>W<1100||H<470, opStam=i=>stengel&&TAKKEN.includes(i);
+  let stengel=0;const klein=()=>W<1100||H<470, opStam=i=>stengel&&TAKKEN.includes(i), stam=i=>opStam(i)?i==2?92:stengel:0;
   function leg(){if(s.tijd){naarJaren(0,1);return}const l=liggend(),sp=spiegel();stengel=start&&l?klein()?120:142:0;const bov=start?10:34,ond=start?10:o.onder?o.onder():90;
     N.forEach((p,i)=>{const u=xg(p[G]);
       if(start&&l){PX[i]=p[G]<6?W*XS[p[G]]:W*.4+stengel+(GX[p[G]]-GX[5])/(1-GX[5])*(W*.585-stengel);PY[i]=bov+(YS.get(i)??N[i][Y])*(H-bov-ond)}
@@ -62,13 +60,13 @@ function veld(c,o={}){
       if(sp)PX[i]=W-PX[i]})}
   const sx=v=>v*z.k+z.x, sy=v=>v*z.ky+z.y, zk=()=>Math.sqrt(z.k*z.ky);
   const leeft=i=>N[i][J]<=s.jaar&&eind(i)>=s.jaar;
-  const fel=i=>(!s.tijd||ZIE[i])&&(s.tak<0||N[i][TK]==s.tak||(s.tak>=0&&N[i][G]<5&&pad(TAKKEN[s.tak]??IX.get('759')).includes(i)))&&(!s.zeker||i==0||!los(N[i][K],i));
+  const fel=i=>(!s.tijd||ZIE[i])&&(s.tak<0||N[i][TK]==s.tak||(s.tak>=0&&N[i][G]<5&&pad(s.tak==ADEL?IX.get('759'):TAKKEN.find(q=>N[q][TK]==s.tak)).includes(i)))&&(!s.zeker||i==0||!los(N[i][K],i));
   const ax=i=>VX?VX[i]:sx(PX[i]), ay=i=>VY?VY[i]:sy(PY[i]);
   // u zegt hoeveel van het takje er al staat, van 0 tot 1: enkel tijdens de opening is dat minder dan alles
-  function takje(q,a,b,u=1){const px=ax(a)+(opStam(a)?stengel*kantK():0),py=ay(a),bx=ax(b),by=ay(b);
+  function takje(q,a,b,u=1){const px=ax(a)+stam(a)*kantK(),py=ay(a),bx=ax(b),by=ay(b);
     if(Math.max(px,bx)<-20||Math.min(px,bx)>W+20||Math.max(py,by)<-20||Math.min(py,by)>H+20)return;
     q.moveTo(px,py);if(s.tijd){q.lineTo(px,by);return}
-    const l=liggend(),m=l?(px+bx)/2:(py+by)/2,st=opStam(b)?stengel*kantK():0,v=st?Math.min(1,u*1.6):u;
+    const l=liggend(),m=l?(px+bx)/2:(py+by)/2,st=stam(b)*kantK(),v=st?Math.min(1,u*1.6):u;
     if(v<1){const g=(p0,p1,p2,p3)=>{const a_=p0+(p1-p0)*v,b_=p1+(p2-p1)*v,c_=p2+(p3-p2)*v,d=a_+(b_-a_)*v,e=b_+(c_-b_)*v;return [a_,d,d+(e-d)*v]},X=l?g(px,m,m,bx):g(px,px,bx,bx),Y_=l?g(py,py,by,by):g(py,m,m,by);q.bezierCurveTo(X[0],Y_[0],X[1],Y_[1],X[2],Y_[2])}
     else l?q.bezierCurveTo(m,py,m,by,bx,by):q.bezierCurveTo(px,m,bx,m,bx,by);
     if(st&&u>.625)q.lineTo(bx+st*(u-.625)/.375,by)}
@@ -90,12 +88,12 @@ function veld(c,o={}){
       if(!Q.has(key))Q.set(key,[new Path2D,p[TK],w,d,f]);const q=Q.get(key)[0];const u=er(i);if(u&&(!s.tijd||ZIE[p[K]]))takje(q,p[K],i,u);
       if(s.tijd){q.moveTo(PX[i],PY[i]);q.lineTo(xe(i),PY[i])}}});
     if(s.tijd&&ZIE[0]){const q=new Path2D;q.moveTo(PX[0],PY[0]);q.lineTo(xe(0),PY[0]);Q.set('r',[q,0,4,0,1])}
-    for(const [q,t,w,d,f] of Q.values()){x.strokeStyle=kl['t'+(t<0?'x':t)];x.lineWidth=t==ADEL&&(s.tijd?RIJ<4:zk()<3)?(start?.9:focus?1.1:.8):w;x.globalAlpha=(f?(d&&!ruim()?.55:.92):.1)*(licht>=0&&!focus?.28:1);x.setLineDash(d&&ruim()?[5,5]:[]);x.stroke(q)}
+    for(const [q,t,w,d,f] of Q.values()){x.strokeStyle=kl['t'+t];x.lineWidth=t==ADEL&&(s.tijd?RIJ<4:zk()<3)?(start?.9:focus?1.1:.8):w;x.globalAlpha=(f?(d&&!ruim()?.55:.92):.1)*(licht>=0&&!focus?.28:1);x.setLineDash(d&&ruim()?[5,5]:[]);x.stroke(q)}
     x.setLineDash([]);x.globalAlpha=1;
     if(s.jaar){for(const i of N.keys())if(leeft(i)&&fel(i)){stip(i,4.5)}}
     if(licht>=0){const r=pad(licht);x.strokeStyle=kl.ink;x.lineWidth=start?2.6:3;const q=new Path2D;for(let n=0;n<r.length-1;n++)takje(q,r[n+1],r[n]);x.stroke(q);for(const i of r)stip(i,i==licht?6:3.5,i==licht?null:kl.ink)}
     if(focus){for(const i of focus)stip(i,i==licht?6:2.6)}else if(licht<0&&(s.tijd?RIJ>=3.2:zk()>=2))for(const i of N.keys())if(fel(i))stip(i,2.6)}
-  const stip=(i,r,k)=>{const a=ax(i),b=ay(i);if(a<-9||a>W+9||b<-9||b>H+9)return;x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=k||kl['t'+(N[i][TK]<0?'x':N[i][TK])];x.fill();if(r>4){x.strokeStyle=kl.bg;x.lineWidth=2;x.stroke()}};
+  const stip=(i,r,k)=>{const a=ax(i),b=ay(i);if(a<-9||a>W+9||b<-9||b>H+9)return;x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=k||kl['t'+N[i][TK]];x.fill();if(r>4){x.strokeStyle=kl.bg;x.lineWidth=2;x.stroke()}};
   function as(){const T=top(),[a,b]=NU.map(jx);x.font='500 13px "Familjen Grotesk"';x.fillStyle=kl.dim;x.strokeStyle=kl.lijn;x.lineWidth=1;x.textAlign='center';let vorig=-99;
     for(const [lo,hi] of [[a,Math.min(b,1330)],[Math.max(a,1330),b]]){if(hi-lo<1)continue;const px=(xt(hi)-xt(lo))/(hi-lo),st=[10,20,50,100,200].find(n=>n*px>(W<600?46:62))||400;
       for(let j=st*Math.ceil((lo-.5)/st);j<=hi+.5;j+=st){const v=xt(j);if(v<14||v>W-14||v-vorig<44)continue;vorig=v;x.beginPath();x.moveTo(v,T+30);x.lineTo(v,H);x.stroke();x.fillText(j,Math.max(18,Math.min(W-18,v)),T+20)}}}
@@ -106,12 +104,13 @@ function veld(c,o={}){
   const MIST=document.createElement('canvas');MIST.width=MIST.height=64;{const m=MIST.getContext('2d'),d=m.createImageData(64,64);for(let i=0;i<4096;i++){const u=Math.max(0,Math.abs(i%64-31.5)-4)/27.5,v=Math.max(0,Math.abs((i>>6)-31.5)-9)/22.5,q=Math.max(0,1-Math.hypot(u,v));d.data[i*4+3]=255*q*q*(3-2*q)}m.putImageData(d,0,0)}
   const mist=(a,b,w,gr,al=1)=>{const r=gr*1.15,y=b-gr*1.42,h=gr*2.1,l=a-r*.8,e=a+w+r*.8,k=x.globalAlpha;x.globalAlpha=al;x.globalCompositeOperation='destination-out';for(let n=0;n<(gr>17?2:1);n++){x.drawImage(MIST,0,0,28,64,l,y,r,h);x.drawImage(MIST,28,0,8,64,l+r,y,e-l-2*r,h);x.drawImage(MIST,36,0,28,64,e-r,y,r,h)}x.globalCompositeOperation='source-over';x.globalAlpha=k};
   // de naam van een familie staat in de titelletter (800) en in de kleur van zijn tak, die van een persoon in de gewone letter
-  const inkt=(i,dik)=>dik==800&&i?kl['t'+(N[i][TK]<0?'x':N[i][TK])]:kl.ink;
-  /* Stopt het bereik van Jaren voor de acht families beginnen (rond 1800), dan valt de plek van hun naam buiten beeld.
-     Dan staan ze alle acht aan de rechterrand, elk op de hoogte van hun eigen lijnen: [familie,naam,maat,x,y,breedte] */
-  const randNamen=()=>{if(!s.tijd||start||focus||TAKKEN.every(i=>ZIE[i]))return [];const som=TAKKEN.map(()=>[0,0]),gr=W<600?17:21,uit=[],T=top()+34+gr;
+  const inkt=(i,dik)=>dik==800&&i?kl['t'+N[i][TK]]:kl.ink;
+  /* Stopt het bereik van Jaren voor de families beginnen (rond 1800, bij Bosmans rond 1900), dan valt de plek van hun naam buiten beeld.
+     Dan staan ze samen aan de rechterrand, elk op de hoogte van hun eigen lijnen: [familie,naam,maat,x,y,breedte] */
+  const buiten=()=>{const w=TAKKEN.filter(i=>!ZIE[i]);return w.length>1?TAKKEN:w};
+  const randNamen=()=>{if(!s.tijd||start||focus)return [];const som=[...Array(10)].map(()=>[0,0]),gr=W<600?17:21,uit=[],T=top()+34+gr;
     N.forEach((p,i)=>{const q=som[p[TK]];if(q&&ZIE[i]&&eind(i)>=jx(NU[0])){q[0]++;q[1]+=sy(PY[i])}});
-    TAKKEN.forEach((i,t)=>{const [n,y]=som[t];if(n<10)return;const naam=N[i][NM].toUpperCase(),w=meet(naam,gr,800);uit.push([i,naam,gr,W-w-6,Math.max(T,y/n+gr*.36),w])});
+    buiten().forEach(i=>{const [n,y]=som[N[i][TK]];if(n<10)return;const naam=N[i][NM].toUpperCase(),w=meet(naam,gr,800);uit.push([i,naam,gr,W-w-6,Math.max(T,y/n+gr*.36),w])});
     // staan twee families dicht bij elkaar, dan schuift de onderste op
     uit.sort((a,b)=>a[4]-b[4]);for(let n=1;n<uit.length;n++)uit[n][4]=Math.max(uit[n][4],uit[n-1][4]+gr+3);return uit};
   // RN: de namen die er staan als niemand aangewezen is [tekst,maat,dikte,dx,dy,breedte]. Ze blijven staan rond wie je aanwijst
@@ -120,22 +119,22 @@ function veld(c,o={}){
     const zet=(i,t,vet)=>{const l=liggend(),links=spiegel();if(s.tijd&&(!ZIE[i]||xe(i)<24))return;const al=groei>1.1?1:zacht(groei-OP[i],i?.02:0,.12);if(!al)return;const px=sx(PX[i]),py=sy(PY[i]);let a=px,b=py+(!i&&!start&&!s.tijd&&zk()<2?-18:l?-6:TAKKEN.indexOf(i)%2?13:-9);if(s.tijd&&a<0)a=-6;if(a<(links?0:-160)||a>W+(links?160:0)||b<(T?T+44:6)||b>H+4)return;const fam=vet==1&&(!i||TAKKEN.includes(i))&&LABEL_VAST.get(i)==t;if(fam)t=t.toUpperCase();const gr=fam?!l?Math.min(15,W/27.5):W<600?17:start&&klein()?18:21:vet>1?17:vet&&l?15:l?14:13,dik=fam?800:vet?600:500,w=meet(t,gr,dik);x.font=letter(gr,dik);
       const stam=opStam(i);if(stam)b=py-7;
       a+=!l?-w/2:links?-6-w:6;a=Math.max(4,Math.min(a,W-w-4));
-      // op een smal scherm mag een familienaam wat opschuiven, zodat ze er alle acht staan
+      // op een smal scherm mag een familienaam wat opschuiven, zodat ze er allemaal staan
       const n=(start&&!l&&fam?[0,6,-6,12,-12,18,-18]:[0]).find(n=>a+n>=4&&a+n+w<=W-4&&vrij(a+n-3,b-gr,a+n+w+3,b+4));if(n==null)return;a+=n;RN.set(i,[t,gr,dik,a-px,b-py,w]);if(!stam)mist(a,b,w,gr,al);LAAT.push([i,t,gr,dik,a,b,1,al])};x.textAlign='left';
     const rand=randNamen();for(const [i,t,gr,a,b,w] of rand){vrij(a-4,b-gr,W,b+4);mist(a,b,w,gr,1);LAAT.push([i,t,gr,800,a,b,1,1])}
-    if(licht>=0&&!start){const r=pad(licht);zet(licht,naam(licht)+' '+jaren(licht),2);if((s.tijd?ruim():zk()>=1.5)&&!focus)for(const i of r)zet(i,kortNaam(i),1)}
+    if(licht>=0&&!start){const r=pad(licht);zet(licht,naam(licht)+'\u2002'+jaren(licht),2);if((s.tijd?ruim():zk()>=1.5)&&!focus)for(const i of r)zet(i,kortNaam(i),1)}
     if(focus)for(const i of focus){if(vak.length>240)break;zet(i,naam(i)+(jaar(N[i][GB])?' '+jaar(N[i][GB]):''))}
-    if(zk()<4&&!focus)for(const [i,t] of LABEL_VAST)if(!(rand.length&&TAKKEN.includes(i))&&(!start||innerWidth>900||i&&i!=IX.get('759')))zet(i,t,1);
+    if(zk()<4&&!focus)for(const [i,t] of LABEL_VAST)if(!rand.some(q=>q[0]==i)&&!(rand.length>1&&TAKKEN.includes(i))&&(!start||innerWidth>900||i&&i!=IX.get('759')))zet(i,t,1);
     if(!start&&!focus&&ruim()){const lim=vak.length+260;for(const i of N.keys())if((N[i][TK]!=ADEL||s.tijd||zk()>=4)&&fel(i)&&(!s.jaar||leeft(i))){if(vak.length>lim)break;zet(i,((s.tijd?RIJ>18:zk()>6)?naam(i):kortNaam(i))+(jaar(N[i][GB])?' '+jaar(N[i][GB]):''))}}
     zetLetters()}
   // overzichtje rechtsonder, om te weten waar je bent
-  function miniTeken(){const m=mini.getContext('2d'),w=mini.clientWidth,h=mini.clientHeight;mini.width=w*dpr;mini.height=h*dpr;mini.hidden=zk()<1.3;if(mini.hidden)return;m.scale(dpr*w/W,dpr*h/H);m.lineWidth=2.5;m.globalAlpha=.6;const Q={};N.forEach((p,i)=>{if(i){const q=Q[p[TK]]??=new Path2D;q.moveTo(PX[p[K]],PY[p[K]]);q.lineTo(PX[i],PY[i])}});for(const t in Q){m.strokeStyle=kl['t'+(t<0?'x':t)];m.stroke(Q[t])}
+  function miniTeken(){const m=mini.getContext('2d'),w=mini.clientWidth,h=mini.clientHeight;mini.width=w*dpr;mini.height=h*dpr;mini.hidden=zk()<1.3;if(mini.hidden)return;m.scale(dpr*w/W,dpr*h/H);m.lineWidth=2.5;m.globalAlpha=.6;const Q={};N.forEach((p,i)=>{if(i){const q=Q[p[TK]]??=new Path2D;q.moveTo(PX[p[K]],PY[p[K]]);q.lineTo(PX[i],PY[i])}});for(const t in Q){m.strokeStyle=kl['t'+t];m.stroke(Q[t])}
     m.globalAlpha=1;m.strokeStyle=kl.ink;m.lineWidth=2*W/w;m.strokeRect(-z.x/z.k,-z.y/z.ky,W/z.k,H/z.ky)}
   const nu=()=>{if(VX)go();else plan||=requestAnimationFrame(teken)};
   const perk=k=>Math.max(1,Math.min(70,k)),weg_van=()=>{focus=null;focusWie=-1};
   const klem=()=>{z.k=perk(z.k);z.ky=perk(z.ky);z.x=Math.min(W*.3,Math.max(W*.7-W*z.k,z.x));z.y=Math.min(H*.4,Math.max(H*.6-H*z.ky,z.y));if(z.k==1)z.x=0;if(z.ky==1)z.y=0;if(zk()<1.15)weg_van()};
   const zoom=(f,mx=W/2,my=H/2)=>{if(s.tijd){const [a,b]=BER,m=a+(b-a)*tussen((mx/W-.015)/.97,0,1);let u=m-(m-a)/f,v=m+(b-m)/f;if(jx(v)-jx(u)<50)return;if(v-u>=VOL[1]-VOL[0])[u,v]=VOL;zetBereik(u,v);return}const k=perk(z.k*f),ky=perk(z.ky*f);z={k,ky,x:mx-(mx-z.x)*k/z.k,y:my-(my-z.y)*ky/z.ky};klem();nu()};
-  function vlieg(t,ms=650){if(s.tijd){z={...HEEL};nu();return}if(stil()||!ms){z={...t};klem();nu();return}const a={...z},t0=performance.now();cancelAnimationFrame(doel);const f=n=>{const u=Math.min(1,(n-t0)/ms),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;for(const [k,v] of [['k','x'],['ky','y']]){z[k]=a[k]*(t[k]/a[k])**e;const q=t[k]==a[k]?e:(z[k]-a[k])/(t[k]-a[k]);z[v]=a[v]+(t[v]-a[v])*q}VX?go():teken();if(u<1)doel=requestAnimationFrame(f)};doel=requestAnimationFrame(f)}
+  function vlieg(t,ms=650){if(s.tijd){z={...HEEL};nu();return}if(stil()||!ms){z={...t};klem();nu();return}const a={...z},t0=performance.now();cancelAnimationFrame(doel);const f=n=>{const u=Math.min(1,(n-t0)/ms),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;for(const [k,v] of [['k','x'],['ky','y']]){z[k]=a[k]*(t[k]/a[k])**e;const q=t[k]==a[k]?e:(z[k]-a[k])/(t[k]-a[k]);z[v]=a[v]+(t[v]-a[v])*q}if(u==1)z={...t};/* exact, want 0,9999 telt anders nog als ingezoomd */VX?go():teken();if(u<1)doel=requestAnimationFrame(f)};doel=requestAnimationFrame(f)}
   // vult het scherm met één tak: wie je kiest en al zijn voorouders
   function naarTak(i,ms=900){if(!ouders(i).length&&i)i=N[i][K];focusWie=i;const r=[i,...voorouders(i)].sort((a,b)=>N[a][G]-N[b][G]);focus=new Set(r);
     // bij Jaren blijft links plaats voor het kaartje
@@ -270,7 +269,7 @@ function veld(c,o={}){
     for(let i=1;i<V;i++){if(s.tijd&&!ZIE[i])continue;const p=N[i],e=E[i],l=Math.round(e*8),f=fel(i)&&(!s.jaar||leeft(i))&&(!focus||focus.has(i)),d=l>1&&los(p[K],i),w=breed(i),key=[p[TK],w,l,d?1:0,f?1:0].join();
       if(!Q.has(key))Q.set(key,[new Path2D,p[TK],w,l,d,f]);const q=Q.get(key)[0];if(!s.tijd||ZIE[p[K]])takje(q,p[K],i);
       if(s.tijd){const y=ay(i);q.moveTo(ax(i),y);q.lineTo(xe(i),y)}}
-    const rijen=[...Q.values()].sort((a,b)=>a[3]-b[3]),streep=([q,t,w,l,d,f])=>{const e=l/8;x.strokeStyle=kl['t'+(t<0?'x':t)];x.lineWidth=(t==ADEL&&!l&&!(s.tijd&&RIJ>=4)?.8:w)+e*.9;x.globalAlpha=(f?.92:.12)*(1-(klap?.72:.5)*op*(1-e));x.setLineDash(d?[5,5]:[]);x.stroke(q)};
+    const rijen=[...Q.values()].sort((a,b)=>a[3]-b[3]),streep=([q,t,w,l,d,f])=>{const e=l/8;x.strokeStyle=kl['t'+t];x.lineWidth=(t==ADEL&&!l&&!(s.tijd&&RIJ>=4)?.8:w)+e*.9;x.globalAlpha=(f?.92:.12)*(1-(klap?.72:.5)*op*(1-e));x.setLineDash(d?[5,5]:[]);x.stroke(q)};
     for(const r of rijen)if(!klap||r[3]<4)streep(r);x.setLineDash([]);x.globalAlpha=1;
     // de stippen: kleiner waar ze anders tegen elkaar plakken
     const pad_=licht>=0?pad(licht):[],weg=new Set(pad_),ST=new Map;for(let i=0;i<V;i++)if(E[i]>.1||weg.has(i)){let d=99;for(const j of BUREN[i])d=Math.min(d,Math.hypot(VX[i]-VX[j],VY[i]-VY[j]));ST.set(i,Math.max(weg.has(i)?2.1:.8,Math.min(2+E[i]*3.2,d*.42)))}
@@ -288,7 +287,7 @@ function veld(c,o={}){
     const schrijf=(i,[t,gr,dik,dx,dy,w],al)=>{if(al<.02)return;const m=w/meet(t,gr,dik),a=ax(i)+dx,b=Math.max(gr,ay(i)+dy);mist(a,b,w,gr*m,al);LAAT.push([i,t,gr,dik,a,b,m,al])};
     // bij een grote verplaatsing vervaagt een naam onderweg, en verschijnt hij waar hij aankomt. Bij een tak verdwijnt hij intussen helemaal
     const thuis=i=>{const w=Math.hypot(DX[i]-VX[i],DY[i]-VY[i]);return klap?tussen(1-(w-3)/18,0,1):1-.7*zacht(w,40,200)};
-    x.lineJoin='round';x.textAlign='left';bezig=false;let kop=null;const al=SPOOR.get(licht)??1;const vol=licht>=0?(naam(licht)+' '+jaren(licht)).trim():'';
+    x.lineJoin='round';x.textAlign='left';bezig=false;let kop=null;const al=SPOOR.get(licht)??1;const vol=licht>=0?(naam(licht)+'\u2002'+jaren(licht)).trim():'';
     const stippen_=()=>{for(const [i,r] of ST)if(i!=licht)stip(i,r);for(const [h,u] of SPOOR){x.globalAlpha=u;for(const i of pad(h))if(i!=licht)stip(i,ST.get(i)??2.1,kl.ink)}x.globalAlpha=1;if(licht>=0)stip(licht,(klap?4:5)+3*al)};
     const lijnWeg=()=>{x.strokeStyle=kl.ink;x.lineWidth=klap?2.6:3.4;for(const [h,u] of SPOOR){const r=pad(h),q=new Path2D;for(let n=0;n<r.length-1;n++)takje(q,r[n+1],r[n]);x.globalAlpha=u;x.stroke(q)}x.globalAlpha=1;if(!klap)stippen_()};
     if(klap){for(const [i,[t,gr,dik]] of RN)if(E[i]<.3){const p=plek(i,[t],gr,dik,1,0);if(!p)continue;const a=ax(i)+p[3],b=ay(i);schrijf(i,p,a<blad[2]+8&&a+p[5]>blad[0]-8&&b-gr<blad[3]+8&&b>blad[1]-8?1-op:1)}
@@ -321,7 +320,7 @@ function veld(c,o={}){
     // onderaan, altijd op dezelfde plek: wie het is
     if(licht>=0&&hov>=0){const rel=relatie(licht),t=(W>640?naam(licht)+', '+rel[0].toLowerCase()+rel.slice(1):rel)+(jaren(licht)?', '+jaren(licht):'');x.font='600 15px "Familjen Grotesk"';const w=x.measureText(t).width/2+16,y=H-(o.onder?o.onder():90)+(W>640?34:44),z=o.rechts?.()??W,a=tussen(W/2,w+4,Math.max(w+4,(z-w>w+12?z-8:W-4)-w));x.globalAlpha=op;x.beginPath();x.roundRect(a-w,y-18,2*w,36,6);x.fillStyle=kl.ink;x.fill();x.textAlign='center';x.fillStyle=kl.bg;x.fillText(t,a,y+5);x.textAlign='left';x.globalAlpha=1}}
   const kanWijs=()=>!start&&s.loep&&(s.tijd?RIJ<14:zk()<(focus?2.4:4));
-  function raak(mx,my,r=start?26:22){let b=-1,d=r*r;for(let i=0;i<N.length;i++){let a=sx(PX[i])-mx;const e=sy(PY[i])-my;if(s.tijd){if(!ZIE[i])continue;a=a>0?a:Math.min(0,xe(i)-mx)}else if(opStam(i)){const e_=a+stengel*kantK();if(a*e_<0)a=0;else if(Math.abs(e_)<Math.abs(a))a=e_}const q=a*a+e*e;if(q<d){d=q;b=i}}return b}
+  function raak(mx,my,r=start?26:22){let b=-1,d=r*r;for(let i=0;i<N.length;i++){let a=sx(PX[i])-mx;const e=sy(PY[i])-my;if(s.tijd){if(!ZIE[i])continue;a=a>0?a:Math.min(0,xe(i)-mx)}else if(opStam(i)){const e_=a+stam(i)*kantK();if(a*e_<0)a=0;else if(Math.abs(e_)<Math.abs(a))a=e_}const q=a*a+e*e;if(q<d){d=q;b=i}}return b}
   // muis, vinger, wiel
   const P=new Map;let weg=0,lang=0,druk=false;
   // met een vinger gaat het over de plek erboven, anders ligt je vinger op de naam

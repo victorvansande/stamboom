@@ -5,24 +5,26 @@ from heel import *
 OU={}
 for i,x in enumerate(N):
     if x['kind'] is not None: OU.setdefault(x['kind'],[]).append(i)
-def orde(roots,ch):
+def orde(roots,ch,ruim=lambda i:1):  # ruim: hoeveel plaats iemand zonder ouders krijgt
     pos={}; t=[0]
     def f(i):
         c=ch(i)
-        if not c: pos[i]=t[0]; t[0]+=1
+        if not c: pos[i]=t[0]; t[0]+=ruim(i)
         else:
             for p in c: f(p)
             pos[i]=(pos[c[0]]+pos[c[-1]])/2
     for r in roots: f(r)
-    return {i:round(y/max(1,t[0]-1),5) for i,y in pos.items()}
-Y=orde([0],lambda i:[p for p in OU.get(i,[]) if not N[p]['a']]); ad=lambda i:[p for p in OU.get(i,[]) if N[p]['a']]
+    return {i:round(y/max(1,max(pos.values())),5) for i,y in pos.items()}
+moeders=lambda n:bin(n)[2:4]=='11'  # de kwartierstaatnummers aan de kant van Rogers moeder: minder mensen, dus wat meer plaats per lijn
+Y=orde([0],lambda i:[p for p in OU.get(i,[]) if not N[p]['a']],lambda i:2.2 if moeders(N[i]['nr']) else 1); ad=lambda i:[p for p in OU.get(i,[]) if N[p]['a']]
 Y.update({k:v for k,v in orde([p for w in WORTEL for p in ad(ix[w])],ad).items()})
 def R_(s):  # wie is 'opa' op de site: Roger
     for a,b in((r"\bopa's\b","Rogers"),(r'\b[Oo]pa (schreef|noteerde)\b','Roger noteerde'),(r'\bopa\b','Roger'),(r'\bOpa\b','Roger')): s=re.sub(a,b,s)
     return s[:1].upper()+s[1:] if s else ''
 def ruw(s): return re.sub(r'\s+',' ',re.sub('-{2,}','',s or '')).strip()
 def tak(n):
-    if n==3: return -1
+    # de hele kant van Rogers moeder is één familie: 9 is Bosmans (8 is de adel)
+    if moeders(n): return 9
     while n<16: n*=2
     while n>=32: n//=2
     return n-16
@@ -49,7 +51,8 @@ gez={}
 for g in json.load(open('zijtakken.json')):
     if g['kind'] in ix: gez[ix[g['kind']]]=[[k['v'],k['d'],k['pl'],1 if k['lijn'] else 0] for k in g['kinderen']]
 C=json.load(open('kaart/plaatsen.json'))  # gemeenten uit GeoNames
-C.update({'Lapscheure':(3.3528,51.2747),'Zande':(2.9233,51.1197),'Knokke':C.get('Knokke-Heist') or C.get('Knokke'),'Chemy (Fr.)':(2.9883,50.5306)})
+C.update({'Lapscheure':(3.3528,51.2747),'Zande':(2.9233,51.1197),'Knokke':C.get('Knokke-Heist') or C.get('Knokke'),'Chemy (Fr.)':(2.9883,50.5306),
+  'Mol':(5.1156,51.1914),'Geel':(4.9898,51.1617),'Herentals':(4.832,51.17644),'Bladel':(5.2203,51.3683),'Reusel':(5.1653,51.3625),'Oirschot':(5.3139,51.5050)})
 for n,(a,b) in WD['punt'].items():
     if n in C: assert abs(C[n][0]-a)+abs(C[n][1]-b)<.12,(n,C[n],a,b)
     else: C[n]=(a,b)

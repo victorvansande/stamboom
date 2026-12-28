@@ -37,7 +37,7 @@ while hoop:
 # geschat jaar
 for x in N:
     k=N[x['kind']] if x['kind'] is not None else None
-    x['j']=x['b'] or (x['d']-55 if x['d'] and not(k and k['j']-(x['d']-55)<16) else None) or (k['j']-30 if k else 1920)
+    x['j']=x['b'] or (x['d']-55 if x['d'] and not(k and k['j']-(x['d']-55)<16) else None) or (k['j']-30 if k else 1940)
     if k and k['j']-x['j']<14: x['j']=k['j']-25; x['e']=1
     x['e']=0 if x['b'] else 1
 json.dump(dict(N=N,W=[ix[w] for w in WORTEL]),open('heel.json','w'),ensure_ascii=False)
