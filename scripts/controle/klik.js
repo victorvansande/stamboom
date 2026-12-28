@@ -132,6 +132,9 @@ async function alles(b) {
   ok('herladen: zelfde filter en plaats, ook zonder te klikken', await p.evaluate(() => $('.werk input').value == 'de' && Math.abs(scrollY - 900) < 5));
   await p.goBack(); await wacht(400); await p.goForward(); await wacht(400);
   ok('Terug en Vooruit van de browser: idem', await p.evaluate(() => $('.werk input').value == 'de' && Math.abs(scrollY - 900) < 5));
+  const eerste = async (h, t) => { await naar(h); await p.fill('.werk input', t); await wacht(150); return p.evaluate(() => { const a = $('.lijst details[open] a'); return a?.checkVisibility() ? a.textContent : ''; }); };
+  ok('de lijsten vinden ook de adel', await eerste('#/namen/voornamen', 'karel de grote') == 'Karel de Grote' && await eerste('#/namen', 'karel de grote') == 'Karel de Grote');
+  ok('en iemand op zijn volledige naam', /^Aimé .*Caerels$/.test(await eerste('#/namen', 'aimé caerels')));
   await naar('#/namen/zoek'); await p.selectOption('.werk select', 'mogelijk'); await wacht(200);
   ok('werklijst Waarschijnlijk', /waarschijnlijk/.test(await p.textContent('.in')));
   await klaar('alles, kaart en namen');

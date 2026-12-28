@@ -44,6 +44,10 @@ Na een klik staat de focus in de nieuwe inhoud. Op de kaart zijn de cirkels er e
 
 Die blijft altijd zichtbaar. Een streepjeslijn is nog niet bevestigd, en bij elke persoon staat waar zijn ouders vandaan komen. De adel volgt dezelfde labels als de familie en staat altijd in de boom: er is geen knop om hem aan of uit te zetten.
 
+## Zoeken bij Namen
+
+De adel had zelden een familienaam en staat bij Familienamen en Voornamen dus in één rij, "Adel en oudheid". Het zoekveld kijkt eerst naar de naam van de rij en daarna naar de volledige naam van iedereen, ook van de adel. Zijn er hoogstens veertig mensen gevonden, dan staan de rijen meteen open.
+
 ## Eenvoudige versie
 
 Grote letters, volle zinnen en geen menu, voor wie de familie goed kent en de computer minder. Per persoon staat er wie het is, met de ouders en grootouders, de kinderen, de broers en zussen, wat hij of zij meemaakte, hoe zeker het is en hoe Roger het zelf noteerde. Elke naam in de lijn is een link. Er wordt niets voorgelezen.
