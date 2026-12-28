@@ -42,9 +42,36 @@ async function boom(b) {
   ok('verwantschap met Roger', /van Roger$/.test(await p.textContent('.portret .band')), await p.textContent('.portret .band'));
   await p.click('.gezin a, .feiten a'); await wacht(300);
   ok('na een klik staat de focus in de inhoud', await p.evaluate(() => document.activeElement != document.body));
-  await p.click('#modus'); await wacht(1500);
+  await p.click('#modus'); await p.waitForFunction(() => !document.documentElement.classList.contains('eclips') && document.documentElement.dataset.modus == 'donker', null, { timeout: 6000 }).catch(() => 0);
   ok('donker', await p.evaluate(() => document.documentElement.dataset.modus == 'donker' && !document.documentElement.classList.contains('eclips')));
   await klaar('boom');
+}
+
+// de stamtafel gaat per blad verder terug, tot bij de oudste voorouder
+async function verder(b) {
+  const { p, naar, adres, klaar, wacht } = await open(b, { viewport: { width: 1800, height: 900 } });
+  await naar('#/boom/1'); await wacht(600);
+  for (let i = 0; i < 6 && await p.isEnabled('[data-d="1"]'); i++) { await p.click('[data-d="1"]'); await wacht(60); }
+  ok('stamtafel: hoogstens zeven generaties naast elkaar', await p.evaluate(() => podium.p.d == 7 && $$('.kolommen span').length == 7));
+  await wacht(700); let bladen = 0, breed = 0, overloop = 0; const gezien = new Set;
+  for (;;) {
+    const s = await p.evaluate(() => [podium.p.it.map(t => t.i), new Set(podium.p.it.filter(t => t.k).map(t => Math.round(t.x))).size, document.documentElement.scrollWidth - innerWidth]);
+    s[0].forEach(i => gezien.add(i)); breed = Math.max(breed, s[1]); overloop = Math.max(overloop, s[2]);
+    if (!await p.isEnabled('[data-verder="1"]') || bladen > 20) break;
+    await p.click('[data-verder="1"]'); bladen++; await wacht(1150);
+  }
+  ok('verder terug tot het einde, zonder bredere rijen', breed == 7 && overloop <= 0 && await p.evaluate(() => podium.p.b == podium.p.eindeb && podium.p.b + 7 == podium.p.D), bladen + ' bladen');
+  ok('onderweg komt iedereen langs', gezien.size == await p.evaluate(() => N.length), gezien.size);
+  ok('de knop blijft niet zonder focus achter', await p.evaluate(() => document.activeElement.matches('.verder input')));
+  await p.click('[data-verder="-1"]'); await wacht(1150); await p.evaluate(() => scrollTo(0, 420)); await wacht(300);
+  const voor = [adres(), await p.evaluate(() => scrollY)];
+  await p.evaluate(() => [...$$('.kn')].find(a => +a.style.opacity && a.getBoundingClientRect().top > 400).click()); await wacht(800);
+  ok('een naam opent die persoon vooraan', !/^\/boom\/1\b/.test(adres()) && await p.evaluate(() => podium.p.b == 0 && scrollY < 5), adres());
+  await p.goBack(); await wacht(900);
+  ok('Terug brengt je naar hetzelfde blad en dezelfde plaats', adres() == voor[0] && Math.abs(await p.evaluate(() => scrollY) - voor[1]) < 5, voor.join(', '));
+  await p.reload(); await wacht(1100);
+  ok('herladen ook', adres() == voor[0] && Math.abs(await p.evaluate(() => scrollY) - voor[1]) < 5);
+  await klaar('stamtafel');
 }
 
 async function alles(b) {
@@ -156,6 +183,8 @@ async function gsm(b) {
   ok('gsm: een andere persoon begint bovenaan', adres() == '/boom/2' && await p.evaluate(() => scrollY < 5));
   await p.goBack(); await wacht(900);
   ok('gsm: Terug in de boom brengt je naar waar je was', adres() == '/boom/1' && Math.abs(await p.evaluate(() => scrollY) - y) < 5, y);
+  await naar('#/boom/1'); await p.tap('[data-verder="1"]'); await wacht(1200); await p.evaluate(() => scrollBy(0, 700)); await wacht(300);
+  ok('gsm: de knoppen om verder terug te gaan lopen mee', await p.evaluate(() => { const r = $('.verder').getBoundingClientRect(), k = $('.kop').getBoundingClientRect(); return podium.p.b > 0 && r.top >= k.bottom - 2 && r.top < k.bottom + 20 && document.documentElement.scrollWidth <= innerWidth; }));
   // een iPhone houdt onderaan 34 px vrij voor het streepje: dat mag enkel de balk onderaan raken
   const cd = await p.context().newCDPSession(p);
   await cd.send('Emulation.setSafeAreaInsetsOverride', { insets: { bottom: 34 } }); await wacht(200);
@@ -186,7 +215,7 @@ async function eenvoudig(b) {
 
 (async () => {
   const b = await chromium.launch();
-  await Promise.all([boom, alles, aanwijzen, meenemen, gsm, eenvoudig].map(t => t(b).catch(e => ok(t.name + ' is gestopt', false, e.message.slice(0, 300)))));
+  await Promise.all([boom, verder, alles, aanwijzen, meenemen, gsm, eenvoudig].map(t => t(b).catch(e => ok(t.name + ' is gestopt', false, e.message.slice(0, 300)))));
   await b.close();
   console.log(uit.join('\n'));
   process.exit(fouten ? 1 : 0);

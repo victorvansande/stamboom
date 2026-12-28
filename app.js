@@ -15,18 +15,18 @@ const kleurGrond=i=>{const b=document.body;i<0?delete b.dataset.tak:b.dataset.ta
 const zetThema=()=>{const e=document.createElement('i');e.style.color='var(--bg)';document.body.append(e);$('meta[name=theme-color]').content=getComputedStyle(e).color;e.remove()};
 const lijntje=()=>{const a=$('.menu [aria-current]'),l=$('.lijntje');l.style.width=(a?a.offsetWidth-24:0)+'px';if(a)l.style.transform=`translateX(${a.offsetLeft+12}px)`};
 function toon(){
-  let [,w='start',id]=adres();if(!w)w='start';if(w=='stap')w='boom';if(w=='uitleg')w='verhalen';
+  let [,w='start',id,plek]=adres();if(!w)w='start';if(w=='stap')w='boom';if(w=='uitleg')w='verhalen';
   const i=IX.get(id)??(w=='boom'||w=='simpel'?0:vorigI),zelfde=vorig==w;
   tip();kleurGrond(w=='boom'||w=='simpel'?i:-1);clearInterval(kaartT);kaartT=0;
   if(!(w=='boom'&&zelfde)){main.onclick=null;V1=null;if(w!='boom')podium=null}
-  document.body.dataset.w=w;
+  document.body.dataset.w=w;const zelfdeI=w=='boom'&&zelfde&&podium?.i===i;if(w=='boom')vanaf=plek>0?plek-1:0;
   if(w=='heel')heelPagina(id);else if(w=='kaart')kaartPagina(id);else if(w=='verhalen')verhalenPagina();else if(w=='namen')namenPagina(id);
   else if(w=='simpel')simpelPagina(i,zelfde&&N[i][G]<N[vorigI][G]?'terug':'');else if(w=='boom')boom(i);else{w='start';startPagina()}
   if(w=='boom'||w=='simpel'||(w=='heel'&&id))vorigI=i;
   $$('[data-w]:not(body)').forEach(a=>{const q=a.dataset.w;a.href='#/'+q+(q=='boom'||q=='simpel'?'/'+N[vorigI][ID]:'');q==w?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   const ev=$('.eenvoudig');ev.textContent=w=='simpel'?(innerWidth<=620?'Volledig':'Volledige versie'):'Eenvoudig';if(w=='simpel')ev.href='#/boom/'+N[vorigI][ID];
   const y=history.state?.y;getoond=location.hash;
-  if(y!=null||!zelfde||w!='boom')scrollTo(0,y||0);else if(innerWidth<=900)scrollTo({top:0,behavior:stil()?'auto':'smooth'});
+  if(y!=null||!zelfde||w!='boom')scrollTo(0,y||0);else if(innerWidth<=900||zelfdeI)scrollTo({top:0,behavior:stil()?'auto':'smooth'});
   if(!zelfde&&!stil())main.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});
   glijd(main);lijntje();
   // de link waarop je klikte, is weg: zet wie met het toetsenbord of een schermlezer werkt bij de nieuwe inhoud
@@ -39,6 +39,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.wissel')?.matches('.werk [aria-label=Vorm]')){vorm=vorm=='tafel'?'tijd':'tafel';bewaar('vorm',vorm);boom(podium.i);return}
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.d){diep=podium.d+ +d.d;bewaar('diep',diep);boom(podium.i)}
+  else if(d.verder)schuif(+d.verder*Math.max(1,podium.p.d-1));
   else if(d.deel){deel(document.title,d.deel)}
   else if('druk' in d)print();
   else if(d.vraag)vraag(+d.vraag);
@@ -73,8 +74,8 @@ let bezig=false;md.onclick=()=>{const W=document.documentElement,w=()=>{donker()
   const t=document.startViewTransition(w);t.ready.then(()=>W.animate({'--vr':st},{duration:1200,easing:'linear',fill:'both',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});t.finished.finally(()=>{W.classList.remove('eclips');bezig=false})};
 
 /* ---------- Afdrukken: de stamtafel op één liggend blad ---------- */
-addEventListener('beforeprint',()=>{$$('.gen details').forEach(d=>{d._o=d.open;d.open=true});if(!podium?.el.isConnected)return;document.body.classList.add('druk');const v=vorm,d=diep;vorm='tafel';diep=4;podium.el.style.width='1040px';podium.zet(podium.i,true);const h=podium.el.offsetHeight;podium.el.style.zoom=Math.min(1,560/h);podium.el._v=[v,d]});
-addEventListener('afterprint',()=>{$$('.gen details').forEach(d=>{d.open=d._o});if(!podium?.el._v)return;[vorm,diep]=podium.el._v;document.body.classList.remove('druk');podium.el.style.width=podium.el.style.zoom='';podium.zet(podium.i,true)});
+addEventListener('beforeprint',()=>{$$('.gen details').forEach(d=>{d._o=d.open;d.open=true});if(!podium?.el.isConnected)return;document.body.classList.add('druk');const v=vorm,d=diep,b=vanaf;vorm='tafel';diep=4;vanaf=0;podium.el.style.width='1040px';podium.zet(podium.i,true);const h=podium.el.offsetHeight;podium.el.style.zoom=Math.min(1,560/h);podium.el._v=[v,d,b]});
+addEventListener('afterprint',()=>{$$('.gen details').forEach(d=>{d.open=d._o});if(!podium?.el._v)return;[vorm,diep,vanaf]=podium.el._v;document.body.classList.remove('druk');podium.el.style.width=podium.el.style.zoom='';podium.zet(podium.i,true)});
 
 /* ---------- Meenemen: GEDCOM voor elk stamboomprogramma, of een lijst voor Excel ---------- */
 function meenemen(soort){

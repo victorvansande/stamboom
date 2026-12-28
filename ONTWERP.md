@@ -32,20 +32,31 @@ Die blijft altijd zichtbaar. Een streepjeslijn is nog niet bevestigd, en bij elk
 
 Grote letters, volle zinnen en geen menu, voor wie de familie goed kent en de computer minder. Per persoon staat er wie het is, met de ouders en grootouders, de kinderen, de broers en zussen, wat hij of zij meemaakte, hoe zeker het is en hoe Roger het zelf noteerde. Elke naam in de lijn is een link. Er wordt niets voorgelezen.
 
+## Stamtafel
+
+De persoon staat links in het paneel, zijn voorouders ernaast: één kolom per generatie. Er staan er hoogstens zeven naast elkaar, op een smaller scherm minder. Een kolom mag heel lang zijn, een rij niet (Victors vraag).
+
+- "Verder terug" schuift een blad op, tot de oudste voorouder. De laatste kolom wordt de eerste, zodat je ziet waar je was. Kan ook met de schuiver, door opzij te vegen, of op een touchpad.
+- wie midden op het scherm staat, blijft na het schuiven op dezelfde hoogte. Zo raak je de tak die je las niet kwijt.
+- links staan enkel de takken die verder teruggaan. Wie langs twee kanten voorouder is, staat maar één keer met zijn ouders en elders met "ook elders": anders stonden dezelfde mensen er duizenden keren.
+- de knoppen en de koppen van de kolommen lopen mee naar beneden, op gsm enkel de knoppen.
+- het adres volgt (`#/boom/1/7` begint bij de zevende generatie), dus Terug, herladen en delen werken.
+
 ## De hele boom
 
 Op "Alles" zijn 2.294 namen te klein om te lezen. In het paneel staat daarom wat er gebeurt met wie je aanwijst, en die keuze blijft bewaard:
 
-- **Groter** (de standaard) werkt zoals de apps op een Apple Watch: rond de muis rekt de boom op tot de namen leesbaar zijn, en de rest schuift op en blijft in beeld. Er is niets om te leren, dus dit is ook de duidelijkste keuze voor wie de computer minder kent.
+- **Groter** (de standaard) werkt zoals de apps op een Apple Watch: rond de muis rekt de boom op tot de namen leesbaar zijn. Enkel de buurt maakt plaats, de rest blijft staan. Er is niets om te leren, dus dit is ook de duidelijkste keuze voor wie de computer minder kent.
 - **Hele tak** klapt de tak open van wie je aanwijst, als een boompje op een blad boven de rest. Bij "Jaren" krijgt daar iedereen een eigen regel.
 - **Vergrootglas**: een rond glas volgt de muis en blijft bij de dichtste persoon.
 - **Niets**: de boom blijft zoals hij is.
 
 Op een aanraakscherm hou je een vinger even op de boom, en gaat het over de plek erboven. Afspraken voor deze beweging:
 
-- niets verspringt: elke persoon glijdt naar zijn plaats, en namen vloeien in en uit. Een naam die er staat, blijft staan zolang er plaats is.
-- wie snel over de boom beweegt, ziet hem bijna gewoon. Hij gaat open als de muis vertraagt.
-- zolang de muis binnen het vergrote stuk blijft, ligt de boom stil. Anders glijdt een naam weg net als je erop mikt. Pas daarbuiten glijdt hij in één keer verder.
+- zo weinig mogelijk beweging. De eerste versie liet bij elke stap van de muis alle 2.295 mensen opschuiven, en daar werd Victor misselijk van. Wie je aanwijst blijft nu op zijn plaats, en verder dan een halve breedte daarvan beweegt er niets.
+- alles vertrekt en stopt zacht, op één veer zonder terugslag. Namen vloeien pas in als ze (bijna) op hun plaats staan, en een kop wisselt onderweg niet van kant.
+- er gaat pas een andere buurt open als de muis tot rust komt, hoogstens één per 0,3 seconde.
+- staat de naam van wie je aanwijst er al leesbaar, dan blijft alles stil. Anders glijdt een naam weg net als je erop mikt.
 - een klik toont het kaartje en laat het overzicht staan. Inzoomen gebeurt met de knop in dat kaartje.
 - een naam staat nooit over een andere naam of een stip, en stippen worden kleiner waar ze anders samenklonteren.
 - wie je aanwijst, staat altijd ook voluit onderaan, op dezelfde plek.

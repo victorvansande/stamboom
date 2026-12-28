@@ -73,30 +73,39 @@ function veld(c,o={}){
   function naarTak(i){if(!ouders(i).length&&i)i=N[i][K];const r=[i,...voorouders(i)].sort((a,b)=>N[a][G]-N[b][G]);focus=new Set(r);const xs=r.map(q=>PX[q]),ys=r.map(q=>PY[q]),a=Math.min(...xs),b=Math.max(...xs),c_=Math.min(...ys),d=Math.max(...ys),
     br=W>900?W-360:W,ho=W>900?H-60:H*.6,k=Math.min(24,perk(br*.74/Math.max(b-a,1))),ky=Math.min(40,perk(ho*.86/Math.max(d-c_,1)));vlieg({k,ky,x:br*.46-(a+b)/2*k,y:ho/2+(W>900?30:10)-(c_+d)/2*ky},900)}
   /* Wat je aanwijst springt eruit, terwijl de rest van de boom zichtbaar blijft. Twee manieren:
-     'groot' rekt de boom op rond de muis, zoals de apps op een Apple Watch;
+     'groot' maakt plaats rond wie je aanwijst, zoals de apps op een Apple Watch;
      'tak' klapt de tak open van wie je aanwijst, zodat al die namen leesbaar zijn.
      VX en VY zijn de plaatsen op het scherm, E zegt hoe sterk iemand eruit springt. Elke persoon glijdt naar zijn
-     doel (DX, DY, DE), dus niets verspringt, ook niet als je halverwege iemand anders aanwijst. */
-  const V=N.length;let VX=null,VY=null,E=null,op=0,lus=0,laatst=0,A=null,amp=0,vaart=0,muis=null,open=null,blad=null,wacht=0;
-  const DX=new Float32Array(V),DY=new Float32Array(V),DE=new Float32Array(V);
+     doel (DX, DY, DE) als aan een veer: zacht vertrekken, zacht aankomen (UX, UY en UE zijn de snelheden).
+     Wie veel ziet bewegen, wordt er misselijk van. Dus: wie je aanwijst, blijft staan waar hij staat, enkel de buurt
+     schuift op, de rest van het scherm staat stil, en er gebeurt niets zolang de muis onderweg is. */
+  const V=N.length;let VX=null,VY=null,E=null,op=0,lus=0,laatst=0,A=null,verlegd=0,vaart=0,muis=null,open=null,blad=null,wacht=0;
+  const DX=new Float32Array(V),DY=new Float32Array(V),DE=new Float32Array(V),UX=new Float32Array(V),UY=new Float32Array(V),UE=new Float32Array(V),BU=[0,0,0,0];
+  // de zwarte lijn naar wie je aanwijst vloeit in, die naar de vorige vloeit uit
+  const SPOOR=new Map;
   // NT is de naam zoals hij getekend wordt [tekst,maat,dikte,dx,dy,breedte], NA hoe zichtbaar hij is: namen vloeien in en uit
-  const NT=[],NA=new Float32Array(V),BR=new Map;let deel=0,bezig=false,kopWie=-1,kopVak=null,volgt=false,rek=null;
+  const NT=[],NA=new Float32Array(V),BR=new Map;let deel=0,bezig=false,kopWie=-1,kopVak=null,kopStand={};
   const letter=(gr,dik)=>`${dik} ${gr}px "Familjen Grotesk"`, meet=(t,gr,dik)=>{const k=dik+' '+gr+t;let w=BR.get(k);if(w==null){x.font=letter(gr,dik);BR.set(k,w=x.measureText(t).width)}return w};
   const metJaar=(i,t)=>t+(jaar(N[i][GB])?' '+jaar(N[i][GB]):''), past=(t,max,gr,dik)=>{if(meet(t,gr,dik)<=max)return t;while(t.length>4&&meet(t+'…',gr,dik)>max)t=t.slice(0,-1);return t.trim()+'…'};
   const tussen=(v,a,b)=>Math.max(a,Math.min(b,v));
   // de randen waartussen de boom oprekt: wat buiten beeld ligt, blijft waar het is
   const rand=()=>[z.k==1?6:0,z.k==1?W-6:W,z.ky==1?(s.tijd?36:14):0,z.ky==1?H-(o.onder?o.onder():90)+24:H];
-  const bol=(v,c_,a,b,m)=>{if(v<=a||v>=b||m<=1)return v;const r=v<c_?c_-a:b-c_,q=Math.abs(v-c_)/r;return c_+(v<c_?-1:1)*r*m*q/((m-1)*q+1)};
+  // rekt a..b op rond één punt: wat op 'van' staat, komt op 'op' en de randen blijven waar ze zijn
+  const bol=(v,van,op_,a,b,m)=>{if(v<=a||v>=b)return v;const l=v<van,q=l?(van-v)/(van-a):(v-van)/(b-van),u=m*q/((m-1)*q+1);return l?op_-(op_-a)*u:op_+(b-op_)*u};
+  // hoe ver de buurt reikt: daarbuiten beweegt er niets
+  const reik=()=>[Math.min(540,W*.5),Math.min(320,H*.45)], val=(q,vol)=>{const u=tussen((1-q)/(1-vol),0,1);return u*u*(3-2*u)};
   // hoe sterk rekt het op? zo dat er rond de muis plaats is voor een twintigtal namen, dicht of dun bezaaid
   const sterkte=(v,wil,r)=>{wil=Math.min(wil,r*.6);return v>=wil?1:wil*(1-v/r)/(v*(1-wil/r))};
-  function maten(){let d=1e9,g=5;for(let i=0;i<V;i++){const q=Math.hypot(sx(PX[i])-A.x,sy(PY[i])-A.y);if(q<d){d=q;g=N[i][G]}}
-    const mx=s.tijd?1:Math.min(9,sterkte(W*.97*z.k*(GX[Math.min(GENS,g+1)]-GX[Math.min(GENS-1,g)]),Math.min(122,W*.24),W/2)),br=Math.min(210,W*.4)/mx,bij=[];
-    for(let i=0;i<V;i++)if(Math.abs(sx(PX[i])-A.x)<(s.tijd?120:br))bij.push(Math.abs(sy(PY[i])-A.y));bij.sort((a,b)=>a-b);
-    return [mx,Math.min(26,sterkte(Math.max(.5,bij[Math.min(15,bij.length-1)]??60),165,H/2))]}
+  function maten({i,bx,by}){const g=N[i][G],[Rx,Ry]=reik(),mx=s.tijd?1:Math.min(9,sterkte(W*.97*z.k*(GX[Math.min(GENS,g+1)]-GX[Math.min(GENS-1,g)]),Math.min(108,W*.24),Rx)),br=Math.min(210,W*.4)/mx,bij=[];
+    for(let j=0;j<V;j++)if(Math.abs(sx(PX[j])-bx)<(s.tijd?120:br))bij.push(Math.abs(sy(PY[j])-by));bij.sort((a,b)=>a-b);
+    return [mx,Math.min(26,sterkte(Math.max(.5,bij[Math.min(15,bij.length-1)]??60),165,Ry))]}
+  // de buurt gaat open rond wie je aanwijst: die blijft staan waar hij nu op het scherm staat
+  function leguit(i){A={i,x:s.tijd?muis[0]:ax(i),y:ay(i),bx:s.tijd?muis[0]:sx(PX[i]),by:sy(PY[i])};A.m=maten(A);A.muis=[muis[0],muis[1]];verlegd=performance.now()}
   function doelen(){const [l,r,t,b]=rand();
-    if(A&&amp>.003){const [mx,my]=rek.map(m=>1+(m-1)*amp),cx=tussen(A.x,l+1,r-1),cy=tussen(A.y,t+1,b-1),R=Math.min(260,H*.42,W*.44);
-      for(let i=0;i<V;i++){const a=sx(PX[i]);DX[i]=bol(a,cx,l,r,mx);DY[i]=bol(sy(PY[i]),cy,t,b,my);
-        const dx=s.tijd?1.5*Math.max(0,a-A.x,A.x-sx(xj(eind(i))*W)):(DX[i]-A.x)/1.3,e=tussen(1.2-Math.hypot(dx,DY[i]-A.y)/R,0,1);DE[i]=amp*e*e*(3-2*e)}}
+    if(A){const [mx,my]=A.m,[Rx,Ry]=reik();if(!s.tijd)A.bx=sx(PX[A.i]);A.by=sy(PY[A.i]);
+      const px=tussen(A.x,l+1,r-1),py=tussen(A.y,t+1,b-1),qx=tussen(A.bx,l+1,r-1),qy=tussen(A.by,t+1,b-1),xa=Math.max(l,Math.min(px-Rx,qx-40)),xb=Math.min(r,Math.max(px+Rx,qx+40)),ya=Math.max(t,Math.min(py-Ry,qy-40)),yb=Math.min(b,Math.max(py+Ry,qy+40)),R=Math.min(260,H*.42,W*.44);
+      for(let i=0;i<V;i++){const a=sx(PX[i]),y=sy(PY[i]),X=bol(a,qx,px,xa,xb,mx),Y=bol(y,qy,py,ya,yb,my);DX[i]=a+(X-a)*val(Math.abs(Y-py)/(Ry*1.3),.45);DY[i]=y+(Y-y)*(s.tijd?1:val(Math.abs(X-px)/Rx,.45));
+        const dx=s.tijd?1.5*Math.max(0,a-A.x,A.x-sx(xj(eind(i))*W)):(DX[i]-A.x)/1.3,e=tussen(1.2-Math.hypot(dx,DY[i]-A.y)/R,0,1);DE[i]=e*e*(3-2*e)}}
     else if(open){const {wie,van,naar}=open,lijn=(v,a,b_,p,q,lo,hi)=>v<=lo||v>=hi?v:v<a?lo+(v-lo)*(p-lo)/(a-lo||1):v>b_?hi-(hi-v)*(hi-q)/(hi-b_||1):p+(v-a)/(b_-a||1)*(q-p);
       for(let i=0;i<V;i++){const w=wie.get(i),a=sx(PX[i]),y=sy(PY[i]);DE[i]=w?1:0;DX[i]=w?w[0]:s.tijd?a:lijn(a,van[0],van[1],naar[0],naar[1],l,r);DY[i]=w?w[1]:lijn(y,van[2],van[3],naar[2],naar[3],t,b)}}
     else for(let i=0;i<V;i++){DX[i]=sx(PX[i]);DY[i]=sy(PY[i]);DE[i]=0}}
@@ -117,36 +126,37 @@ function veld(c,o={}){
     open.blad=[Math.max(l,xa-22),open.naar[2],Math.min(r,X1),open.naar[3]];go()}
   const inBlad=(x_,y_)=>open&&x_>open.blad[0]&&x_<open.blad[2]&&y_>open.blad[1]&&y_<open.blad[3];
   // wie is het dichtst bij de muis? Een ander moet duidelijk dichter zijn, en even wachten: anders springt de zwarte lijn heen en weer
-  let sinds=0;function dichtst(){if(!muis)return -1;let eigen=1e9;const [mx,my]=muis,bin=inBlad(mx,my);let d=90**2,b=-1;for(const i of bin?open.wie.keys():N.keys()){let a=ax(i)-mx;const e=ay(i)-my;if(s.tijd)a=a>0?a:Math.min(0,sx(xj(eind(i))*W)-mx);
+  let sinds=0;function dichtst(streng){if(!muis)return -1;let eigen=1e9;const [mx,my]=muis;
+    // terwijl de buurt opengaat, komen anderen dichterbij: dat telt pas als de muis weer beweegt
+    if(A&&hov==A.i&&A.muis&&Math.hypot(mx-A.muis[0],my-A.muis[1])<6)return hov;if(A)A.muis=null;const bin=inBlad(mx,my);let d=90**2,b=-1;for(const i of bin?open.wie.keys():N.keys()){let a=ax(i)-mx;const e=ay(i)-my;if(s.tijd)a=a>0?a:Math.min(0,sx(xj(eind(i))*W)-mx);
       // ook de naam zelf telt, met de stip als eerste keuze
       const t_=E&&(i==kopWie?kopVak:E[i]>.3&&(bin||NA[i]>.5)&&NT[i]);if(t_&&e>-4&&e<22){const u=mx-ax(i)-Math.min(0,t_[3]),w=t_[5]+Math.abs(t_[3]);if(u>=0&&u<=w)a=Math.min(Math.abs(a),3+Math.abs(mx-ax(i))*.06)}
       const q=a*a+e*e;if(i==hov)eigen=q;if(q<d){d=q;b=i}}
-    if(b!=hov){const t=performance.now();if(hov>=0&&eigen<90**2&&(Math.sqrt(eigen)<Math.sqrt(d)*1.3+4||t-sinds<110&&eigen<40**2))return hov;sinds=t}return b}
-  function wijs(mx,my,echt){const t=performance.now();if(muis&&echt){const v=Math.hypot(mx-muis[0],my-muis[1])/Math.max(4,t-muis[2])*1000;vaart+=(v-vaart)*.4}muis=[mx,my,t];
-    if(s.loep=='groot'){
-      // zolang de muis binnen het vergrote stuk blijft, ligt de boom stil: zo glijdt een naam nooit weg terwijl je erop mikt.
-      // Ga je eruit, dan glijdt hij in één keer verder tot de muis weer in het midden staat
-      if(!echt){const i=raak(mx,my,70);A=i<0?{x:mx,y:my}:{x:sx(PX[i]),y:sy(PY[i])};volgt=false}else if(!A){A={x:mx,y:my};volgt=true}else if(Math.hypot((mx-A.x)/Math.min(170,W*.2),(my-A.y)/Math.min(120,H*.18))>1)volgt=true}
+    if(b!=hov&&!streng){const t=performance.now();if(hov>=0&&eigen<90**2&&(Math.sqrt(eigen)<Math.sqrt(d)*1.3+4||t-sinds<110&&eigen<40**2))return hov;sinds=t}return b}
+  function wijs(mx,my,echt){const t=performance.now();if(muis){const v=Math.hypot(mx-muis[0],my-muis[1])/Math.max(4,t-muis[2])*1000;vaart+=(v-vaart)*.4}muis=[mx,my,t];
     hov=vaart>700?-1:dichtst();
     klapStraks();
     if(echt)c.style.cursor=hov>=0?'pointer':'grab';go()}
   // de tak klapt pas open als je even bij iemand blijft
   let straks=-1;const klapStraks=()=>{if(s.loep!='tak'||hov==straks)return;clearTimeout(wacht);straks=hov;const i=hov;if(i>=0&&!open?.wie.has(i))wacht=setTimeout(()=>{if(muis&&hov==i)klapOpen(i)},open?190:90)};
-  const klapDicht=()=>{clearTimeout(wacht);straks=-1;muis=null;if(A||open){A=null;open=null;volgt=false;go()}};
+  const klapDicht=()=>{clearTimeout(wacht);straks=-1;muis=null;if(A||open){A=null;open=null;go()}};
   // meteen terug naar de gewone boom, als het venster of de ordening verandert
-  const plat=()=>{clearTimeout(wacht);cancelAnimationFrame(lus);lus=0;bezig=false;kopWie=-1;NA.fill(0);A=open=muis=blad=rek=VX=VY=E=null;volgt=false;amp=op=vaart=0};
+  const plat=()=>{clearTimeout(wacht);cancelAnimationFrame(lus);lus=0;bezig=false;kopWie=-1;NA.fill(0);A=open=muis=blad=VX=VY=E=null;SPOOR.clear();for(const u of [UX,UY,UE,BU])u.fill(0);op=vaart=0};
   const go=()=>{if(!lus){laatst=performance.now();lus=requestAnimationFrame(stap)}};
   function stap(n){lus=0;if(!c.isConnected)return;const dt=tussen(n-laatst,4,48),kort=stil();laatst=n;vaart*=Math.exp(-dt/90);
-    // wie snel over de boom beweegt, ziet hem bijna gewoon; wie vertraagt, ziet hem opengaan
-    const doelA=A?1-.75*tussen((vaart-350)/900,0,1):0;amp=kort||Math.abs(doelA-amp)<.004?doelA:amp+(doelA-amp)*(1-Math.exp(-dt/130));
-    let wijkt=false;if(A){if(volgt&&muis){const g=kort?1:1-Math.exp(-dt/110);A.x+=(muis[0]-A.x)*g;A.y+=(muis[1]-A.y)*g;if(vaart<120&&Math.hypot(muis[0]-A.x,muis[1]-A.y)<2)volgt=false}
-      const m=maten();rek=rek&&!kort?rek.map((v,q)=>v+(m[q]-v)*(1-Math.exp(-dt/170))):m;wijkt=volgt||rek.some((v,q)=>Math.abs(v-m[q])>.03)}
+    // Pas als de muis tot rust komt, gaat er een andere buurt open: één beweging per keer dat je ergens gaat kijken.
+    // Staat de naam van wie je aanwijst er al leesbaar, dan blijft alles liggen
+    if(muis&&s.loep=='groot'&&vaart<200&&n-verlegd>320){const i=dichtst(1);if(i>=0&&i!=A?.i&&!(A&&E&&E[i]>.42)){hov=i;leguit(i)}}
     doelen();if(!VX){VX=Float32Array.from(N,(_,i)=>sx(PX[i]));VY=Float32Array.from(N,(_,i)=>sy(PY[i]));E=new Float32Array(V)}
-    const f=kort?1:1-Math.exp(-dt/95);let m=0;for(let i=0;i<V;i++){const a=DX[i]-VX[i],b=DY[i]-VY[i],e=DE[i]-E[i];VX[i]+=a*f;VY[i]+=b*f;E[i]+=e*f;m=Math.max(m,Math.abs(a),Math.abs(b),Math.abs(e)*40)}
-    const wil=A||open?1:0;op+=(wil-op)*f;if(open)blad=blad&&op>.05?blad.map((v,q)=>v+(open.blad[q]-v)*f):[...open.blad];
-    const rust=m<.3&&!wijkt&&!(muis&&n-sinds<140)&&Math.abs(wil-op)<.01&&amp==doelA&&vaart<60&&(!open||Math.abs(blad[0]-open.blad[0])+Math.abs(blad[3]-open.blad[3])<1);
+    // een kritisch gedempte veer: ongeveer een halve seconde, zonder schok aan het begin en zonder terugveren
+    const w=8.5,d=dt/1000,ek=Math.exp(-w*d),veer=(P_,U,D)=>{let m=0;for(let i=0;i<P_.length;i++){if(kort){P_[i]=D[i];U[i]=0;continue}const a=P_[i]-D[i],j=(U[i]+w*a)*d;P_[i]=D[i]+(a+j)*ek;U[i]=(U[i]-w*j)*ek;m=Math.max(m,Math.abs(P_[i]-D[i]),Math.abs(U[i])*.03)}return m};
+    const f=kort?1:1-Math.exp(-dt/110);let m=Math.max(veer(VX,UX,DX),veer(VY,UY,DY),veer(E,UE,DE)*40);
+    const wil=A||open?1:0;op+=(wil-op)*f;if(open){if(blad&&op>.05)m=Math.max(m,veer(blad,BU,open.blad)*.3);else blad=[...open.blad]}
+    const licht=hov>=0?hov:vastP;let vloeit=false;if(licht>=0&&!SPOOR.has(licht))SPOOR.set(licht,0);
+    for(const [i,al] of SPOOR){const u=i==licht?1:0,v=Math.abs(u-al)<.04||kort?u:al+(u-al)*f;v||i==licht?SPOOR.set(i,v):SPOOR.delete(i);if(v!=u)vloeit=true}
+    const rust=m<.3&&!vloeit&&!(muis&&n-Math.max(sinds,verlegd)<340)&&Math.abs(wil-op)<.01&&vaart<60;
     if(muis&&vaart<700){hov=dichtst();klapStraks()}
-    if(rust){op=wil;if(!wil){VX=VY=E=blad=rek=null;bezig=false;NA.fill(0)}}
+    if(rust){op=wil;if(!wil){VX=VY=E=blad=null;bezig=false;NA.fill(0);SPOOR.clear()}}
     deel=f;teken();deel=0;if((!rust||bezig)&&!lus)lus=requestAnimationFrame(stap)}
   // tekent de opgerekte boom: eerst de rest, dan wat eruit springt
   function tekenUit(licht){const Q=new Map,klap=!!blad;
@@ -163,22 +173,28 @@ function veld(c,o={}){
     const plek=(i,ts,gr,dik,m=1,links=1)=>{for(const kant of links?[1,-1]:[1])for(const t of ts){const w=meet(t,gr,dik)*m,dx=kant>0?6+E[i]*3:-6-E[i]*3-w,a=ax(i)+dx,b=ay(i)-6-E[i]*2,g=gr*m*.8;if(a<4||a+w>W-4||b<g||b>H)continue;
         if(!botst(vak,-1,a,b-g,a+w+4,b+2)&&!botst(punt,i,a,b-g,a+w,b-1)){vak.push([a-3,b-g,a+w+5,b+2]);return [t,gr,dik,dx,b-ay(i),w]}}};
     const schrijf=(i,[t,gr,dik,dx,dy,w],al)=>{if(al<.02)return;const m=w/meet(t,gr,dik);x.save();x.translate(ax(i)+dx,ay(i)+dy);x.scale(m,m);x.font=letter(gr,dik);x.globalAlpha=al;x.lineWidth=5;x.strokeStyle=kl.bg;x.strokeText(t,0,0);x.fillStyle=kl.ink;x.fillText(t,0,0);x.restore()};
-    x.lineJoin='round';x.textAlign='left';bezig=false;let kop=null;const vol=licht>=0?(naam(licht)+' '+jaren(licht)).trim():'';
-    const stippen_=()=>{for(const [i,r] of ST)if(i!=licht)stip(i,r,weg.has(i)?kl.ink:null);if(licht>=0)stip(licht,klap?7:8)},lijnWeg=()=>{if(pad_.length>1){const q=new Path2D;x.strokeStyle=kl.ink;x.lineWidth=2.6;for(let n=0;n<pad_.length-1;n++)takje(q,pad_[n+1],pad_[n]);x.stroke(q)}if(!klap)stippen_()};
+    // een naam vliegt niet mee: hij verdwijnt als zijn plaats verandert en verschijnt waar hij aankomt
+    const thuis=i=>tussen(1-(Math.hypot(DX[i]-VX[i],DY[i]-VY[i])-3)/18,0,1);
+    x.lineJoin='round';x.textAlign='left';bezig=false;let kop=null;const al=SPOOR.get(licht)??1;const vol=licht>=0?(naam(licht)+' '+jaren(licht)).trim():'';
+    const stippen_=()=>{for(const [i,r] of ST)if(i!=licht)stip(i,r);for(const [h,u] of SPOOR){x.globalAlpha=u;for(const i of pad(h))if(i!=licht)stip(i,ST.get(i)??2.1,kl.ink)}x.globalAlpha=1;if(licht>=0)stip(licht,(klap?4:5)+3*al)};
+    const lijnWeg=()=>{x.strokeStyle=kl.ink;x.lineWidth=2.6;for(const [h,u] of SPOOR){const r=pad(h),q=new Path2D;for(let n=0;n<r.length-1;n++)takje(q,r[n+1],r[n]);x.globalAlpha=u;x.stroke(q)}x.globalAlpha=1;if(!klap)stippen_()};
     if(klap){for(const [i,t] of LABEL_VAST)if(E[i]<.3){const p=plek(i,[t],15,600,1,0);if(p)schrijf(i,p,1)}
       x.save();x.globalAlpha=op;x.shadowColor='rgb(0 0 0/.22)';x.shadowBlur=28;x.shadowOffsetY=10;x.fillStyle=kl.bg;x.beginPath();x.roundRect(blad[0],blad[1],blad[2]-blad[0],blad[3]-blad[1],12);x.fill();x.restore();x.globalAlpha=op;x.strokeStyle=kl.lijn;x.lineWidth=1;x.stroke();x.globalAlpha=1;
       for(const r of rijen)if(r[3]>=4)streep(r);x.setLineDash([]);x.globalAlpha=1;lijnWeg();
-      for(let i=0;i<V;i++)if(E[i]>.2&&NT[i]&&i!=licht)schrijf(i,NT[i],(E[i]-.2)/.8*(fel(i)?1:.3));stippen_();
+      for(let i=0;i<V;i++)if(E[i]>.2&&NT[i]&&i!=licht)schrijf(i,NT[i],(E[i]-.2)/.8*thuis(i)*(fel(i)?1:.3));stippen_();
       if(licht>=0){const m=open?.wie.get(licht)?.[3]??W,t=[vol,naam(licht)].find(u=>meet(u,17,600)<=m)??naam(licht),w=meet(t,17,600);kop=[t,17,600,Math.min(10,W-w-4-ax(licht)),-9,w]}}
-    else{if(licht>=0){kop=plek(licht,[vol],17,600);if(!kop){const w=meet(vol,17,600),a=tussen(ax(licht)+10,4,W-w-4),b=ay(licht)-9;kop=[vol,17,600,a-ax(licht),-9,w];vak.push([a-3,b-14,a+w+5,b+2])}}
+    else{if(licht>=0){// links of rechts van de stip: gekozen op wat er straks staat, zodat de naam onderweg niet van kant wisselt
+        const w=meet(vol,17,600);if(kopStand.i!=licht||kopStand.A!=A){const vrij=k=>{const a=DX[licht]+(k>0?10:-10-w),b=DY[licht]-9;if(a<4||a+w>W-4)return false;for(let j=0;j<V;j++)if(j!=licht&&DE[j]>.25&&DX[j]+4>a&&DX[j]-4<a+w&&DY[j]>b-17&&DY[j]<b+3)return false;return true};kopStand={i:licht,A,k:vrij(1)||!vrij(-1)?1:-1}}
+        const a=tussen(ax(licht)+(kopStand.k>0?10:-10-w),4,W-w-4),b=ay(licht)-9;kop=[vol,17,600,a-ax(licht),-9,w];vak.push([a-3,b-14,a+w+5,b+2])}
       // wie al een naam heeft, houdt die: anders flikkeren de namen bij elke beweging
-      const uit=[],na=[];for(let i=0;i<V;i++)if(i!=licht&&(E[i]>(NA[i]>.5?.26:.34)&&fel(i)&&ST.get(i)>2.3||LABEL_VAST.has(i)&&E[i]<=.2))uit.push([E[i]>.2?E[i]+(NA[i]>.5?.15:0):.3,i]);else if(NA[i]>.02&&NT[i]&&E[i]>.05){NA[i]*=1-deel;na.push(i);bezig=true}else NA[i]=0;
+      const uit=[],na=[];for(let i=0;i<V;i++)if(i!=licht&&(E[i]>(NA[i]>.5?.26:.34)&&fel(i)&&ST.get(i)>2.3||LABEL_VAST.has(i)&&E[i]<=.2))uit.push([E[i]>.2?E[i]+(NA[i]>.5?.15:0):.3,i]);else if(i!=licht&&NA[i]>.02&&NT[i]&&E[i]>.05){NA[i]*=1-deel;na.push(i);bezig=true}else NA[i]=0;
       uit.sort((a,b)=>b[0]-a[0]);let n=0;for(const [,i] of uit){const groot=E[i]>.2,p=n>90?null:groot?plek(i,[metJaar(i,kortNaam(i)),kortNaam(i)],14,500,.84+E[i]*.2):plek(i,[LABEL_VAST.get(i)],15,600,1,0);if(p){NT[i]=p;n++}
-        const wil=p?1:0;NA[i]+=(wil-NA[i])*deel;if(Math.abs(wil-NA[i])<.03)NA[i]=wil;else bezig=true}
+        const wil=p?thuis(i):0;NA[i]+=(wil-NA[i])*deel;if(Math.abs(wil-NA[i])<.03)NA[i]=wil;else bezig=true}
       lijnWeg();for(const [,i] of uit)if(NT[i])schrijf(i,NT[i],NA[i]*(E[i]>.2?Math.min(1,.64+E[i]*.5):1));for(const i of na)schrijf(i,NT[i],NA[i]*.7)}
-    if(kop)schrijf(licht,kop,1);kopWie=kop?licht:-1;kopVak=kop;
+    // wie je aanwijst, groeit zacht tot de grootste naam
+    if(kop)schrijf(licht,[...kop.slice(0,5),kop[5]*(.86+.14*al)],.35+.65*al);kopWie=kop?licht:-1;kopVak=kop;
     // onderaan, altijd op dezelfde plek: wie het is
-    if(licht>=0&&hov>=0){const rel=relatie(licht),t=(W>640?naam(licht)+', '+rel[0].toLowerCase()+rel.slice(1):rel)+(jaren(licht)?', '+jaren(licht):'');x.font='600 15px "Familjen Grotesk"';const w=x.measureText(t).width/2+16,y=H-(o.onder?o.onder():90)+(W>640?34:44),a=tussen(W/2,w+4,W-w-4);x.globalAlpha=op;x.beginPath();x.roundRect(a-w,y-18,2*w,36,6);x.fillStyle=kl.ink;x.fill();x.textAlign='center';x.fillStyle=kl.bg;x.fillText(t,a,y+5);x.textAlign='left';x.globalAlpha=1}}
+    if(licht>=0&&hov>=0){const rel=relatie(licht),t=(W>640?naam(licht)+', '+rel[0].toLowerCase()+rel.slice(1):rel)+(jaren(licht)?', '+jaren(licht):'');x.font='600 15px "Familjen Grotesk"';const w=x.measureText(t).width/2+16,y=H-(o.onder?o.onder():90)+(W>640?34:44),z=o.rechts?.()??W,a=tussen(W/2,w+4,Math.max(w+4,(z-w>w+12?z-8:W-4)-w));x.globalAlpha=op;x.beginPath();x.roundRect(a-w,y-18,2*w,36,6);x.fillStyle=kl.ink;x.fill();x.textAlign='center';x.fillStyle=kl.bg;x.fillText(t,a,y+5);x.textAlign='left';x.globalAlpha=1}}
   /* Vergrootglas: zolang de namen te klein zijn, toont het de plek onder de muis groot. Het klikt vast op de
      dichtstbijzijnde persoon en rekt de hoogte meer uit dan de breedte, zodat elke naam een eigen regel krijgt. */
   const glas={aan:false,mx:0,my:0,x:0,y:0,k:8,ky:12,r:0};let glasLoop=0;

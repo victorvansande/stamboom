@@ -28,7 +28,7 @@ const stippen=()=>{const t=new Map;for(const i of FAM){const q=PL[N[i][GP]];if(q
 /* ---------- Alles ---------- */
 let heelStand={};
 // hoe de hele boom reageert op wat je aanwijst: sleutel, naam, uitleg, icoon
-const LOEP=[['groot','Groter','Wie je aanwijst wordt groter. De rest schuift op en blijft in beeld.','<circle class="vul" cx="12" cy="12" r="5"/><circle cx="3.500" cy="12" r="1.500"/><circle cx="20.500" cy="12" r="1.500"/><circle cx="7.500" cy="4.500" r="1.500"/><circle cx="16.500" cy="4.500" r="1.500"/><circle cx="7.500" cy="19.500" r="1.500"/><circle cx="16.500" cy="19.500" r="1.500"/>'],
+const LOEP=[['groot','Groter','Wie je aanwijst wordt groter. De buurt maakt plaats, de rest blijft staan.','<circle class="vul" cx="12" cy="12" r="5"/><circle cx="3.500" cy="12" r="1.500"/><circle cx="20.500" cy="12" r="1.500"/><circle cx="7.500" cy="4.500" r="1.500"/><circle cx="16.500" cy="4.500" r="1.500"/><circle cx="7.500" cy="19.500" r="1.500"/><circle cx="16.500" cy="19.500" r="1.500"/>'],
  ['tak','Hele tak','De tak van wie je aanwijst klapt open, met alle namen.','<path d="M2 12h5M7 12V6h5M7 12v6h5M12 6V3h9M12 6v3h9M12 18v-3h9M12 18v3h9"/>'],
  ['glas','Vergrootglas','Een rond glas volgt de muis.','<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>'],
  ['','Niets','De boom blijft zoals hij is.','<path d="M5 12h14"/>']];
@@ -46,7 +46,7 @@ function heelPagina(id){
   <canvas class="mini glas" hidden aria-hidden="true"></canvas>
   <div class="zoomers glas"><button class="ico" data-z="-" aria-label="Uitzoomen"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="knop klein" data-z="0">Alles</button><button class="ico" data-z="+" aria-label="Inzoomen"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>`;
   const kr=$('.kaartje'),kies=(i,vl)=>{V1.kies(i,vl);kr.hidden=i<0;if(i>=0){const l=leeftijd(i);kr.style.setProperty('--tak',kleur(i));kr.innerHTML=`<button class="ico" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="band">${esc(relatie(i))}</p><h2>${esc(naam(i))}</h2><p>${[N[i][GB]&&'geboren '+esc(datum(N[i][GB]))+(N[i][GP]?' in '+esc(N[i][GP]):''),N[i][OV]&&'overleden '+esc(datum(N[i][OV])),l&&(l[1]?'':'ongeveer ')+l[0]+' jaar'].filter(Boolean).join(', ')||'Geen data bekend'}</p><p class="kln">${zekerheid(i)[1]}</p><p class="kaart-doe"><button class="knop" data-inzoom="${i}">Zoom in op deze tak</button><a class="knop" href="#/boom/${N[i][ID]}">Open in de boom ${pijl}</a></p>`}};
-  V1=veld($('canvas'),{kies,onder:()=>innerWidth<=760?150:70});V1.mini($('.mini'));V1.zet(was);heelStand=V1.s;
+  V1=veld($('canvas'),{kies,onder:()=>innerWidth<=760?150:70,rechts:()=>innerWidth<=760?null:$('.zoomers').getBoundingClientRect().left-$('.doek').getBoundingClientRect().left});V1.mini($('.mini'));V1.zet(was);heelStand=V1.s;
   const i=id!=null?IX.get(id):null;if(i!=null){const v=V1;setTimeout(()=>V1==v&&kies(i,true),250)}
   $('.filters .wissel').onclick=()=>{const t=!V1.s.tijd;$$('[data-h]').forEach(q=>q.setAttribute('aria-pressed',(q.dataset.h=='tijd')==t));glijd(main);V1.zet({tijd:t})};
   $('.filters').ontoggle=()=>glijd(main);
