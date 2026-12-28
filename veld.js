@@ -1,12 +1,13 @@
 // De hele boom op een canvas: op de startpagina als beeld, bij "Alles" om in te slepen en te zoomen.
 const LABEL_VAST=new Map([[0,'Roger'],...TAKKEN.map(i=>[i,N[i][NM]])]);
-{const z=(n,j,t)=>{const i=N.findIndex(p=>p[TK]==ADEL&&p[NM].startsWith(n)&&p[J]==j);if(i>=0)LABEL_VAST.set(i,t)};
- z('Charlemagne',742,'Karel de Grote, 742');z('Clovis',466,'Clovis, 466');z('Boudewijn V van',1010,'Boudewijn V van Vlaanderen, 1010');LABEL_VAST.set(IX.get('759'),'Joanna van Haveskercke')}
+{for(const n of ['Karel de Grote','Clovis I','Boudewijn V van Vlaanderen','Margaretha II van Vlaanderen']){const i=N.findIndex(p=>p[TK]==ADEL&&p[NM]==n);if(i>=0)LABEL_VAST.set(i,n+', '+N[i][J])}
+ LABEL_VAST.set(IX.get('759'),'Joanna van Haveskercke')}
 // Roger, zijn vader en zijn moeder dichter bij het midden: zijn moeder heeft (nog) geen voorouders
 const YB={0:.5,1:.47,2:.6}, yv=i=>YB[i]??N[i][Y];
 // op de startpagina staat de titel linksboven: de stam vertrekt daar lager en de eerste stappen zijn breder
 const YS=new Map([[0,.66],[1,.64],[2,.78],[IX.get('4'),.5],[IX.get('5'),.74],[IX.get('8'),.33],[IX.get('9'),.43],[IX.get('10'),.63],[IX.get('11'),.815]]), XS=[0,.03,.13,.26,.37,.455];
 
+const VER=.555/(Math.max(...N.map(p=>p[G]))-20);
 function veld(c,o={}){
   const x=c.getContext('2d'),start=!!o.start;let W,H,dpr,z={k:1,x:0,y:0},hov=-1,vastP=-1,plan=0,groei=1,PX=[],PY=[],kl={},doel=null,mini=null;
   const s={adel:false,tijd:false,tak:-1,jaar:0,zeker:false};
@@ -14,7 +15,7 @@ function veld(c,o={}){
   const liggend=()=>!(start&&innerWidth<=760);
   function kleuren(){const g=getComputedStyle(c),e=document.createElement('i'),k=v=>{e.style.color='var('+v+')';return getComputedStyle(e).color};c.parentNode.append(e);kl={bg:k('--bg'),ink:k('--ink'),dim:k('--dim'),lijn:k('--lijn')};e.remove();for(const t of [0,1,2,3,4,5,6,7,8,'x'])kl['t'+t]=g.getPropertyValue('--t'+t).trim()}
   function maat(){W=c.clientWidth;H=c.clientHeight;dpr=Math.min(2,devicePixelRatio||1);c.width=W*dpr;c.height=H*dpr;leg()}
-  const xg=g=>s.adel?(g<=20?.015+(g-1)*.0215:.43+(g-20)*.0152):.02+(g-1)/19*.93, xj=j=>s.adel?(j<1330?.015+(j-100)/1230*.42:.45+(j-1330)/680*.54):.03+(j-1325)/690*.95;
+  const xg=g=>s.adel?(g<=20?.015+(g-1)*.0215:.43+(g-20)*VER):.02+(g-1)/19*.93, xj=j=>s.adel?(j<1330?.015+(j-100)/1230*.42:.45+(j-1330)/680*.54):.03+(j-1325)/690*.95;
   function leg(){const l=liggend(),bov=start?10:s.tijd?54:34,ond=start?10:o.onder?o.onder():90;
     N.forEach((p,i)=>{const u=s.tijd?xj(p[J]):xg(p[G]);
       if(start&&l){PX[i]=W*(XS[p[G]]??.455+(p[G]-5)/15*.53);PY[i]=bov+(YS.get(i)??N[i][Y])*(H-bov-ond)}

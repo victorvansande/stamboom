@@ -13,8 +13,7 @@ const WEG=N.map(()=>0); const wegen=i=>WEG[i]||=i?KI[i].reduce((s,k)=>s+wegen(k)
 const TAKKEN=[16,17,18,19,20,21,22,23].map(n=>IX.get(String(n)));
 const kleur=i=>'var(--t'+(N[i][TK]<0?'x':N[i][TK])+')';
 
-// namen uit de adel staan als één tekst in Rogers bestand, met hier en daar een los teken achteraan
-const naam=i=>{const p=N[i];if(p[TK]!=ADEL)return (p[V]+' '+p[NM]).trim();const s=p[NM].replace(/\s*[-^]+\s*([vm]|en)?\s*$/i,'').trim();return s[0].toUpperCase()+s.slice(1)};
+const naam=i=>(N[i][V]+' '+N[i][NM]).trim();
 const kortNaam=i=>N[i][TK]==ADEL?naam(i):(N[i][V].split(' ')[0]+' '+N[i][NM]).trim();
 const jaar=s=>(String(s).match(/\d{3,4}(?!.*\d{3,4})/)||[''])[0];
 const MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
@@ -46,9 +45,9 @@ const eind=i=>{const p=N[i];return p[D]>p[J]&&p[D]<p[J]+110?p[D]:p[J]+60};
 const TOEN=[[1302,'de Guldensporenslag bij Kortrijk'],[1384,'Vlaanderen dat bij Bourgondië kwam'],[1482,'de dood van Maria van Bourgondië, na een val van haar paard bij Wijnendale'],[1500,'de geboorte van keizer Karel in Gent'],[1566,'de Beeldenstorm'],[1585,'de val van Antwerpen'],[1604,'het einde van het beleg van Oostende'],[1648,'de Vrede van Münster'],[1709,'de Grote Winter van 1709'],[1713,'de Vrede van Utrecht, waarna onze streken Oostenrijks werden'],[1789,'de Franse Revolutie'],[1795,'de inlijving van onze streken bij Frankrijk'],[1798,'de Boerenkrijg'],[1815,'de slag bij Waterloo'],[1830,'de onafhankelijkheid van België'],[1838,'de eerste trein naar Brugge'],[1845,'de aardappelziekte en de hongerjaren in Vlaanderen'],[1914,'het begin van de Eerste Wereldoorlog'],[1940,'het begin van de Tweede Wereldoorlog']];
 const beleefde=i=>{const p=N[i];if(p[TK]==ADEL||!p[GB])return[];const e=p[D]||p[J]+45,ex=!/[±nv]/.test(p[GB][0]);return TOEN.filter(([j])=>j>=p[J]+1&&j<=e).map(([j,t])=>[j,t,j-p[J],ex])};
 
-const ZEKER={A:['In een akte','De ouders staan in een akte of register.'],B:['In een andere stamboom','De ouders staan ook in minstens één andere stamboom.'],C:['Waarschijnlijk','De ouders zijn waarschijnlijk, maar niet bewezen.'],D:['Enkel bij Roger','De ouders komen enkel uit het bestand van Roger.'],E:['Niet nagekeken','Adel en oudheid: enkel volgens het bestand van Roger, niet één voor één nagekeken.'],'-':['Einde van de tak','De ouders zijn nog niet gevonden.']};
-const zeker=i=>ouders(i).length?N[i][Z]:'-', onzeker=i=>'CDE'.includes(zeker(i));
-const bronnen=i=>N[i][SRC].filter(s=>BR[s]).map(s=>`<a href="${esc(BR[s][1])}" target="_blank" rel="noopener">${esc(BR[s][0])}</a>`);
+const ZEKER={A:['In een akte','De ouders staan in een akte of register.'],B:['Ook in een andere bron','De ouders staan ook in minstens één andere stamboom of op Wikidata.'],C:['Waarschijnlijk','De ouders zijn waarschijnlijk, maar niet bewezen.'],D:['Enkel bij Roger','De ouders komen enkel uit het bestand van Roger.'],'-':['Einde van de tak','De ouders zijn nog niet gevonden.']};
+const zeker=i=>ouders(i).length?N[i][Z]:'-', onzeker=i=>'CD'.includes(zeker(i));
+const bronnen=i=>N[i][SRC].filter(s=>BR[s]).map(s=>`<a href="${esc(s=='WD'&&WP[i]?'https://www.wikidata.org/wiki/'+WP[i][0]:BR[s][1])}" target="_blank" rel="noopener">${esc(BR[s][0])}</a>`);
 
 const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();
 const ga=h=>{location.hash=h};

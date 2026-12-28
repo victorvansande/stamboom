@@ -1309,3 +1309,18 @@ D K247 | 19-09-1623 | Waregem | 1676 | | RAB | opa had het juiste jaar
 D J245 | 14-12-1649 | Waregem | | | RAB |
 + K246 K247 > J245 | A | RAB | doop in Waregem, 14-12-1649, met beide ouders
 = F197 | A | doop in Sint-Kruis, 31-10-1712, met beide ouders. Ook de wezenakte van 13-02-1777 noemt hem zoon van Jan Berton en Joanna Restoor. Dat zijn vader de Joannes Josephus van 1666 is, is zeer waarschijnlijk
+# Haveskercke en Van Borselen: Wikidata geeft (naar genealogics.org) dezelfde ouders, 28-12-2026
++ L308 L309 > K308 | B | WD |
++ M310 M311 > L308 | B | WD |
++ N263 N265 > M310 | B | WD |
++ M313 M315 > L309 | B | WD |
++ N263 N265 > M313 | B | WD |
++ O262 O263 > N263 | B | WD |
++ P276 P277 > O262 | B | WD |
++ O265 O266 > N265 | B | WD |
++ N260 N261 > M315 | C | WD | de vader staat ook op Wikidata, maar daar heet de moeder Maria Lampsins
+D N265 | | | 1637 | | WD | opa had 1604
+D O266 | 09-03-1535 | | 03-07-1599 | | WD | opa had 1556
+D M313 | | | 08-09-1648 | | WD | burgemeester van het Brugse Vrije
+D L309 | | | 06-10-1658 | | WD |
+N O266 | Levina | Van Tuyll van Serooskerke

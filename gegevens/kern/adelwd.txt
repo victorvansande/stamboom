@@ -1,0 +1,11 @@
+# adel, met de hand nagekeken: cel | f of m | x (schrap), B of C | bron | nota
+Y311 | m | x | opa noteerde Elisabeth de Saint-Pol als moeder. Volgens de oorkonden bij Medieval Lands trouwde zij met Gaucher de Châtillon en Jean de Béthune, nooit met een heer van Heule
+T268 | m | x | opa noteerde Marie van Diksmuide en Beveren als moeder. Zij stierf in 1472, zestig jaar na haar zogenaamde zoon, en was de tweede vrouw van een latere Reinold van Haverskerke (Medieval Lands)
+W284 | f | B | ML |
+V277 | m | C | ML | Medieval Lands kent Catharina van Maldegem enkel als vrouw van Jan van Rodes, heer van Ingelmunster
+Y315 | f | B | ML |
+Z330 | f | B | ML |
+Z330 | m | B | ML |
+R275 | f | B | WP |
+R275 | m | B | WP |
+T276 | f | D |  | vermoedelijk een familieverhaal: de geschiedenis van de familie de la Kethulle begint doorgaans bij Jan I (± 1361-1433), uit Pittem

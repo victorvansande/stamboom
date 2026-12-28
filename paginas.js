@@ -45,7 +45,7 @@ function heelPagina(id){
   const i=id!=null?IX.get(id):null;if(i!=null){if(N[i][TK]==ADEL){V1.zet({adel:true});$('[data-adel]').checked=true}setTimeout(()=>V1&&kies(i,true),250)}
   $('.filters .wissel').onclick=()=>{const t=!V1.s.tijd;$$('[data-h]').forEach(q=>q.setAttribute('aria-pressed',(q.dataset.h=='tijd')==t));glijd(main);V1.zet({tijd:t})};
   $('.filters').ontoggle=()=>glijd(main);vulLijn($('.jaarkies input'));
-  $('[data-adel]').onchange=e=>{V1.zet({adel:e.target.checked});V1.kies(-1);kr.hidden=true;if(e.target.checked)meld(dui(N.length)+' mensen: de adel is niet één voor één nagekeken')};
+  $('[data-adel]').onchange=e=>{V1.zet({adel:e.target.checked});V1.kies(-1);kr.hidden=true;if(e.target.checked)meld(dui(N.length)+' mensen, tot in de oudheid')};
   $('[data-zeker]').onchange=e=>V1.zet({zeker:e.target.checked});
   $('.jaarkies input').oninput=e=>{const j=+e.target.value;vulLijn(e.target);if(j>=1930){V1.zet({jaar:0});$('.jaarkies output').textContent='alle jaren';return}V1.zet({jaar:j});const n=(V1.s.adel?N.map((p,q)=>q):FAM).filter(q=>N[q][J]<=j&&eind(q)>=j).length;$('.jaarkies output').textContent=j+': ongeveer '+n};
   main.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tak){const t=+b.dataset.tak,aan=V1.s.tak!=t;V1.zet({tak:aan?t:-1});$$('[data-tak]').forEach(q=>q.setAttribute('aria-pressed',aan&&q==b))}

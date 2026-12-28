@@ -19,6 +19,9 @@ BR={'W':('Parochieregisters van Wingene (index Scherrens)','http://scherrens.fre
 'LA':('Stamboom Lanssens-Denoo','https://www.lanssens.be/stamboom/'),
 'PA':('Genealogie Jo Patteeuw','https://patteeuw.com/'),
 'GN':('Geneanet, zoekresultaten','https://nl.geneanet.org/'),
+'WD':('Wikidata','https://www.wikidata.org/'),
+'ML':('Medieval Lands (Charles Cawley)','https://fmg.ac/Projects/MedLands/'),
+'WP':('Wikipedia','https://nl.wikipedia.org/wiki/De_la_Kethulle_de_Ryhove'),
 'WR':('Genealogie Van Ryckeghem (willyr, Geneanet)','https://gw.geneanet.org/willyr?lang=nl'),
 'SZ':('Stamboomzoeker (stamboom bertje op stamboomonderzoek.com)','https://www.stamboomzoeker.nl/'),
 'DP':('Stamboom De Prest','https://www.genealogieonline.nl/stamboom-de-prest/'),
@@ -61,7 +64,7 @@ def dat(s):
     return d,(m[2] or '').strip()
 # automatisch: gezinnen van lanssens.be / patteeuw.com
 PR=pickle.load(open('paren.pkl','rb'))
-from paar import lijkt,jaar
+from gelijk import lijkt,jaar
 AUTO=set()
 for (f,m),(key,a,b,KK) in PR.items():
     s='LA' if key[0]=='l' else 'PA'

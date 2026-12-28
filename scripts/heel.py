@@ -1,23 +1,39 @@
-# schrijft heel.json: de hele boom (familie + adel), elke persoon één keer, met het kind waaraan hij hangt
-import json
-from adel3 import *
+# schrijft heel.json: de hele boom (familie en adel), elke persoon één keer, met het kind waaraan hij hangt
+import json,re
+D=json.load(open('kern.json')); AW=json.load(open('adelwd.json')); AK,AO,AR=AW['K'],AW['OU'],AW['OUD']
 P,R,G=D['P'],D['R'],D['GEN']; nr={G[i][0][1]:i for i in G}
 N=[]; ix={}
 def voeg(k,**w): ix[k]=len(N); N.append(dict(k=k,**w))
 for n in sorted(nr):
     i=nr[n]; q=P[i]; r=(R.get(i) or [None])[0]
     voeg(i,nr=n,g=G[i][0][0],v=q['v'],n=q['n'],b=q.get('jb'),d=q.get('jd'),kind=ix[nr[n//2]] if n>1 else None,s='v' if n%2==0 else 'm',z=r['conf'] if r else '-',a=0,gb=q.get('g') or q.get('ob') or '',ov=q.get('o') or q.get('od') or '',pl=q.get('gp') or q.get('op') or '')
-def schoon(p):
-    s=re.sub(r'\s+',' ',p.name).strip(' -.,'); s=re.sub(r'\b(ZIE|zie|oke|x)\b.*$','',s).strip(' -.,'); return s[:1].upper()+s[1:]
-WORTEL=[x for x in ('P276','P277','P279','P280','P282','P283') if x in ix]
-rij=[(uid(A[w]),ix[w]) for w in WORTEL]; gezien={u for u,_ in rij}
-for u,j in rij:
-    o=ou(u)
-    if not o: continue
-    for x,s in zip(o,'vm'):
-        if not x or x in gezien: continue
-        gezien.add(x); p=VB[x]
-        voeg(str(x),nr=None,g=N[j]['g']+1,v='',n=schoon(p),b=p.b,d=p.d,kind=j,s=s,z='E',a=1,gb=str(p.b or ''),ov=str(p.d or ''),pl='',cel=adr(p)); rij.append((x,ix[str(x)]))
+WORTEL=[w for w in AR if w in ix and not R.get(w)]
+def ouders(k): return AR[k] if k in AR else AO[k]
+def paar(o):
+    """vader, moeder, één zekerheid (de zwakste van de twee), nota en bronnen"""
+    f,m=o.get('f') or [None,'',''],o.get('m') or [None,'','']; h=[x for x in (f,m) if x[0]]
+    if not h: return None,None,'-','. '.join(x[2] for x in (f,m) if x[2]),[]
+    z=max(x[1] for x in h); no=[x[2] for x in (f,m) if x[2]]
+    if len(h)==2 and f[1]!=m[1] and 'D' in (f[1],m[1]): no.insert(0,'de %s staat ook op Wikidata, de %s enkel bij opa'%(('vader','moeder') if m[1]=='D' else ('moeder','vader')) if 'WD' in (f[3],m[3]) else 'de %s staat enkel bij opa'%('moeder' if m[1]=='D' else 'vader'))
+    return f[0],m[0],z,'. '.join(dict.fromkeys(no)),sorted({x[3] for x in h if x[3]})
+for w in WORTEL:
+    f,m,z,no,src=paar(ouders(w)); j=ix[w]; N[j].update(f=f,m=m,onota=no,osrc=src)
+    if f or m: N[j]['z']=z
+# elke persoon hangt aan het kind waarlangs de weg naar Roger het sterkst is
+import heapq
+PRIJS={'A':.2,'B':1,'C':4,'D':8,'-':8}; prijs={}
+for j,x in enumerate(N): prijs[j]=0 if x['kind'] is None else prijs[x['kind']]+PRIJS[N[x['kind']]['z']]
+hoop=[]; t=0
+def duw(k,j,p):
+    global t
+    for s,v in ouders(k).items():
+        if v[0] and v[0] not in ix: heapq.heappush(hoop,(p+(1.2-.8*min(1,AK[v[0]]['w']/20) if v[1]=='B' else PRIJS[v[1]]),N[j]['g'],t,v[0],j,'v' if s=='f' else 'm')); t+=1
+for w in WORTEL: duw(w,ix[w],prijs[ix[w]])
+while hoop:
+    p0,_,_,x,j,s=heapq.heappop(hoop)
+    if x in ix: continue
+    p=AK[x]; f,m,z,no,src=paar(AO[x])
+    voeg(x,nr=None,g=N[j]['g']+1,v='',n=p['n'],b=p['b'],d=p['d'],kind=j,s=s,z=z,a=1,gb=str(p['b'] or ''),ov=str(p['d'] or ''),pl='',cel=p['cel'][0] if p['cel'] else 'wd'+p['q'][1:],q=p['q'],wp=p.get('wp'),raw=p['raw'],f=f,m=m,onota=no,osrc=src); duw(x,ix[x],p0)
 # geschat jaar
 for x in N:
     k=N[x['kind']] if x['kind'] is not None else None
@@ -26,5 +42,6 @@ for x in N:
     x['e']=0 if x['b'] else 1
 json.dump(dict(N=N,W=[ix[w] for w in WORTEL]),open('heel.json','w'),ensure_ascii=False)
 if __name__=='__main__':
-    print(len(N),sum(x['a'] for x in N),'gen',max(x['g'] for x in N),'jaar',min(x['j'] for x in N)); print(WORTEL)
-    for w in ('charlem','clovis','karel de','boudewijn','lodewijk de vr','marcomi','willem'): print([(x['n'][:34],x['b'],x['d'],x['g']) for x in N if x['a'] and w in x['n'].lower()][:7])
+    from collections import Counter
+    print(len(N),'waarvan adel',sum(x['a'] for x in N),'gen',max(x['g'] for x in N),'jaar',min(x['j'] for x in N),WORTEL,Counter(x['z'] for x in N if x['a']),Counter(x['z'] for x in N if not x['a']))
+    c=Counter(x.get('cel') for x in N if x['a']); print([k for k,v in c.items() if v>1])

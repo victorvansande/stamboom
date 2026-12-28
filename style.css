@@ -144,7 +144,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .portret summary::after,.filters summary::after{content:"";margin-left:auto;width:8px;height:8px;border:solid currentColor;border-width:0 1.8px 1.8px 0;rotate:45deg;translate:-4px -2px;transition:rotate .32s var(--ease-glij)}.portret [open]>summary::after,.filters[open]>summary::after{rotate:225deg;translate:-4px 2px}
 .portret details p{font-size:var(--t-knop);color:var(--zacht);margin-bottom:8px;overflow-wrap:anywhere}.portret details>:last-child{margin-bottom:16px}
 .gezin li{padding:4px 0;font-size:var(--t-knop)}.gezin span{color:var(--dim)}.gezin b{font-weight:600;display:inline-block;min-width:2.6em}
-.zk::before{content:"";width:28px;height:0;border-top:3px solid var(--tak)}.zk:is(.zk-C,.zk-D,.zk-E)::before{border-top-style:dashed}.zk-n::before{width:10px;height:10px;border:2px solid var(--tak);border-radius:50%}
+.zk::before{content:"";width:28px;height:0;border-top:3px solid var(--tak)}.zk:is(.zk-C,.zk-D)::before{border-top-style:dashed}.zk-n::before{width:10px;height:10px;border:2px solid var(--tak);border-radius:50%}
 .ruw q{font-style:italic}.daden{display:flex;flex-wrap:wrap;gap:8px 20px;padding:16px 0;border-top:1px solid var(--lijn);font-size:var(--t-ui)}
 .rechtervak{min-width:0;position:relative}
 .werk{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;padding-left:32px}
@@ -191,7 +191,7 @@ path.as{stroke:var(--lijn);stroke-width:1}text.as{stroke:none;fill:var(--dim);fo
 .uitleg{padding-bottom:64px}.uitleg h2{margin:44px 0 12px}.uitleg p{max-width:70ch}.uitleg p+p{margin-top:12px}.rij{display:flex;flex-wrap:wrap;gap:12px}
 .cijfers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:16px 0}.cijfers b{display:block;font:800 3.2rem/.9 var(--kop);color:var(--toon);margin-bottom:8px}.cijfers p{font-size:var(--t-knop);color:var(--zacht)}.cijfers p+p{margin:0}
 .balk{display:flex;gap:2px;height:28px;margin:16px 0 12px}.balk i{border-radius:var(--r-xs)}.b-A{background:var(--t0)}.b-B{background:color-mix(in oklab,var(--t0) 66%,var(--bg))}.b-C{background:color-mix(in oklab,var(--t0) 40%,var(--bg))}.b-D{background:repeating-linear-gradient(135deg,color-mix(in oklab,var(--t0) 34%,var(--bg)) 0 3px,var(--vlak) 3px 7px)}
-.tel{border-collapse:collapse;margin-bottom:16px}.tel :is(th,td){text-align:left;padding:8px 16px 8px 0;font-weight:400;vertical-align:top}.tel th{font-weight:600;white-space:nowrap}.tel th i{display:inline-block;width:14px;height:14px;border-radius:var(--r-xs);margin-right:12px;vertical-align:-1px}.tel td:nth-child(2){text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.tel td:last-child{color:var(--zacht)}
+.tel{border-collapse:collapse;margin-bottom:16px}.tel :is(th,td){text-align:left;padding:8px 16px 8px 0;font-weight:400;vertical-align:top}.tel th{font-weight:600;white-space:nowrap}.tel thead th{color:var(--dim,inherit);padding-bottom:0}.tel th i{display:inline-block;width:14px;height:14px;border-radius:var(--r-xs);margin-right:12px;vertical-align:-1px}.tel :is(td,th):is(:nth-child(2),:nth-child(3)){text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.tel td:last-child{color:var(--zacht)}
 .bron{columns:2;column-gap:36px;font-size:var(--t-knop)}.bron li{break-inside:avoid;padding:4px 0;overflow-wrap:anywhere}.uitleg .kln{margin-top:16px}
 
 /* ---------- Namen, generaties, wat nog ontbreekt ---------- */

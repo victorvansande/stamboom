@@ -1,6 +1,6 @@
 # Stamboom Caerels
 
-De voorouders van Roger Caerels, die er zelf meer dan vijftien jaar aan werkte in Excel. Zijn bestand is nagekeken met akten en andere stambomen, en staat nu als website op https://victorvansande.github.io/stamboom/.
+De voorouders van Roger Caerels, die er zelf meer dan vijftien jaar aan werkte in Excel. Zijn bestand is nagekeken met akten, andere stambomen en, voor de adel, Wikidata, en staat nu als website op https://victorvansande.github.io/stamboom/.
 
 ## Wat waar staat
 
@@ -11,7 +11,7 @@ De voorouders van Roger Caerels, die er zelf meer dan vijftien jaar aan werkte i
 | `documenten/` | de poster op A0, het nagekeken werkbestand (Excel) en het rapport (pdf) |
 | `opa/` | de originele Excel-bestanden van Roger, ongewijzigd |
 | `gegevens/` | de nagekeken gegevens waaruit al de rest gemaakt wordt |
-| `scripts/` | waarmee alles gemaakt en gecontroleerd is |
+| `scripts/` | waarmee alles gemaakt is, met in `scripts/zoekwerk/` wat enkel diende om te zoeken en te vergelijken |
 | `ontwerpen/` | de voorstellen van voor de website |
 
 ## Hoe het Excel-bestand van Roger werkt
@@ -29,10 +29,9 @@ De letter staat bij het kind en gaat over zijn ouders.
 | Letter | Betekenis |
 |---|---|
 | A | een akte of register noemt kind en ouders (meestal gelezen in de index, niet op de scan) |
-| B | een andere stamboom geeft dezelfde ouders |
+| B | een andere stamboom of Wikidata geeft dezelfde ouders |
 | C | waarschijnlijk of betwist: naam, tijd en plaats passen, maar het beslissende document ontbreekt |
 | D | enkel in het bestand van Roger |
-| E | adel en oudheid, niet één voor één nagekeken |
 | - | ouders onbekend |
 
 Niets is geschrapt omdat het onbevestigd is. Enkel wat onmogelijk is of door een bron wordt tegengesproken, ging eruit. De reden staat in `gegevens/fouten.txt`.
@@ -52,14 +51,29 @@ X man vrouw | datum | plaats | bron | nota                         huwelijk
 
 De code is de cel in het bestand van Roger. Nieuwe mensen kregen een eigen code (zoals `Y05`). De afkortingen van de bronnen staan bovenaan `scripts/build.py`.
 
-Daarna, met de scripts en de gegevens samen in één werkmap:
+Voor de adel is er `gegevens/kern/adelwd.txt`. Daar staat per regel een ouder die geschrapt of bevestigd is:
 
-1. `python3 build.py` maakt `kern.json` en meldt onmogelijke leeftijden.
-2. `python3 heel.py` hangt de adel eraan (`heel.json`) en `python3 maaksite.py` maakt `personen.js`.
-3. `python3 xl.py` maakt het Excel-bestand, `rapport.py` en `rapport-pdf.js` het rapport, `poster.js` de poster.
-4. Verhoog `?v=` bij `personen.js` in `index.html` en push naar `main`. De site volgt na een minuut of twee.
+```
+cel | f of m | x, B, C of D | bron | nota        x schrapt de vader (f) of de moeder (m)
+```
 
-Voor de kaart heeft `maaksite.py` ook de plaatsenlijst van [GeoNames](https://www.geonames.org/) nodig (CC BY 4.0, uit het Python-pakket `geonamescache`). De omtrek van de landen staat in `gegevens/kaart/` en komt uit het npm-pakket `world-atlas`.
+Daarna maakt één commando alles opnieuw, in een halve minuut:
+
+1. `python3 scripts/maak.py site` leest het Excel-bestand van Roger, past de correcties toe en schrijft `personen.js`. Met `alles` in plaats van `site` komen ook het werkbestand, het rapport en de poster erbij. Nodig: Python met `lxml` en `openpyxl`, en voor de pdf's Node met Playwright.
+2. Verhoog `?v=` bij `personen.js` in `index.html` en push naar `main`. De site volgt na een minuut of twee.
+
+| Script | Wat het doet |
+|---|---|
+| `inlezen.py`, `model.py`, `tree.py`, `data.py`, `boom.py` | leest de cellen en herstelt de verwijzingen ertussen |
+| `build.py` | de familie: past `corr.txt` toe, geeft elke schakel een letter en meldt onmogelijke leeftijden |
+| `adel.py`, `adel3.py`, `adelnet.py` | de adel zoals Roger hem noteerde |
+| `adelwd.py` | legt die naast Wikidata, voegt dubbels samen en verbetert ouders (`adelwd.json`, met een lijst van elke verandering) |
+| `heel.py`, `maaksite.py` | maakt er één boom van en schrijft de gegevens voor de site |
+| `xl.py`, `nog.py`, `juist.py`, `adeltel.py`, `rapport.py`, `rapport-pdf.js`, `poster.js` | het werkbestand, het rapport en de poster |
+
+De scripts in `zoekwerk/` lezen pagina's die eerst opgehaald moeten worden. Die staan hier niet, want ze zijn van de sites zelf. Van Wikidata (CC0) staat het deel dat nodig is in `gegevens/wd/`.
+
+Voor de kaart staan de gemeenten uit [GeoNames](https://www.geonames.org/) (CC BY 4.0) in `gegevens/kaart/`, samen met de omtrek van de landen uit het npm-pakket `world-atlas`.
 
 ## Bronnen
 
@@ -68,6 +82,7 @@ De meeste akten komen uit de index van de Vrijwilligers Rijksarchief Brugge. Hun
 - [Database Akten West-Vlaanderen](https://www.vrijwilligersrab.be/), Vrijwilligers Rijksarchief Brugge
 - [Parochieregisters van Wingene](http://scherrens.free.fr/WINGENE/ix43n2.html), D. Scherrens
 - [Wezenregisters van het Brugse Vrije](https://www.geneaknowhow.net/script/wvl/WezenregistersBrugseVrije3.pdf), G. Tavernier
+- [Wikidata](https://www.wikidata.org/) en [Medieval Lands](https://fmg.ac/Projects/MedLands/), C. Cawley, voor de adel
 - [Genealogie Patteeuw](https://patteeuw.com/) en [Stamboom Lanssens-Denoo](https://www.lanssens.be/stamboom/)
 - Op Genealogie Online: [Cuenen-Duelen](https://www.genealogieonline.nl/stamboom-cuenen-duelen/), [Deboysere](https://www.genealogieonline.nl/genealogie-deboysere/), [Vergote](https://www.genealogieonline.nl/stamboom-vergote/), [Beernaert-Corneillie](https://www.genealogieonline.nl/genealogie-beernaert-corneillie/), [Vanoplynes](https://www.genealogieonline.nl/stamboom-vanoplynes/) en andere
 

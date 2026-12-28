@@ -1,7 +1,10 @@
 import pickle,re
 from collections import Counter,defaultdict
-from show import ci
-cells,styles,forms,rows=pickle.load(open('d.pkl','rb'))
+cells=pickle.load(open('d.pkl','rb'))
+def ci(c):
+    n=0
+    for x in c: n=n*26+ord(x)-64
+    return n
 def cl(n):
     s=''
     while n: n,m=divmod(n-1,26); s=chr(65+m)+s

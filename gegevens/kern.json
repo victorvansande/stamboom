@@ -8875,10 +8875,13 @@
 "od": "1658",
 "g": "",
 "gp": "",
-"o": "",
+"o": "06-10-1658",
 "op": "",
-"src": [],
+"src": [
+"WD"
+],
 "nota": "",
+"hand": 1,
 "jb": null,
 "jd": 1658
 },
@@ -10545,12 +10548,15 @@
 "od": "",
 "g": "",
 "gp": "",
-"o": "",
+"o": "08-09-1648",
 "op": "",
-"src": [],
-"nota": "",
+"src": [
+"WD"
+],
+"nota": "burgemeester van het Brugse Vrije",
+"hand": 1,
 "jb": null,
-"jd": null
+"jd": 1648
 },
 "M315": {
 "id": "M315",
@@ -11558,12 +11564,15 @@
 "od": "1604",
 "g": "",
 "gp": "",
-"o": "",
+"o": "1637",
 "op": "",
-"src": [],
-"nota": "",
+"src": [
+"WD"
+],
+"nota": "opa had 1604",
+"hand": 1,
 "jb": null,
-"jd": 1604
+"jd": 1637
 },
 "N267": {
 "id": "N267",
@@ -12431,19 +12440,22 @@
 "O266": {
 "id": "O266",
 "cel": "O266",
-"v": "Levine",
-"n": "Serooskerke",
+"v": "Levina",
+"n": "Van Tuyll van Serooskerke",
 "ruw": "Serooskerke Levine 1556",
 "ob": "1556",
 "od": "",
-"g": "",
+"g": "09-03-1535",
 "gp": "",
-"o": "",
+"o": "03-07-1599",
 "op": "",
-"src": [],
-"nota": "",
-"jb": 1556,
-"jd": null
+"src": [
+"WD"
+],
+"nota": "opa had 1556",
+"hand": 1,
+"jb": 1535,
+"jd": 1599
 },
 "O268": {
 "id": "O268",
@@ -19794,8 +19806,10 @@
 {
 "f": "L308",
 "m": "L309",
-"conf": "D",
-"src": [],
+"conf": "B",
+"src": [
+"WD"
+],
 "nota": ""
 }
 ],
@@ -20254,8 +20268,10 @@
 {
 "f": "M310",
 "m": "M311",
-"conf": "D",
-"src": [],
+"conf": "B",
+"src": [
+"WD"
+],
 "nota": ""
 }
 ],
@@ -20263,8 +20279,10 @@
 {
 "f": "M313",
 "m": "M315",
-"conf": "D",
-"src": [],
+"conf": "B",
+"src": [
+"WD"
+],
 "nota": ""
 }
 ],
@@ -20538,17 +20556,21 @@
 {
 "f": "N260",
 "m": "N261",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "C",
+"src": [
+"WD"
+],
+"nota": "de vader staat ook op Wikidata, maar daar heet de moeder Maria Lampsins"
 }
 ],
 "M310": [
 {
 "f": "N263",
 "m": "N265",
-"conf": "D",
-"src": [],
+"conf": "B",
+"src": [
+"WD"
+],
 "nota": ""
 }
 ],
@@ -20556,8 +20578,10 @@
 {
 "f": "N263",
 "m": "N265",
-"conf": "D",
-"src": [],
+"conf": "B",
+"src": [
+"WD"
+],
 "nota": ""
 }
 ],
@@ -20836,8 +20860,10 @@
 {
 "f": "O262",
 "m": "O263",
-"conf": "D",
-"src": [],
+"conf": "B",
+"src": [
+"WD"
+],
 "nota": ""
 }
 ],
@@ -20845,8 +20871,10 @@
 {
 "f": "O265",
 "m": "O266",
-"conf": "D",
-"src": [],
+"conf": "B",
+"src": [
+"WD"
+],
 "nota": ""
 }
 ],
@@ -21072,8 +21100,10 @@
 {
 "f": "P276",
 "m": "P277",
-"conf": "D",
-"src": [],
+"conf": "B",
+"src": [
+"WD"
+],
 "nota": ""
 }
 ],
@@ -28561,6 +28591,18 @@
 "GN": [
 "Geneanet, zoekresultaten",
 "https://nl.geneanet.org/"
+],
+"WD": [
+"Wikidata",
+"https://www.wikidata.org/"
+],
+"ML": [
+"Medieval Lands (Charles Cawley)",
+"https://fmg.ac/Projects/MedLands/"
+],
+"WP": [
+"Wikipedia",
+"https://nl.wikipedia.org/wiki/De_la_Kethulle_de_Ryhove"
 ],
 "WR": [
 "Genealogie Van Ryckeghem (willyr, Geneanet)",

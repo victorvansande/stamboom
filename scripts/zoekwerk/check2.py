@@ -1,5 +1,5 @@
 import json,re,html,glob,pickle
-from paar import lijkt
+from gelijk import lijkt
 D=json.load(open('kern.json')); P,R,G=D['P'],D['R'],D['GEN']
 PUB={'CD':'stamboom-cuenen-duelen','VG':'stamboom-vergote','BC':'genealogie-beernaert-corneillie','DB':'genealogie-deboysere','VO':'stamboom-vanoplynes','GS':'stamboom-govaert-sanders','JV':'stamboom-janssens-vloemans','DD':'stamboom-daniel-develter','AD':'stamboom-van-anna-deckmyn','NA':'genealogie-naessens','VT':'stamboom-verstraete','CB':'stamboom-cammaert-buijsse','VD':'stamboom-vanduynslager','DP':'stamboom-de-prest'}
 # paginanaam -> gelinkte namen

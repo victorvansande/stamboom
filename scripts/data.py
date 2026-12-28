@@ -1,6 +1,12 @@
 # verzamelt alles voor de werklijst
 from tree import *
-exec(open('a6.py').read().split("per=[p for p in PP")[0].split("from model import *")[1])
+import unicodedata
+def nn(s):
+    s=unicodedata.normalize('NFD',s.lower()); s=''.join(ch for ch in s if ch.isalpha() or ch==' ')
+    w=s.split(); return w[0] if w else ''
+AL=dict(boudewijn='baldw',baudouin='baldw',balduin='baldw',hugues='hugo',hugo='hugo',hughes='hugo',hugh='hugo',willem='wilh',guillaume='wilh',wilhelm='wilh',hendrik='henri',heinrich='henri',henri='henri',karel='karl',charles='karl',karl='karl',lodewijk='lodew',louis='lodew',ludwig='lodew',theodoric='theod',thierry='theod',dirk='theod',diederik='theod',godfried='godfr',godefroid='godfr',godefroy='godfr',gottfried='godfr',jan='jan',jean='jan',joannes='jan',robrecht='robert',rudolf='rudol',raoul='rudol',arnulf='arnul',arnould='arnul',arnold='arnul',mathilde='mathi',mahaut='mathi',adelheid='adela',adelaide='adela',adele='adela',adela='adela')
+def key(p):
+    f=nn(p.name); return AL.get(f,f[:4])
 adr=lambda p:cl(p.ci)+str(p.r)
 Q=[p for p in per.values() if p.b and p.d and len(key(p))>=3]
 idx=defaultdict(list)
