@@ -11,7 +11,7 @@ De voorouders van Roger Caerels, die er zelf meer dan vijftien jaar aan werkte i
 | `documenten/` | de poster op A0, het nagekeken werkbestand (Excel) en het rapport (pdf) |
 | `opa/` | de originele Excel-bestanden van Roger, ongewijzigd |
 | `gegevens/` | de nagekeken gegevens waaruit al de rest gemaakt wordt |
-| `scripts/` | waarmee alles gemaakt is, met in `scripts/zoekwerk/` wat enkel diende om te zoeken en te vergelijken |
+| `scripts/` | waarmee alles gemaakt is, met in `scripts/zoekwerk/` wat enkel diende om te zoeken en te vergelijken, en in `scripts/controle/` de tests |
 | `ontwerpen/` | de voorstellen van voor de website |
 
 ## Hoe het Excel-bestand van Roger werkt
@@ -54,13 +54,14 @@ De code is de cel in het bestand van Roger. Nieuwe mensen kregen een eigen code 
 Voor de adel is er `gegevens/kern/adelwd.txt`. Daar staat per regel een ouder die geschrapt of bevestigd is:
 
 ```
-cel | f of m | x, B, C of D | bron | nota        x schrapt de vader (f) of de moeder (m)
+cel | f of m | x, B, C of D | bron | nota        cel van het kind; x schrapt de vader (f) of de moeder (m)
 ```
 
 Daarna maakt één commando alles opnieuw, in een halve minuut:
 
-1. `python3 scripts/maak.py site` leest het Excel-bestand van Roger, past de correcties toe en schrijft `personen.js`. Met `alles` in plaats van `site` komen ook het werkbestand, het rapport en de poster erbij. Nodig: Python met `lxml` en `openpyxl`, en voor de pdf's Node met Playwright.
-2. Verhoog `?v=` bij `personen.js` in `index.html` en push naar `main`. De site volgt na een minuut of twee.
+1. `python3 scripts/maak.py site` leest het Excel-bestand van Roger, past de correcties toe en schrijft `personen.js`. Met `alles` in plaats van `site` komen ook het werkbestand, het rapport en de poster erbij. De formules in het werkbestand rekent Excel uit bij het openen. Nodig: Python met `lxml` en `openpyxl`, en voor de pdf's Node met Playwright.
+2. `node scripts/controle/gegevens.js` kijkt na of de boom op zichzelf klopt. De andere controles staan in [ONTWERP.md](ONTWERP.md).
+3. Verhoog `?v=` bij `personen.js` in `index.html` en push naar `main`. De site volgt na een minuut of twee.
 
 | Script | Wat het doet |
 |---|---|
@@ -77,7 +78,7 @@ Voor de kaart staan de gemeenten uit [GeoNames](https://www.geonames.org/) (CC B
 
 ## Bronnen
 
-De meeste akten komen uit de index van de Vrijwilligers Rijksarchief Brugge. Hun resultaten staan hier niet integraal, enkel wat over deze familie gaat. `haal_rab.py` wacht tien seconden tussen twee aanvragen, zoals die site vraagt: laat dat zo.
+De meeste akten komen uit de index van de Vrijwilligers Rijksarchief Brugge. Hun resultaten staan hier niet integraal, enkel wat over deze familie gaat. `scripts/zoekwerk/haal_rab.py` wacht tien seconden tussen twee aanvragen, zoals die site vraagt: laat dat zo.
 
 - [Database Akten West-Vlaanderen](https://www.vrijwilligersrab.be/), Vrijwilligers Rijksarchief Brugge
 - [Parochieregisters van Wingene](http://scherrens.free.fr/WINGENE/ix43n2.html), D. Scherrens
