@@ -148,6 +148,19 @@ let letter=+lees('letter',1);
 const zetLetter=()=>{main.style.setProperty('--sz',letter);const [a,b]=$$('.letters button');a.disabled=letter<=.85;b.disabled=letter>=1.45};
 // het gezin waaruit iemand komt: iedereen die gevonden is, of anders enkel wie in de boom staat
 const gezin=k=>GEZ[k]?.length?GEZ[k].map(([v,d,,lijn])=>({v:v=='Sn'?'kind zonder voornaam':v,d,i:lijn?k:-1})):[{v:N[k][TK]==ADEL?naam(k):N[k][V],d:N[k][GB],i:k}];
+// bovenaan elk blad de hele boom in het klein: de weg vanaf Roger, wie er nog achter ligt, en de jaren eronder.
+// Het bolletje glijdt van waar je net was naar waar je nu bent
+const EEUWEN=(()=>{const g=Array.from({length:GENS+1},()=>[]);for(const p of N)g[p[G]].push(p[J]);const m=g.map(r=>r.sort((a,b)=>a-b)[r.length>>1]);
+  return [1800,1600,1400,1200,1000,800,600,400].map(j=>{const n=m.findIndex((x,k)=>k>1&&x<=j);return n>0&&[j,2+(GX[n-1]+(GX[n]-GX[n-1])*Math.min(1,(m[n-1]-j)/(m[n-1]-m[n]||1)))*95]}).filter(Boolean)})();
+let waarWas=null;
+function waarKaart(i){
+  const g=N[i][G]-1,r=pad(i),v=voorouders(i),d={},x=SX(i)/2,y=SY(i),[wx,wy]=waarWas||[x,y];waarWas=[x,y];
+  if(i)for(const q of v)if(N[q][K]==i||v.has(N[q][K]))d[N[q][TK]]=(d[N[q][TK]]||'')+tak1(N[q][K],q);
+  const tak=N[i][TK]==ADEL?'bij de adel en de oudheid':'in de tak van '+esc(N[TAKKEN[N[i][TK]==MOEDER?8:N[i][TK]]][NM]);
+  return `<div class="s-waar${i?'':' roger'}"><p>${i?`<b>${g} van de ${GENS-1} generaties terug</b>, ${tak}`:`<b>Hier begint de stamboom.</b> De verste tak gaat ${GENS-1} generaties terug`}</p>
+   <a href="#/heel/${N[i][ID]}" aria-label="Roger${i?' '+esc(voorNaam(i)):''}, toon in de hele boom"><svg class="sil" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use class="gewoon" href="#g-sil"/>${Object.entries(d).map(([t,q])=>`<path class="verder" style="stroke:var(--t${t})" d="${q}"/>`).join('')}<path class="weg" d="${r.slice(0,-1).map((q,n)=>tak1(r[n+1],q)).join('')}"/></svg>
+   <span class="w-punt begin" style="--x:${SX(0)/2};--y:${SY(0)}"><b>Roger</b></span> ${i?`<span class="w-punt${x>55?' links':''}${y<30?' onder':''}" style="--x:${x};--y:${y};--wx:${wx};--wy:${wy}"><b>${esc(voorNaam(i))}</b></span>`:''}</a>
+   <div class="w-as" aria-hidden="true">${EEUWEN.map(([j,q])=>`<span style="--x:${q}">${j}</span>`).join('')}</div></div>`}
 function simpelPagina(i,vorige){
   const p=N[i],o=ouders(i),pt=partner(i),l=leeftijd(i),nuj=new Date().getFullYear(),k=p[K],g=p[G]-1,Z_=[],pk=plaats(i),ad=p[TK]==ADEL,wie=!i?'Roger Caerels':naam(i),voor=ad?naam(i):p[V].split(' ')[0];
   const lk=(q,t)=>`<a href="#/simpel/${N[q][ID]}">${esc(t||naam(q))}</a>`,blok=(kop,h)=>h?`<section class="s-blok"><h2>${kop}</h2>${h}</section>`:'';
@@ -161,11 +174,11 @@ function simpelPagina(i,vorige){
   const kinderen=i?gezin(k):[],broers=i?gezin(i).filter(x=>x.i<0):[],bel=beleefde(i).filter(b=>b[2]>=4),br=bronnen(i);
   const vak=(q,t)=>q<0?`<div class="s-kant"><div class="s-ouder leeg"><span>${t}</span><b>${o.length?'Niet bekend':'Niet gevonden'}</b></div></div>`:`<div class="s-kant"><a class="s-ouder" href="#/simpel/${N[q][ID]}" style="--tak:${kleur(q)}"><span>${mv(q)}${t}</span><b>${esc(naam(q))}</b><span class="jr">${esc(jaren(q,1))}</span></a><p class="s-groot">${vrouw(q)?'Haar':'Zijn'} ouders${ouders(q).length?': '+ouders(q).map(x=>lk(x)).join(' en '):' zijn niet bekend'}.</p></div>`;
   const lijn=pad(i).reverse(),op=vorige==='terug'?'neer':'op',bijz=['128','759','271168'].map(n=>IX.get(n)).concat([...LABEL_VAST.keys()].filter(q=>N[q][TK]==ADEL)).sort((a,b)=>N[b][J]-N[a][J]);
-  main.className='p-simpel';main.innerHTML=`<div class="simpel" style="--tak:${kleur(i)}">
+  main.className='p-simpel';main.innerHTML=`<div class="simpel" style="--tak:${kleur(i)}">${waarKaart(i)}
    <article class="s-kern"><div class="${op}"><h1>${esc(wie)}\u00a0${mv(i)}</h1>${Z_.map(z=>`<p>${z}</p>`).join('')}</div>
    <div class="s-doe">${k>=0?`<a class="knop" href="#/simpel/${N[k][ID]}">${links_}Terug naar ${esc(voorNaam(k))}</a>`:''}<button class="knop" data-zoeken>Zoek een naam</button><a class="knop" href="#/boom/${p[ID]}">Toon in de boom</a>${i?'':`<button class="knop" data-mail>${brief}Mail de stamboom door</button>`}</div></article>
    <div class="s-rechts"><div class="s-boom ${op}${o.length?'':' geen'}"><svg class="s-tak" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V16M25 40V16H75V40" vector-effect="non-scaling-stroke"/></svg><div class="s-ouders">${vak(p[F],'Vader')}${vak(p[M],'Moeder')}</div>${o.length?'':`<p class="s-einde"><b>Hier stopt deze tak.</b> De ouders van ${esc(naam(i))} zijn nog niet gevonden.</p>`}</div>
-   ${pk?`<div class="s-kaart">${lokaal(pk,`130 ${Math.min(560,Math.max(100,pk.y-310))} 1040 450`,1)}<a class="dek" href="#/kaart/${encodeURIComponent(pk.n)}" aria-label="${esc(pk.n)} op de kaart"></a></div>`:i?'':`<a class="s-kaart s-sil" href="#/heel">${silhouet()}<p>De hele stamboom in één beeld</p></a>`}</div>
+   ${pk?`<div class="s-kaart">${lokaal(pk,`130 ${Math.min(560,Math.max(100,pk.y-310))} 1040 450`,1)}<a class="dek" href="#/kaart/${encodeURIComponent(pk.n)}" aria-label="${esc(pk.n)} op de kaart"></a></div>`:''}</div>
    <div class="s-blokken">${i?blok(kinderen.length>1?`Kinderen <small>${kinderen.length}</small>`:'Kind',`<ul>${kind(kinderen,k)}</ul>`)+blok(broers.length>1?`Broers en zussen <small>${broers.length}</small>`:'Broer of zus',broers.length&&`<ul>${kind(broers,-2)}</ul>`)
      +blok(`${Hij(i)} maakte mee`,bel.length&&`<ul>${bel.map(b=>`<li>${esc(b[1][0].toUpperCase()+b[1].slice(1))}${/\d{4}/.test(b[1])?'':` (${b[0]})`} <span>${b[3]?'':'± '}${b[2]} jaar</span></li>`).join('')}</ul>`)
      +blok('Hoe zeker is dit?',`<p>${zekerheid(i)[1]}</p>${p[NOTA]?`<p>${esc(p[NOTA])}.</p>`:''}${br.length?`<p>Bron: ${br.join(', ')}.</p>`:''}${p[RUW]?`<p>Zo schreef Roger het op: <q>${esc(p[RUW])}</q></p>`:''}`)

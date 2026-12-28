@@ -1,5 +1,5 @@
 # schrijft heel.json: de hele boom (familie en adel), elke persoon één keer, met het kind waaraan hij hangt
-import json
+import json,re
 D=json.load(open('kern.json')); AW=json.load(open('adelwd.json')); AK,AO,AR=AW['K'],AW['OU'],AW['OUD']
 P,R,G=D['P'],D['R'],D['GEN']; nr={G[i][0][1]:i for i in G}
 N=[]; ix={}
@@ -28,12 +28,18 @@ def duw(k,j,p):
     global t
     for s,v in ouders(k).items():
         if v[0] and v[0] not in ix: heapq.heappush(hoop,(p+(1.2-.8*min(1,AK[v[0]]['w']/20) if v[1]=='B' else PRIJS[v[1]]),N[j]['g'],t,v[0],j,'v' if s=='f' else 'm')); t+=1
+# tikfouten en kleine letters in namen van de adel; hoe Roger het schreef, blijft er op de site bij staan
+NET=[(r'\bdochte\b','dochter'),(r'\bWest falen\b','Westfalen'),(r'\bdee bourbourg\b','de Bourbourg'),(r'\ben teisterbant\b','en Teisterbant'),(r'\bvander (?=[A-Z])','Vander ')]
+KLEIN=re.compile(r'\b(artois|losschaert|teisterbant|aldegonde|elichgau|friuli|winoch|saint|verica|clodius|apolinares|selifon|gilbert|ingelram|lothaire|hugues)\b')
+def net(n):
+    for a,b in NET: n=re.sub(a,b,n)
+    return KLEIN.sub(lambda m:m[0].capitalize(),n)
 for w in WORTEL: duw(w,ix[w],prijs[ix[w]])
 while hoop:
     p0,_,_,x,j,s=heapq.heappop(hoop)
     if x in ix: continue
     p=AK[x]; f,m,z,no,src=paar(AO[x])
-    voeg(x,nr=None,g=N[j]['g']+1,v='',n=p['n'],b=p['b'],d=p['d'],kind=j,s=s,z=z,a=1,gb=str(p['b'] or ''),ov=str(p['d'] or ''),pl='',cel=p['cel'][0] if p['cel'] else 'wd'+p['q'][1:],q=p['q'],wp=p.get('wp'),raw=p['raw'],f=f,m=m,onota='. '.join(t[:1].upper()+t[1:] for t in(p.get('nota'),no) if t),osrc=src); duw(x,ix[x],p0)
+    voeg(x,nr=None,g=N[j]['g']+1,v='',n=net(p['n']),b=p['b'],d=p['d'],kind=j,s=s,z=z,a=1,gb=str(p['b'] or ''),ov=str(p['d'] or ''),pl='',cel=p['cel'][0] if p['cel'] else 'wd'+p['q'][1:],q=p['q'],wp=p.get('wp'),raw=p['raw'],f=f,m=m,onota='. '.join(t[:1].upper()+t[1:] for t in(p.get('nota'),no) if t),osrc=src); duw(x,ix[x],p0)
 # geschat jaar
 for x in N:
     k=N[x['kind']] if x['kind'] is not None else None

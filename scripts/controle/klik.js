@@ -134,6 +134,7 @@ async function alles(b) {
   ok('Terug en Vooruit van de browser: idem', await p.evaluate(() => $('.werk input').value == 'de' && Math.abs(scrollY - 900) < 5));
   const eerste = async (h, t) => { await naar(h); await p.fill('.werk input', t); await wacht(150); return p.evaluate(() => { const a = $('.lijst details[open] a'); return a?.checkVisibility() ? a.textContent : ''; }); };
   ok('de lijsten vinden ook de adel', await eerste('#/namen/voornamen', 'karel de grote') == 'Karel de Grote' && await eerste('#/namen', 'karel de grote') == 'Karel de Grote');
+  ok('het zoekvenster zet wie zo heet vooraan', await p.evaluate(() => { q.value = 'karel de grote'; zoek(); return $('#res a b').textContent; }) == 'Karel de Grote');
   ok('en iemand op zijn volledige naam', /^Aimé .*Caerels$/.test(await eerste('#/namen', 'aimé caerels')));
   await naar('#/namen/zoek'); await p.selectOption('.werk select', 'mogelijk'); await wacht(200);
   ok('werklijst Waarschijnlijk', /waarschijnlijk/.test(await p.textContent('.in')));
@@ -349,6 +350,8 @@ async function eenvoudig(b) {
   ok('niets leest nog voor', await p.evaluate(() => !$('[data-voor],[data-verder]')));
   await p.tap('.s-ouder'); await wacht(700);
   ok('de vader opent zijn blad', adres() == '/simpel/2', adres());
+  await wacht(1000);
+  ok('het boompje toont waar je zit', await p.evaluate(() => { const r = $('.s-waar .sil').getBoundingClientRect(), q = $('.w-punt:not(.begin)').getBoundingClientRect(); return /^1 van de 59/.test($('.s-waar p').textContent) && Math.abs(q.x + q.width / 2 - r.x - r.width * SX(1) / 200) < 2 && Math.abs(q.y + q.height / 2 - r.y - r.height * SY(1) / 100) < 2; }));
   await naar('#/simpel/16');
   ok('gezin, tijd en zekerheid staan erop', await p.evaluate(() => $$('.s-blok').length == 4 && $$('.s-blok li').length > 8 && $$('.s-groot a').length == 4));
   await p.tap('[data-zoeken]'); await wacht(300);

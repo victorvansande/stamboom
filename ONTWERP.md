@@ -52,6 +52,8 @@ De adel had zelden een familienaam en staat bij Familienamen en Voornamen dus in
 
 Grote letters, volle zinnen en geen menu, voor wie de familie goed kent en de computer minder. Per persoon staat er wie het is, met de ouders en grootouders, de kinderen, de broers en zussen, wat hij of zij meemaakte, hoe zeker het is en hoe Roger het zelf noteerde. Elke naam in de lijn is een link. Er wordt niets voorgelezen.
 
+Bovenaan elk blad staat de hele boom in het klein (Victors vraag: zonder dat weet je niet hoe diep je zit). De weg vanaf Roger is de dikke lijn, wat nog achter iemand ligt staat in volle kleur en de rest is bleek. Eronder staan de jaren, erboven hoeveel generaties ver je bent. Ga je naar iemand anders, dan glijdt het bolletje mee. Een klik opent de hele boom.
+
 ## Doormailen
 
 De enige knop om te delen is "Mail de stamboom door", op de startpagina en op het blad van Roger in de eenvoudige versie. Roger gebruikt Outlook: het venster opent een mail waar de link al in staat, en legt in vier stappen uit hoe je de link zelf kopieert en plakt als dat niet lukt. Het venster blijft open terwijl de mail opengaat, zodat die uitleg er nog staat.
