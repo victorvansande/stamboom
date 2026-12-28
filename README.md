@@ -68,7 +68,7 @@ Daarna maakt één commando alles opnieuw, in een halve minuut:
 | `inlezen.py`, `model.py`, `tree.py`, `data.py`, `boom.py` | leest de cellen en herstelt de verwijzingen ertussen |
 | `build.py` | de familie: past `corr.txt` toe, geeft elke schakel een letter en meldt onmogelijke leeftijden |
 | `adel.py`, `adel3.py`, `adelnet.py` | de adel zoals Roger hem noteerde |
-| `adelwd.py` | legt die naast Wikidata, voegt dubbels samen en verbetert ouders (`adelwd.json`, met een lijst van elke verandering) |
+| `adelwd.py` | legt die naast Wikidata, voegt dubbels samen en verbetert ouders. Wat uit andere bronnen komt, staat in `gegevens/kern/adelwd.txt` (`adelwd.json`, met een lijst van elke verandering) |
 | `heel.py`, `maaksite.py` | maakt er één boom van en schrijft de gegevens voor de site |
 | `xl.py`, `nog.py`, `juist.py`, `adeltel.py`, `rapport.py`, `rapport-pdf.js`, `poster.js` | het werkbestand, het rapport en de poster |
 
@@ -84,6 +84,7 @@ De meeste akten komen uit de index van de Vrijwilligers Rijksarchief Brugge. Hun
 - [Parochieregisters van Wingene](http://scherrens.free.fr/WINGENE/ix43n2.html), D. Scherrens
 - [Wezenregisters van het Brugse Vrije](https://www.geneaknowhow.net/script/wvl/WezenregistersBrugseVrije3.pdf), G. Tavernier
 - [Wikidata](https://www.wikidata.org/) en [Medieval Lands](https://fmg.ac/Projects/MedLands/), C. Cawley, voor de adel
+- Voor de Vlaamse adel ook [Genealogie Richard Remmé](https://www.genealogieonline.nl/genealogie-richard-remme/), de [masterproef van Wille over de familie Van Halewijn](https://libstore.ugent.be/fulltxt/RUG01/002/782/322/RUG01-002782322_2019_0001_AC.pdf) (UGent, 2019) en het [Parochieboek van Iseghem](https://www.dbnl.org/tekst/tang009paro01_01/) van Tanghe (1862)
 - [Genealogie Patteeuw](https://patteeuw.com/) en [Stamboom Lanssens-Denoo](https://www.lanssens.be/stamboom/)
 - Op Genealogie Online: [Cuenen-Duelen](https://www.genealogieonline.nl/stamboom-cuenen-duelen/), [Deboysere](https://www.genealogieonline.nl/genealogie-deboysere/), [Vergote](https://www.genealogieonline.nl/stamboom-vergote/), [Beernaert-Corneillie](https://www.genealogieonline.nl/genealogie-beernaert-corneillie/), [Vanoplynes](https://www.genealogieonline.nl/stamboom-vanoplynes/) en andere
 

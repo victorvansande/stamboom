@@ -18,7 +18,7 @@ const {chromium}=require('playwright');
     let L='',T='';
     for(const t of rij){const k=t.k,X=x[k],y=Y(t),c=kleur(t.i),b=Math.max(.22,1.5-k*.2),F_=fs(k),br_=x[k+1]-X,e=X+br_-5;
       L+=`<path d="M${X} ${y}H${t.o.length?e:X+br_-3}" stroke="${c}" stroke-width="${b}"/>`;
-      t.o.forEach(o=>{const oy=Y(o),d=Math.min(2.4,Math.abs(oy-y)/2),s=Math.sign(oy-y);L+=`<path d="M${e} ${y}${s?`V${oy-s*d}Q${e} ${oy} ${e+d} ${oy}`:''}H${x[k+1]}" stroke="${kleur(o.i)}" stroke-width="${Math.max(.22,1.5-(k+1)*.2)}"${onzeker(t.i)?' stroke-dasharray="1.6 1.4"':''}/>`});
+      t.o.forEach(o=>{const oy=Y(o),d=Math.min(2.4,Math.abs(oy-y)/2),s=Math.sign(oy-y);L+=`<path d="M${e} ${y}${s?`V${oy-s*d}Q${e} ${oy} ${e+d} ${oy}`:''}H${x[k+1]}" stroke="${kleur(o.i)}" stroke-width="${Math.max(.22,1.5-(k+1)*.2)}"${los(t.i,o.i)?' stroke-dasharray="1.6 1.4"':''}/>`});
       const nm=k<5?naam(t.i):kortNaam(t.i),j=t.dubbel?'staat elders':jaren(t.i),bx=br_-(t.o.length?6.5:4);
       T+=`<text x="${X+.8}" y="${y-F_*.28}" font-size="${F_}" data-b="${bx}"><tspan class="n">${esc(nm)}</tspan>${j?`<tspan class="j" dx="${F_*.4}"${k<5?` x="${X+.8}" dy="${F_*1.12}" font-size="${F_*.72}"`:''}>${esc(j)}</tspan>`:''}</text>`}
     const jr=Array.from({length:max+1},(_,k)=>{const j=rij.filter(t=>t.k==k).map(t=>N[t.i][J]);return [Math.min(...j),Math.max(...j)]});

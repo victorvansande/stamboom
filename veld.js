@@ -23,7 +23,7 @@ function veld(c,o={}){
       else{PX[i]=u*W;PY[i]=bov+yv(i)*(H-bov-ond)}})}
   const sx=v=>v*z.k+z.x, sy=v=>v*z.k+z.y;
   const leeft=i=>N[i][J]<=s.jaar&&eind(i)>=s.jaar;
-  const fel=i=>(s.tak<0||N[i][TK]==s.tak||(s.tak>=0&&N[i][G]<5&&pad(TAKKEN[s.tak]??IX.get('759')).includes(i)))&&(!s.zeker||!onzeker(N[i][K]>=0?N[i][K]:0)||i==0);
+  const fel=i=>(s.tak<0||N[i][TK]==s.tak||(s.tak>=0&&N[i][G]<5&&pad(TAKKEN[s.tak]??IX.get('759')).includes(i)))&&(!s.zeker||i==0||!los(N[i][K],i));
   function takje(q,a,b){const ax=sx(PX[a]),ay=sy(PY[a]),bx=sx(PX[b]),by=sy(PY[b]);
     if(Math.max(ax,bx)<-20||Math.min(ax,bx)>W+20||Math.max(ay,by)<-20||Math.min(ay,by)>H+20)return;
     q.moveTo(ax,ay);if(s.tijd){q.lineTo(ax,by);return}
@@ -34,7 +34,7 @@ function veld(c,o={}){
     if(s.tijd)as();
     x.save();if(groei<1){x.beginPath();liggend()?x.rect(0,0,W*groei,H):x.rect(0,H*(1-groei),W,H*groei);x.clip()}
     const licht=hov>=0?hov:vastP, Q=new Map;
-    N.forEach((p,i)=>{if(i&&mee(i)){const f=fel(i)&&(!s.jaar||leeft(i)),d=!start&&onzeker(p[K]),w=breed(i),key=[p[TK],w,d?1:0,f?1:0].join();
+    N.forEach((p,i)=>{if(i&&mee(i)){const f=fel(i)&&(!s.jaar||leeft(i)),d=!start&&los(p[K],i),w=breed(i),key=[p[TK],w,d?1:0,f?1:0].join();
       if(!Q.has(key))Q.set(key,[new Path2D,p[TK],w,d,f]);const q=Q.get(key)[0];takje(q,p[K],i);
       if(s.tijd){const a=sx(PX[i]),y=sy(PY[i]);q.moveTo(a,y);q.lineTo(sx(xj(eind(i))*W),y)}}});
     if(s.tijd){const q=new Path2D;q.moveTo(sx(PX[0]),sy(PY[0]));q.lineTo(sx(xj(eind(0))*W),sy(PY[0]));Q.set('r',[q,0,4,0,1])}

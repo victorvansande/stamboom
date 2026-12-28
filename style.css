@@ -137,7 +137,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .leven{position:relative;height:36px;display:flex;justify-content:space-between;align-items:flex-end;font-size:var(--t-label);color:var(--dim);margin-bottom:16px}.leven::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;border-radius:1px;background:var(--lijn)}.leven i{position:absolute;top:2px;height:12px;border-radius:var(--r-xs);background:var(--tak)}
 .feiten{display:grid;grid-template-columns:5.6rem 1fr;gap:8px 12px;margin-bottom:16px}.feiten dt{color:var(--dim);font-size:var(--t-ui);line-height:1.72}.feiten dd{font-weight:500}.feiten small{display:block;font-weight:400;font-size:var(--t-ui);color:var(--zacht)}
 .tegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px}.tegel{position:relative;display:block;height:112px;border-radius:var(--r-m);overflow:hidden;background:var(--bg);text-decoration:none;transition:background-color .9s var(--ease-kleur)}.tegel svg{position:absolute;inset:0;width:100%;height:100%}
-.tegel span{position:absolute;left:8px;bottom:4px;font-size:var(--t-label);font-weight:600}
+.tegel span{position:absolute;left:4px;bottom:4px;padding:0 4px;background:inherit;border-radius:var(--r-xs);font-size:var(--t-label);font-weight:600}
 .sil .gewoon{opacity:.34}.sil .weg{stroke:var(--ink);stroke-width:1.8}.sil circle{fill:var(--ink);stroke:var(--bg);stroke-width:2}
 @media(hover:hover){.tegel:hover .gewoon{opacity:.6}.tegel:hover span{text-decoration:underline;text-underline-offset:.2em}}
 .portret details{border-top:1px solid var(--lijn)}.portret summary{min-height:44px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:var(--t-knop)}

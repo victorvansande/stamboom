@@ -48,7 +48,10 @@ const TOEN=[[1302,'de Guldensporenslag bij Kortrijk'],[1384,'Vlaanderen dat bij 
 const beleefde=i=>{const p=N[i];if(p[TK]==ADEL||!p[GB])return[];const e=p[D]||p[J]+45,ex=!ongeveer(p[GB]);return TOEN.filter(([j])=>j>=p[J]+1&&j<=e).map(([j,t])=>[j,t,j-p[J],ex])};
 
 const ZEKER={A:['In een akte','De ouders staan in een akte of register.'],B:['Ook in een andere bron','De ouders staan ook in minstens één andere stamboom of op Wikidata.'],C:['Waarschijnlijk','De ouders zijn waarschijnlijk, maar niet bewezen.'],D:['Enkel bij Roger','De ouders komen enkel uit het bestand van Roger.'],'-':['Einde van de tak','De ouders zijn nog niet gevonden.']};
-const zeker=i=>ouders(i).length?N[i][Z]:'-', onzeker=i=>'CD'.includes(zeker(i));
+// N[i][Z] heeft twee letters als de vader en de moeder niet even zeker zijn; zeker(i) geeft de zwakste van de twee, los(i,o) kijkt naar één ouder
+const zeker=i=>ouders(i).length?[...N[i][Z]].sort().pop():'-', los=(i,o)=>'CD'.includes(N[i][Z][o==N[i][M]?N[i][Z].length-1:0]);
+const ZIN={A:'staat in een akte of register',B:'staat ook in minstens één andere stamboom of op Wikidata',C:'is waarschijnlijk, maar niet bewezen',D:'komt enkel uit het bestand van Roger'};
+const zekerheid=i=>{const z=zeker(i),[a,b]=N[i][Z];return z!='-'&&b?[a<b?'Vader zekerder dan moeder':'Moeder zekerder dan vader',`De vader ${ZIN[a]}. De moeder ${ZIN[b]}.`]:ZEKER[z]};
 const bronnen=i=>N[i][SRC].filter(s=>BR[s]).map(s=>`<a href="${esc(s=='WD'&&WP[i]?'https://www.wikidata.org/wiki/'+WP[i][0]:BR[s][1])}" target="_blank" rel="noopener">${esc(BR[s][0])}</a>`);
 
 const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();

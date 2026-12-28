@@ -1,14 +1,14 @@
-# adel, met de hand nagekeken: cel | f of m | x (schrap), B of C | bron | nota
+# adel, met de hand nagekeken. Een cel is de plaats in het bestand van opa; bronafkortingen staan in scripts/build.py
+#   cel | f of m | B, C, D of x (schrap) | bron | nota | = cel    ouder van die persoon; "= cel" wijst een andere ouder aan
+#   + code | naam | geboren | overleden                           iemand die bij opa ontbreekt (code begint met wd)
+#   * cel | naam | geboren | overleden | nota                     betere naam of jaren (leeg = ongewijzigd, - = onbekend)
+#   = cel | cel of Wikidatanummer                                 twee regels voor dezelfde persoon
 Y311 | m | x | opa noteerde Elisabeth de Saint-Pol als moeder. Volgens de oorkonden bij Medieval Lands trouwde zij met Gaucher de Châtillon en Jean de Béthune, nooit met een heer van Heule
 T268 | m | x | opa noteerde Marie van Diksmuide en Beveren als moeder. Zij stierf in 1472, zestig jaar na haar zogenaamde zoon, en was de tweede vrouw van een latere Reinold van Haverskerke (Medieval Lands)
 W284 | f | B | ML |
-V277 | m | C | ML | Medieval Lands kent Catharina van Maldegem enkel als vrouw van Jan van Rodes, heer van Ingelmunster
 Y315 | f | B | ML |
 Z330 | f | B | ML |
 Z330 | m | B | ML |
-R275 | f | B | WP |
-R275 | m | B | WP |
-T276 | f | D |  | vermoedelijk een familieverhaal: de geschiedenis van de familie de la Kethulle begint doorgaans bij Jan I (± 1361-1433), uit Pittem
 # in de cel onder de vader staat een man: de regel "vader boven, moeder eronder" ging hier niet op
 AP499 | m | x | in het bestand van opa staat Richard van Amiens op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
 AF521 | m | x | in het bestand van opa staat Né d'Arras op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
@@ -24,3 +24,130 @@ AV988 | m | x | in het bestand van opa staat Othilon de Bourgogne op de plaats v
 AZ293 | m | x | in het bestand van opa staat Marcomir de Toxandrie op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
 AH257 | m | x | in het bestand van opa staat Wallerand de Sommereu op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
 AJ407 | m | x | in het bestand van opa staat Francon de Bourbourg op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+# Van Haveskerke (28-12-2026): Remmé volgt Gailliard, Donche bevestigt Gelein en Adriaan, de Quartiers van 1776 bevestigen Jacob
+P276 | f | B | RM,DO |
+P276 | m | B | RM |
+Q265 | f | B | RM |
+Q265 | m | B | RM |
+Q266 | f | B | RM |
+Q266 | m | B | RM |
+R264 | f | B | RM |
+R263 | f | B | RM,GA |
+R263 | m | B | RM,GA |
+S267 | f | B | RM,GA |
+S267 | m | B | RM,GA |
+T268 | f | D | | wie zijn vader was, staat niet vast: Remmé geeft drie verschillende ouderparen, en geen ervan is met een akte bewezen
+* T268 | Hustin II van Haveskerke | | | opa noemde hem Hustin III
+P277 | f | B | RM |
+P277 | m | B | RM |
+= Q268 | Q110640871
+= Q269 | Q110640872
+# Van Stavele, burggraven van Veurne: bij opa stond dezelfde man twee keer, als Guillaume van Stavele en als Guillaume de Bretagne
+= U276 | U275
+* U275 | Willem van Stavele | 1326 | 1385 | burggraaf van Veurne, begraven bij de minderbroeders in Brugge. Bij opa stond hij twee keer, ook als Guillaume de Bretagne
+T269 | f | B | RM,TA |
+T269 | m | B | RM,TA | zij ontbrak bij opa op deze plaats: de vrouw van Willem van Stavele was Margareta van Heule, vrouwe van Izegem | = U278
+U275 | f | B | RM | opa noteerde bij de ene regel Josse van Stavele en bij de andere Jean de Bretagne. Remmé geeft Jan II van Stavele | = V274
+U275 | m | B | RM | | = V275
+* V274 | Jan II van Stavele | | | opa noemde hem Jean de Bretagne
+V274 | f | D | VA | opa laat de familie van Stavele afstammen van de hertogen van Bretagne. Het onderzoek van Van Acker (1988) spreekt dat tegen: ze komt waarschijnlijk voort uit de oude burggraven van Veurne. Wat hierboven staat, is dus vermoedelijk een familieverhaal
+V274 | m | D | |
+* V275 | Marie van Halewijn | | |
+V275 | f | C | RM | Remmé noemt haar als dochter van Wouter, maar de genealogie van Wille (2019) kent haar niet
+V275 | m | x | | opa noteerde Marie van Borssele als moeder. Van Wouter II zijn twee vrouwen bekend, Alex d'Otignies en Alex van Stavele (Wille, 2019)
+# Van Heule en Van Izegem (Tanghe, 1862)
+* U278 | Margareta van Heule | | | vrouwe van Izegem, Emelgem en Gullegem
+U278 | f | B | TA,RM |
+U278 | m | B | TA,RM |
+* V278 | Margareta van Borsele | | | opa noteerde Marie de Gavere. Tanghe noemt haar Margareta van Borsele, Remmé kent beide namen
+V277 | f | B | TA,RM |
+V277 | m | C | TA,RM | Tanghe en Remmé noemen Catharina van Maldegem als zijn moeder. In de oorkonden is er wel een Catharina, dochter van Filips II, maar die was voor 1289 getrouwd met Jan van Rodes, heer van Ingelmunster (Medieval Lands). Ofwel hertrouwde zij, ofwel gaat het om een nicht
+W283 | f | B | TA,RM |
+W283 | m | B | TA,RM |
+* X286 | Willem van Heule | | | opa noemde hem Gerard, Tanghe en Remmé noemen hem Willem
+X287 | f | B | TA |
+* Y313 | Merleken van Izegem | - | | heer van Izegem en Emelgem
+Y313 | f | B | TA |
+* Z328 | Rogier van Izegem | - | | vermeld in 1267
++ wdh5 | Zeger van Maldegem | |
++ wdh6 | Elisabeth van Izegem | |
++ wdh7 | Simon van Izegem | |
+Z328 | f | C | TA | enkel bij Tanghe (1862). De oorkonden bij Medieval Lands noemen Zeger niet bij de kinderen van Filips van Maldegem | = wdh5
+Z328 | m | C | TA | | = wdh6
+wdh5 | f | C | TA | | = AA358
+wdh5 | m | C | TA | | = AA359
+wdh6 | f | C | TA | heer van Izegem rond 1200 | = wdh7
+# Van Maldegem: elke stap in oorkonden (Medieval Lands)
+W284 | m | B | ML |
+Y316 | f | B | ML | in een oorkonde van 23 juni 1279 noemt haar moeder Christina haar als dochter van Salomon Belle en vrouw van Filips van Maldegem
+Y316 | m | B | ML | haar familienaam (van Guines) staat enkel bij opa
++ wdh4 | Hedwig van Saint-Saulve | |
+AA359 | f | B | ML | in een oorkonde van juli 1207 noemt Willem, oom van de markgraaf van Namen, haar zijn dochter en de vrouw van Filips van Maldegem
+AA359 | m | B | ML | | = wdh4
+AB382 | f | B | ML | de kroniek van Henegouwen noemt hem een halfbroer van graaf Boudewijn V
+AB382 | m | x | ML | opa noteerde Alix van Namen als moeder. Volgens de kroniek van Henegouwen was hij geen volle broer van graaf Boudewijn V, maar een zoon van een onbekende andere vrouw
+# Van Halewijn (Wille, 2019)
+* W279 | Wouter II van Halewijn | - | 1351 | op 24 december 1351 onthoofd in Kortrijk
+W279 | f | B | WI,RM |
+W279 | m | B | WI,RM |
+* Y299 | Jacob II van Halewijn | - | 1332 | heer van Halewijn, Gavere, Kuurne en Molinet
+* Y302 | Marie van Lichtervelde | - | |
+Y302 | f | D | | Remmé geeft andere ouders: Jan van Lichtervelde en Clementine van Rodes
++ wdh1 | Jacob I van Halewijn | |
++ wdh2 | Isabelle van Auteberghe | |
+Y299 | f | B | WI,RM | deze generatie ontbrak bij opa | = wdh1
+Y299 | m | B | WI,RM | | = wdh2
+* Y305 | Rogier van Halewijn | | |
+wdh1 | f | B | WI,RM | | = Y305
+wdh1 | m | B | WI,RM | Wille (2019) noemt haar enkel een dame van Gavere | = Y306
+Y306 | f | D | | dat ze een Van Gavere was, staat bij Wille (2019). Wie haar ouders waren, staat enkel bij opa
+* Z309 | Wouter I van Halewijn | | |
++ wdh3 | Marie van Haveskerke | |
+Y305 | f | B | WI |
+Y305 | m | B | WI | opa noteerde Marie de Rozel | = wdh3
+Z309 | f | D | | Wouter I is de eerste heer van Halewijn in de genealogie van Wille (2019). Zijn afkomst is onbekend, dus wat hierboven staat, is niet te bewijzen
+# Van Gavere (Medieval Lands). Opa telt de heren met de naam Raso anders, maar het zijn dezelfde mannen
+Z312 | f | C | ML | een oorkonde van 1232 bevestigt enkel dat ook zijn vader Raso heette
+Z312 | m | C | ML |
+AA320 | f | B | ML |
+AA320 | m | B | ML |
+AB340 | f | B | ML |
+AB340 | m | B | ML |
+* AC384 | Eva van Chièvres | | |
+# De la Kethulle: Douxchamps, via de recensies van Paravicini (1999) en Sommé (2000)
+T276 | f | D | PS | familieverhaal: de familie vertelde dat ze van de hertogen van Bretagne kwam, via een Willem en Margareta van Heule. Volgens Douxchamps is wat voor Hendrik I komt, niet te controleren
+S275 | f | B | PS |
+* R275 | | | 1457 | in 1452 verbannen uit Gent, schepen in 1456
+R275 | f | B | WP,PS |
+R275 | m | B | WP,PS |
+Q272 | f | C | DO,PS | Douxchamps behandelt haar man, Jacob van Heule, in het deel over de kinderen van Jan II de la Kethulle. Haar naam zelf is niet nagekeken
+Q272 | m | C | DO,PS |
+* Q271 | Jacob van Heule | | 1508 | heer van Lichtervelde, baljuw van het Brugse Vrije van 1488 tot 1490, gestorven in 1508 of 1509
+P279 | f | C | DO,RM | Jacob van Heule was tot 1508 of 1509 heer van Lichtervelde, Roland daarna. Remmé kent ook een Daniel van Heule als vader van een Roland, dus zeker is het niet
+P279 | m | C | DO,RM |
+# De Bailleul, Boudins, De Baenst, Losschaert en Bave (Remmé)
+P280 | f | B | RM | Remmé noemt hem Robert en geeft hem een broer Hubert, die ook in 1500 stierf
+P280 | m | B | RM |
+Q274 | f | B | RM |
+Q274 | m | B | RM |
+R279 | f | B | RM |
+R280 | f | B | RM |
+R280 | m | D | | Remmé noemt haar moeder Anna de Baenst, dochter van Lodewijk en Clara Losschaert
+* T282 | Jacob Boudins | - | |
+T285 | f | B | RM |
+T285 | m | B | RM | Remmé noemt haar Slyps
+T286 | f | B | RM |
+T286 | m | B | RM |
+U284 | f | B | RM |
+U284 | m | B | RM |
+V280 | f | B | RM |
+V280 | m | B | RM |
+* W287 | Elisabeth van Reygersvliet | | |
+= X300 | W286
+= X301 | W287
+W286 | f | B | RM | bij opa stond het paar De Baenst en Van Reygersvliet twee keer na elkaar | = Y321
+W286 | m | x | |
+V281 | f | B | RM |
+V281 | m | B | RM |
+W290 | f | B | RM |
+W290 | m | B | RM |

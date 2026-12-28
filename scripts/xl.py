@@ -109,10 +109,10 @@ W8=blad('Het bestand van opa',['Onderdeel','Vaststelling'],B,[34,130],filt=False
 import adeltel
 W9=blad('Adel en oudheid',['Periode','Mensen','Ouders bekend','Ook elders gevonden','Toelichting'],adeltel.rij,[20,10,12,14,120],filt=False)
 HN=adeltel.N; HX={x['k']:x for x in HN}
-ZA={**{k:v[0] for k,v in ZK.items()},'B':'ook op Wikidata','-':'onbekend'}
+ZA={**{k:v[0] for k,v in ZK.items()},'B':'ook in een andere bron','-':'onbekend'}
 hn=lambda k:'' if not k or k not in HX else (HX[k]['v']+' '+HX[k]['n']).strip()
 AR=sorted([x for x in HN if x['a']],key=lambda x:(-x['j'],x['n']))
-W9b=blad('Adel, persoon per persoon',['Cel bij opa','Naam','Geboren','Overleden','Vader','Moeder','Zekerheid ouders','Zo stond het bij opa','Opmerking','Wikidata'],[[x['cel'] if not x['cel'].startswith('wd') else 'nieuw',x['n'],x['b'] or '',x['d'] or '',hn(x['f']),hn(x['m']),ZA[x['z']],x['raw'] if x['raw']!=x['n'] else '',x['onota'] or '',('https://www.wikidata.org/wiki/'+x['q']) if x['q'] else ''] for x in AR],[11,34,9,10,34,34,16,36,60,40])
+W9b=blad('Adel, persoon per persoon',['Cel bij opa','Naam','Geboren','Overleden','Vader','Moeder','Zekerheid ouders','Zo stond het bij opa','Opmerking','Wikidata'],[[x['cel'] if not x['cel'].startswith('wd') else 'nieuw',x['n'],x['b'] or '',x['d'] or '',hn(x['f']),hn(x['m']),ZA[x['z']] if len(x['z'])<2 else f"vader: {ZA[x['z'][0]]}, moeder: {ZA[x['z'][1]]}",x['raw'] if x['raw']!=x['n'] else '',x['onota'] or '',('https://www.wikidata.org/wiki/'+x['q']) if x['q'] else ''] for x in AR],[11,34,9,10,34,34,16,36,60,40])
 W9c=blad('Adel, andere ouders',['Cel bij opa','Kind','Welke ouder','Bij opa','Volgens Wikidata'],[[l[0],l[1],'vader' if l[2]=='f' else 'moeder',l[3],l[4]] for l in adeltel.AW['LOG']],[11,40,12,44,44])
 W10=blad('Bronnen',['Bron','Adres'],[[n,u] for n,u in sorted(BR.values())],[62,80],filt=False)
 # --- leeswijzer

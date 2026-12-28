@@ -21,12 +21,19 @@ def wiki(q):
 okq=lambda q:bool(re.fullmatch(r'Q\d+',q or '')) and not NN.match(lab(q))
 OPA={str(u):v for u,v in json.load(open('adelnet.json')).items()}
 # met de hand nagekeken (Medieval Lands, Wikipedia): "cel f|m x reden" schrapt, "cel f|m C|B bron nota" bevestigt of betwist
-HAND2={}
+# "+ cel" voegt iemand toe, "* cel" verbetert een naam of jaar, "= cel | doel" zegt dat twee regels één persoon zijn; de uitleg staat bovenaan adelwd.txt
+HAND2={}; ERBIJ={}; BETER={}; ZELF=[]
 for l in open('kern/adelwd.txt'):
     l=l.split('#')[0].strip()
     if not l: continue
-    c,s,z,*rest=[x.strip() for x in l.split('|')]
-    HAND2[c,s]=(z,*(rest+['',''])[:2])
+    t=l[0] if l[:2] in('+ ','* ','= ') else ''; r=[x.strip() for x in l[2 if t else 0:].split('|')]+['']*4
+    if t=='+': ERBIJ[r[0]]=r[1:4]
+    elif t=='*': BETER[r[0]]=r[1:5]
+    elif t=='=': ZELF.append(r[:2])
+    else: HAND2[r[0],r[1]]=(r[2],r[3],r[4],r[5].lstrip('= '))
+jt=lambda x:int(x) if x.lstrip('-').isdigit() else None
+for c,(n,b,d) in ERBIJ.items(): OPA['+'+c]=dict(n=n,raw='',b=jt(b),d=jt(d),f=None,m=None,g=99,cel=c)
+REGEL={v['cel']:u for u,v in OPA.items()}
 goed={u for u in M if (SC[u][0]!='ouder' or SC[u][1]>=1.75) and okq(M[u])}
 BIJ=collections.defaultdict(list)
 for u in OPA:
@@ -86,6 +93,16 @@ def maak(k):
         b=b if b and b>250 else None; d=d if d and d>250 else None
         if b and d and not 0<d-b<=95: d=None
         c=[k[1:]]+CEL.get(k[1:],[]); b=b or next((OPA[u]['b'] for u in c if (OPA[u]['b'] or 0)>250),None); K[k]=dict(n=sch(v['n']),b=b,d=d,cel=[OPA[u]['cel'] for u in c],q='',w=0,raw=' / '.join(dict.fromkeys(sch(OPA[u]['n']) for u in c)) if len(c)>1 else '')
+def beter(k):
+    """naam en jaren die met de hand nagekeken zijn, met een nota over wat opa schreef"""
+    for c in [OPA[u]['cel'] for u in (BIJ.get(k,[]) if k[0]=='Q' else [k[1:]]+CEL.get(k[1:],[]))]:
+        if c in ERBIJ: K[k]['raw']=''
+        if c in BETER:
+            n,b,d,no=BETER[c]
+            if n: K[k]['raw']=K[k]['raw'] or K[k]['n']; K[k]['n']=n
+            for s,v in (('b',b),('d',d)):
+                if v: K[k][s]=jt(v)
+            if no: K[k]['nota']=no
 def lijkt(u,q):
     # is de ouder bij opa dezelfde als die op Wikidata?
     if M.get(u)==q: return True
@@ -106,7 +123,8 @@ def ouders2(k):
         naam='vader' if s=='f' else 'moeder'
         hd=next((HAND2[OPA[u]['cel'],s] for u in cel if (OPA[u]['cel'],s) in HAND2),None)
         op=[OPA[u][s] for u in sorted(cel,key=lambda u:OPA[u]['g']) if OPA[u][s]]
-        if hd and hd[0]=='x': uit[s]=(None,'',hd[1]); T['man' if 'is een man' in hd[1] else 'geschrapt']+=1; continue
+        if hd and hd[0]=='x': uit[s]=(None,'',hd[2] or hd[1]); T['man' if 'is een man' in hd[2]+hd[1] else 'geschrapt']+=1; continue
+        if hd and hd[3]: uit[s]=(node(REGEL[hd[3]]),hd[0],hd[2],hd[1]); T['met de hand']+=1; continue
         wp=[q for q in (F[k][s] if k[0]=='Q' else []) if okq(q)]
         if wp and (op or any(q in BIJ for q in wp) or k in VRIJ):
             q=max(wp,key=lambda q:(q in BIJ,SI.get(q,0))); same=[u for u in op if lijkt(u,q)]
@@ -152,6 +170,7 @@ while q not in BIJ:
 VRIJ|=set(LIJN)
 WT=['P276','P277','P279','P280','P282','P283']
 WIJZIG=1
+for c,x in ZELF: een(REGEL[c],x if x[0]=='Q' and len(x)>5 else REGEL[x])
 while WIJZIG:
     WIJZIG=0; T.clear(); LOG.clear(); K.clear()
     OUD={}; start=[]
@@ -160,7 +179,7 @@ while WIJZIG:
     for w,q in WORTEL2.items(): OUD[w]=ouders2(q); start+=[v[0] for v in OUD[w].values() if v[0]]
     OU={}; gezien=set(start); rij=list(dict.fromkeys(start))
     for k in rij:
-        maak(k); OU[k]=ouders2(k)
+        maak(k); beter(k); OU[k]=ouders2(k)
         for v in OU[k].values():
             if v[0] and v[0] not in gezien: gezien.add(v[0]); rij.append(v[0])
     # dezelfde naam en hetzelfde geboortejaar: ook dat is één persoon
@@ -201,7 +220,7 @@ for k in bereik:
         if fout and v[1]=='D' and not v[2]: OU[k][s]=(v[0],'D','de jaartallen bij opa passen niet samen',v[3]); TIJD+=1
         elif fout and v[1]!='D': OU[k][s]=(v[0],v[1],(v[2]+'. ' if v[2] else '')+'de jaartallen op Wikidata passen niet samen, dus minstens één ervan is een ruwe schatting',v[3]); TIJD+=1
 if __name__=='__main__':
-    json.dump(dict(K={k:K[k] for k in sorted(bereik)},OU={k:OU[k] for k in sorted(bereik)},OUD=OUD,LIJN=LIJN,TEL=dict(regels=len(OPA),verbeterd=T['verbeterd'],geschrapt=T['geschrapt'],man=T['man'],weg=len({node(u) for u in OPA}-bereik),nieuw=sum(1 for k in bereik if k in VRIJ),wd=sum(1 for k in bereik if k[0]=='Q')),LOG=LOG),open('adelwd.json','w'),ensure_ascii=False)
+    json.dump(dict(K={k:K[k] for k in sorted(bereik)},OU={k:OU[k] for k in sorted(bereik)},OUD=OUD,LIJN=LIJN,TEL=dict(regels=len(OPA)-len(ERBIJ),verbeterd=T['verbeterd'],geschrapt=T['geschrapt'],man=T['man'],weg=len({node(u) for u in OPA}-bereik),nieuw=sum(1 for k in bereik if k in VRIJ or k[1:2]=='+'),wd=sum(1 for k in bereik if k[0]=='Q')),LOG=LOG),open('adelwd.json','w'),ensure_ascii=False)
     print(len(OPA),'bij opa;',len(bereik),'na samenvoegen en nakijken;',sum(1 for k in bereik if k[0]=='Q'),'op Wikidata;',sum(1 for k in bereik if k in VRIJ),'nieuw via Borselen'); print(T,'tijd',TIJD)
     print(collections.Counter(v[1] for k in bereik for v in OU[k].values() if v[0]))
     print([lab(x) for x in LIJN]); print('Karel','Q3044' in bereik,K.get('Q3044'))

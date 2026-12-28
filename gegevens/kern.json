@@ -11524,7 +11524,7 @@
 "id": "N261",
 "cel": "N261",
 "v": "Maria",
-"n": "Van Steelant",
+"n": "Lampsins",
 "ruw": "van Steelant Mariex",
 "ob": "",
 "od": "",
@@ -11532,8 +11532,12 @@
 "gp": "",
 "o": "",
 "op": "",
-"src": [],
-"nota": "",
+"src": [
+"WD",
+"QG"
+],
+"nota": "opa noteerde Maria van Steelant",
+"hand": 1,
 "jb": null,
 "jd": null
 },
@@ -11547,12 +11551,15 @@
 "od": "",
 "g": "",
 "gp": "",
-"o": "",
+"o": "1604",
 "op": "",
-"src": [],
+"src": [
+"RM"
+],
 "nota": "",
+"hand": 1,
 "jb": null,
-"jd": null
+"jd": 1604
 },
 "N265": {
 "id": "N265",
@@ -12396,12 +12403,16 @@
 "od": "1527",
 "g": "",
 "gp": "",
-"o": "",
+"o": "1577",
 "op": "",
-"src": [],
-"nota": "",
+"src": [
+"RM",
+"GA"
+],
+"nota": "heer van Zedelgem na zijn broer Guislain; trouwde op 13-01-1547 met Margareta Laurin en op 10-11-1552 met Jeanne van Heule. Opa schreef 1527",
+"hand": 1,
 "jb": null,
-"jd": 1527
+"jd": 1577
 },
 "O263": {
 "id": "O263",
@@ -20556,11 +20567,12 @@
 {
 "f": "N260",
 "m": "N261",
-"conf": "C",
+"conf": "B",
 "src": [
-"WD"
+"WD",
+"QG"
 ],
-"nota": "de vader staat ook op Wikidata, maar daar heet de moeder Maria Lampsins"
+"nota": ""
 }
 ],
 "M310": [
@@ -21111,9 +21123,12 @@
 {
 "f": "P279",
 "m": "P280",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "B",
+"src": [
+"GA",
+"RM"
+],
+"nota": "dochter van Roland van Heule, heer van Lannoy en Lichtervelde, en Jeanne de Bailleul"
 }
 ],
 "O268": [
@@ -23591,6 +23606,14 @@
 "Ardooie",
 [
 "RAB"
+],
+""
+],
+"O262+O263": [
+"10-11-1552",
+"",
+[
+"RM"
 ],
 ""
 ]
@@ -28603,6 +28626,38 @@
 "WP": [
 "Wikipedia",
 "https://nl.wikipedia.org/wiki/De_la_Kethulle_de_Ryhove"
+],
+"RM": [
+"Genealogie Richard Remmé",
+"https://www.genealogieonline.nl/genealogie-richard-remme/"
+],
+"GA": [
+"Gailliard, Bruges et le Franc, deel 1 (1857), via Genealogie Richard Remmé",
+"https://www.genealogieonline.nl/genealogie-richard-remme/I148954.php"
+],
+"DO": [
+"Donche, Een lijst van edelen van Vlaanderen voor het jaar 1495",
+"https://openjournals.ugent.be/gvg/article/69732/galley/193970/download/"
+],
+"WI": [
+"Wille, Adel en adeldom in de late middeleeuwen, de familie Van Halewijn (masterproef UGent, 2019)",
+"https://libstore.ugent.be/fulltxt/RUG01/002/782/322/RUG01-002782322_2019_0001_AC.pdf"
+],
+"TA": [
+"Tanghe, Parochieboek van Iseghem (1862)",
+"https://www.dbnl.org/tekst/tang009paro01_01/tang009paro01_01_0007.php"
+],
+"QG": [
+"Quartiers généalogiques des illustres et nobles familles des Pays-Bas (1776)",
+"https://archive.org/details/quartiersgna00ljpc"
+],
+"PS": [
+"Paravicini (1999), recensie van Douxchamps, La famille de la Kethulle",
+"https://www.persee.fr/doc/rbph_0035-0818_1999_num_77_2_7048_t1_0672_0000_1"
+],
+"VA": [
+"Van Acker, De familie van Stavele 1298-1603 (1988), via de recensie in Revue du Nord",
+"https://www.persee.fr/doc/rnord_0035-2624_1989_num_71_281_4459_t1_0562_0000_1"
 ],
 "WR": [
 "Genealogie Van Ryckeghem (willyr, Geneanet)",

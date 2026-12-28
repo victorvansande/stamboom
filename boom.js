@@ -36,7 +36,7 @@ function maakPodium(el){
       e.a.style.maxWidth=t.c?t.c-22+'px':p.sm&&!p.tijd?W-t.x-10+'px':'';
       const nm=p.d>4&&!p.sm&&!p.tijd&&W/p.d<190?pers[V][0]+'. '+pers[NM]:kortNaam(t.i);
       e.a.innerHTML=`<b>${esc(nm)}</b><span>${esc(jaren(t.i,!p.tijd&&(p.sm||t.c>215)))||'geen data'}${t.rest?` <em>+ ${t.rest}</em>`:''}</span><i class="vh">${esc((nm==naam(t.i)?'':naam(t.i)+', ')+relatie(t.i))}</i>`;
-      e.arm.classList.toggle('stip',t.kind>=0&&onzeker(t.kind));e.bar.classList.toggle('stip',p.tijd&&(/^(±|$)/.test(pers[GB])||!pers[D]))}
+      e.arm.classList.toggle('stip',t.kind>=0&&los(t.kind,t.i));e.bar.classList.toggle('stip',p.tijd&&(/^(±|$)/.test(pers[GB])||!pers[D]))}
     cancelAnimationFrame(raf);const klaar=()=>{for(const e of el_.values())e.nu={...e.naar};m=mdoel;verf()};
     if(meteen||stil()||document.hidden)return klaar();
     const t0=performance.now(),dur=620,stap=n=>{const u=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-u,3.4);m=m0+(mdoel-m0)*e;for(const q of el_.values())for(const k in q.naar)q.nu[k]=k=='o'&&q.naar.o?Math.min(1,q.van.o+Math.max(0,(u-.25)/.6)):q.van[k]+(q.naar[k]-q.van[k])*e;verf();if(u<1)raf=requestAnimationFrame(stap);else klaar()};raf=requestAnimationFrame(stap)}
@@ -60,7 +60,7 @@ function portret(i){
   <div class="tegels"><a class="tegel" href="#/heel/${p[ID]}" aria-label="Toon in de hele boom">${silhouet(i)}<span>In de hele boom</span></a>${pk?`<a class="tegel" href="#/kaart/${encodeURIComponent(pk.n)}" aria-label="${esc(pk.n)} op de kaart">${lokaal(pk,'190 90 860 760')}<span>${esc(pk.n)}</span></a>`:''}</div>
   ${bz.length?`<details><summary>${n1(bz.length,'broer of zus','broers en zussen')}</summary><ul class="gezin">${bz.map(b=>`<li>${esc(b[0]=='Sn'?'Kind zonder voornaam':b[0])} <span>${esc(datum(b[1]))}${b[2]?', '+esc(b[2]):''}</span></li>`).join('')}</ul></details>`:''}
   ${bel.length?`<details><summary>${Hij(i)} maakte mee</summary><ul class="gezin toen">${bel.map(([j,t,o,ex])=>`<li><b>${j}</b> ${esc(t)} <span>${ex?'':'ongeveer '}${o} jaar oud</span></li>`).join('')}</ul></details>`:''}
-  <details${p[NOTA]?' open':''}><summary class="zk zk-${z=='-'?'n':z}">${ZEKER[z][0]}</summary><p>${ZEKER[z][1]}</p>${p[NOTA]?`<p>${esc(p[NOTA])}.</p>`:''}${br.length?`<p>Bron: ${br.join(', ')}.</p>`:''}${p[RUW]?`<p class="ruw">Zo staat het in het bestand van Roger: <q>${esc(p[RUW])}</q></p>`:''}</details>
+  <details${p[NOTA]?' open':''}><summary class="zk zk-${z=='-'?'n':z}">${zekerheid(i)[0]}</summary><p>${zekerheid(i)[1]}</p>${p[NOTA]?`<p>${esc(p[NOTA])}.</p>`:''}${br.length?`<p>Bron: ${br.join(', ')}.</p>`:''}${p[RUW]?`<p class="ruw">Zo staat het in het bestand van Roger: <q>${esc(p[RUW])}</q></p>`:''}</details>
   <p class="daden"><a class="tekst" href="#/simpel/${p[ID]}">Eenvoudig</a><button class="tekst" data-deel="#/boom/${p[ID]}">Deel</button><button class="tekst" data-druk>Druk af</button>${ad||!i?'':`<button class="tekst" data-vraag="${i}">${ouders(i).length?'Weet jij meer?':'Vraag het rond'}</button>`}</p></div>`}
 
 const kruim=i=>`<nav class="kruim" aria-label="Weg vanaf Roger"><ol>${pad(i).reverse().map((q,n,a)=>`<li style="--tak:${kleur(q)}">${n<a.length-1?`<a href="#/boom/${N[q][ID]}" title="${esc(naam(q))}">${esc(n&&N[q][TK]!=ADEL?N[q][V].split(' ')[0]:kortNaam(q))}</a>`:`<b aria-current="page">${esc(kortNaam(q))}</b>`}</li>`).join('')}</ol></nav>`;

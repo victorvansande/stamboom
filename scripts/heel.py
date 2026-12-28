@@ -10,19 +10,19 @@ for n in sorted(nr):
 WORTEL=[w for w in AR if w in ix and not R.get(w)]
 def ouders(k): return AR[k] if k in AR else AO[k]
 def paar(o):
-    """vader, moeder, één zekerheid (de zwakste van de twee), nota en bronnen"""
+    """vader, moeder, zekerheid, nota en bronnen"""
     f,m=o.get('f') or [None,'',''],o.get('m') or [None,'','']; h=[x for x in (f,m) if x[0]]
     if not h: return None,None,'-','. '.join(x[2] for x in (f,m) if x[2]),[]
-    z=max(x[1] for x in h); no=[x[2] for x in (f,m) if x[2]]
-    if len(h)==2 and f[1]!=m[1] and 'D' in (f[1],m[1]): no.insert(0,'de %s staat ook op Wikidata, de %s enkel bij opa'%(('vader','moeder') if m[1]=='D' else ('moeder','vader')) if 'WD' in (f[3],m[3]) else 'de %s staat enkel bij opa'%('moeder' if m[1]=='D' else 'vader'))
-    return f[0],m[0],z,'. '.join(dict.fromkeys(no)),sorted({x[3] for x in h if x[3]})
+    # verschilt de zekerheid, dan komen er twee letters: eerst de vader, dan de moeder
+    z=f[1]+m[1] if len(h)==2 and f[1]!=m[1] else h[0][1]; groot=lambda t:t[:1].upper()+t[1:]; no=[groot(x[2]) for x in (f,m) if x[2]]
+    return f[0],m[0],z,'. '.join(dict.fromkeys(no)),list(dict.fromkeys(b for x in h if x[3] for b in x[3].split(',')))
 for w in WORTEL:
     f,m,z,no,src=paar(ouders(w)); j=ix[w]; N[j].update(f=f,m=m,onota=no,osrc=src)
     if f or m: N[j]['z']=z
 # elke persoon hangt aan het kind waarlangs de weg naar Roger het sterkst is
 import heapq
 PRIJS={'A':.2,'B':1,'C':4,'D':8,'-':8}; prijs={}
-for j,x in enumerate(N): prijs[j]=0 if x['kind'] is None else prijs[x['kind']]+PRIJS[N[x['kind']]['z']]
+for j,x in enumerate(N): prijs[j]=0 if x['kind'] is None else prijs[x['kind']]+PRIJS[(z:=N[x['kind']]['z'])[-1 if x['s']=='m' else 0]]
 hoop=[]; t=0
 def duw(k,j,p):
     global t
@@ -33,7 +33,7 @@ while hoop:
     p0,_,_,x,j,s=heapq.heappop(hoop)
     if x in ix: continue
     p=AK[x]; f,m,z,no,src=paar(AO[x])
-    voeg(x,nr=None,g=N[j]['g']+1,v='',n=p['n'],b=p['b'],d=p['d'],kind=j,s=s,z=z,a=1,gb=str(p['b'] or ''),ov=str(p['d'] or ''),pl='',cel=p['cel'][0] if p['cel'] else 'wd'+p['q'][1:],q=p['q'],wp=p.get('wp'),raw=p['raw'],f=f,m=m,onota=no,osrc=src); duw(x,ix[x],p0)
+    voeg(x,nr=None,g=N[j]['g']+1,v='',n=p['n'],b=p['b'],d=p['d'],kind=j,s=s,z=z,a=1,gb=str(p['b'] or ''),ov=str(p['d'] or ''),pl='',cel=p['cel'][0] if p['cel'] else 'wd'+p['q'][1:],q=p['q'],wp=p.get('wp'),raw=p['raw'],f=f,m=m,onota='. '.join(t[:1].upper()+t[1:] for t in(p.get('nota'),no) if t),osrc=src); duw(x,ix[x],p0)
 # geschat jaar
 for x in N:
     k=N[x['kind']] if x['kind'] is not None else None
