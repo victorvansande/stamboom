@@ -1,5 +1,5 @@
 # maakt personen.js voor de site uit de nagekeken gegevens (kern.json, heel.json, zijtakken.json)
-import json,sys,re,math
+import json,sys,re
 sys.setrecursionlimit(9000)
 from heel import *
 OU={}

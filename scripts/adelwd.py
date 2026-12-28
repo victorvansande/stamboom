@@ -80,7 +80,7 @@ def maak(k):
     if k[0]=='Q':
         b,d=jaren(k); cel=[OPA[u]['cel'] for u in sorted(BIJ.get(k,[]),key=lambda u:OPA[u]['g'])]
         if b and d and d-b>100 and k!='Q11993048': d=None   # Oda, de stammoeder van de Liudolfingen, zou echt 107 geworden zijn
-        n=lab(k).split(',')[0].strip(); K[k]=dict(n=n[:1].upper()+n[1:],wp=wiki(k),b=b,d=d,cel=cel,q=k,w=SI.get(k,0),raw=' / '.join(dict.fromkeys(sch(OPA[u]['n']) for u in BIJ.get(k,[]))))
+        n=re.sub(r'\s+',' ',lab(k).split(',')[0]).strip(); K[k]=dict(n=n[:1].upper()+n[1:],wp=wiki(k),b=b,d=d,cel=cel,q=k,w=SI.get(k,0),raw=' / '.join(dict.fromkeys(sch(OPA[u]['n']) for u in BIJ.get(k,[]))))
     else:
         v=OPA[k[1:]]; b,d=v['b'],v['d']
         b=b if b and b>250 else None; d=d if d and d>250 else None
@@ -93,7 +93,6 @@ def lijkt(u,q):
     if not a: return True   # opa had hier enkel "N."
     L=[re.split(r'[^a-zà-ÿ]+',l.lower())[0] for l in ALT[q]]
     if any(a[:4]==l[:4] or SequenceMatcher(None,a,l).ratio()>=.65 or a[:3]==l[:3] for l in L if l): return True
-    v,p=OPA[u],dict(zip('bd',jaren(q))); 
     return SYN(a,L) 
 from difflib import SequenceMatcher
 GR=[set(x.split()) for x in ('baudouin boudewijn balduin baldwin','guillaume willem wilhelm william guillem','thierry diederik dirk theodoric dietrich theodoricus','gauthier gautier wouter walter walther','eudes odo otto otton','henri hendrik heinrich henry','louis lodewijk ludwig hlodwig','gerard gerhard geraud girard','lothaire lotharius lothar','hugues hugo hugh','rodolphe rudolf raoul ralph radulf','godefroi godfried geoffroy gottfried godfrey geoffry','aelis adelaide adelheid adele adela aleidis alix alice aelips alaide adelais','elstrude aelfryth elfrida elftrud aelfthryth','judith jutta','mathilde machteld mahaut','kunigunde cunegonde','renier reginar reinier regnier reginar','gertrude geertruida','agnes ines','charles karel karl','pepin pepijn pippin','carloman karloman','beuves bivinus bouvin buvin','werner garnier warnerius','sohier zeger siger','jean jan johann johannes','rognvald ragnvald rognwald','itta ida iduberga','hedwige hedwig hawise hawide havide hadewig','erispoe','berthe bertha berta bertrada bertrade','emma imma emme','aubert audebert autbert','ermengarde irmgard ermengard irmingard ermgard','rotrude rothrude chrotrudis hrotrud','anselme anselmus ansel','folquin folkwin','widukind wittekind','arnould arnoul arnulf arnold arnaud')]
@@ -107,7 +106,7 @@ def ouders2(k):
         naam='vader' if s=='f' else 'moeder'
         hd=next((HAND2[OPA[u]['cel'],s] for u in cel if (OPA[u]['cel'],s) in HAND2),None)
         op=[OPA[u][s] for u in sorted(cel,key=lambda u:OPA[u]['g']) if OPA[u][s]]
-        if hd and hd[0]=='x': uit[s]=(None,'',hd[1]); T['geschrapt']+=1; continue
+        if hd and hd[0]=='x': uit[s]=(None,'',hd[1]); T['man' if 'is een man' in hd[1] else 'geschrapt']+=1; continue
         wp=[q for q in (F[k][s] if k[0]=='Q' else []) if okq(q)]
         if wp and (op or any(q in BIJ for q in wp) or k in VRIJ):
             q=max(wp,key=lambda q:(q in BIJ,SI.get(q,0))); same=[u for u in op if lijkt(u,q)]
@@ -202,7 +201,7 @@ for k in bereik:
         if fout and v[1]=='D' and not v[2]: OU[k][s]=(v[0],'D','de jaartallen bij opa passen niet samen',v[3]); TIJD+=1
         elif fout and v[1]!='D': OU[k][s]=(v[0],v[1],(v[2]+'. ' if v[2] else '')+'de jaartallen op Wikidata passen niet samen, dus minstens één ervan is een ruwe schatting',v[3]); TIJD+=1
 if __name__=='__main__':
-    json.dump(dict(K={k:K[k] for k in sorted(bereik)},OU={k:OU[k] for k in sorted(bereik)},OUD=OUD,LIJN=LIJN,TEL=dict(regels=len(OPA),verbeterd=T['verbeterd'],geschrapt=T['geschrapt'],weg=len({node(u) for u in OPA}-bereik),nieuw=sum(1 for k in bereik if k in VRIJ),wd=sum(1 for k in bereik if k[0]=='Q')),LOG=LOG),open('adelwd.json','w'),ensure_ascii=False)
+    json.dump(dict(K={k:K[k] for k in sorted(bereik)},OU={k:OU[k] for k in sorted(bereik)},OUD=OUD,LIJN=LIJN,TEL=dict(regels=len(OPA),verbeterd=T['verbeterd'],geschrapt=T['geschrapt'],man=T['man'],weg=len({node(u) for u in OPA}-bereik),nieuw=sum(1 for k in bereik if k in VRIJ),wd=sum(1 for k in bereik if k[0]=='Q')),LOG=LOG),open('adelwd.json','w'),ensure_ascii=False)
     print(len(OPA),'bij opa;',len(bereik),'na samenvoegen en nakijken;',sum(1 for k in bereik if k[0]=='Q'),'op Wikidata;',sum(1 for k in bereik if k in VRIJ),'nieuw via Borselen'); print(T,'tijd',TIJD)
     print(collections.Counter(v[1] for k in bereik for v in OU[k].values() if v[0]))
     print([lab(x) for x in LIJN]); print('Karel','Q3044' in bereik,K.get('Q3044'))

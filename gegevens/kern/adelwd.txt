@@ -9,3 +9,18 @@ Z330 | m | B | ML |
 R275 | f | B | WP |
 R275 | m | B | WP |
 T276 | f | D |  | vermoedelijk een familieverhaal: de geschiedenis van de familie de la Kethulle begint doorgaans bij Jan I (± 1361-1433), uit Pittem
+# in de cel onder de vader staat een man: de regel "vader boven, moeder eronder" ging hier niet op
+AP499 | m | x | in het bestand van opa staat Richard van Amiens op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AF521 | m | x | in het bestand van opa staat Né d'Arras op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AM1035 | m | x | in het bestand van opa staat Ingelram II van Vlaanderen op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AQ320 | m | x | in het bestand van opa staat Theodon de Baviere op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AH1356 | m | x | in het bestand van opa staat Richwin de Verdun op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AP1397 | m | x | in het bestand van opa staat Alleaume van Bourgondie op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AD476 | m | x | in het bestand van opa staat Adon de Marbais op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AD343 | m | x | in het bestand van opa staat Thomas I de Coucy op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AS363 | m | x | in het bestand van opa staat Lando van Haspengau op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+BG1492 | m | x | in het bestand van opa staat Theodoric d'Autun op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AV988 | m | x | in het bestand van opa staat Othilon de Bourgogne op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AZ293 | m | x | in het bestand van opa staat Marcomir de Toxandrie op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AH257 | m | x | in het bestand van opa staat Wallerand de Sommereu op de plaats van de moeder. Dat is een man, dus de moeder is onbekend
+AJ407 | m | x | in het bestand van opa staat Francon de Bourbourg op de plaats van de moeder. Dat is een man, dus de moeder is onbekend

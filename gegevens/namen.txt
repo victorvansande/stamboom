@@ -49,7 +49,7 @@ G197|Jacobus|Vande Gehuchte|1702-1748
 G198|Columba|Bonte|1704-1768
 G204|Pantaleon|Vande Walle Rudderv|1737-
 G205|Joanna Theresia|Garson Rudderv|1744-1825
-G207|Petrus Jacobus|Debaene|205-
+G207|Petrus Jacobus|Debaene|-
 G208|Barbara Theresia|Tijtgat|1712-1736
 G210|Joannes Baptista|Brouckaert|1732-1785
 G211|Regina|Verhille|1740-1780
@@ -227,7 +227,7 @@ J225|Nicolaus|Willems|1636-1688
 J226|Anna|Bouckhout|1638-
 J228|Petrus Jacobus|Meulemeester|1641-1691
 J229|Magdalena|Caelenberghe|1642-1691
-J231|Balduinus|DeGruytere|240-1684
+J231|Balduinus|DeGruytere|-1684
 J232|Judoca|De Hon(dt)te|1684-
 J234|Adrianus|Van Acker|1600-
 J236|Jacobus|Schatteman|-1667
@@ -258,7 +258,7 @@ J274|Rogerius|Van Doorne|1640-
 J275|Petronilla|Dhooghe|1640-1717
 J277|Petrus|Versickel|-
 J278|Elisabeth|Dhulst|1644-
-J280|Joachim|Verbeure|1639-267
+J280|Joachim|Verbeure|1639-
 J281|Jacoba|De Gheldere|1613-1715
 K99|Johannes|Ca(e)rels|-
 K100|Guillielma|Houtteman|-
@@ -427,7 +427,7 @@ L224|Judocus|Meulemester|1585-1586
 L225|Tbn|blanckaert|1600-1635
 L238|Nicolaes|Storme|1575-1635
 L239|Anna|Decnock|1580-1618
-L241|Egidius|de Hondt|1515-230
+L241|Egidius|de Hondt|1515-
 L242|Jacoba|de bake|1505-1545
 L244|Pauline|traen|1545-1605
 L246|Livinus|van Dierendonck|1570-1615

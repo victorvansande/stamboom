@@ -1,5 +1,5 @@
 # knoopt opa's middeleeuwse deel (vanaf Joanna van Haveskercke) aan elkaar tot unieke personen met ouders
-import json,sys
+import json
 from data import *
 D=json.load(open('kern.json'))
 K=lambda p:(p.ci,p.r)

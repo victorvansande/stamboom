@@ -1,7 +1,7 @@
 # bouwt de gecorrigeerde boom uit koppels.txt + namen.txt + corr.txt + paren.pkl
-import re,pickle,json,sys
-from collections import defaultdict,Counter
-from boom import K,pers,cel
+import re,pickle,json
+from collections import Counter
+from boom import K,pers
 BR={'W':('Parochieregisters van Wingene (index Scherrens)','http://scherrens.free.fr/WINGENE/ix43n2.html'),
 'WA':('Wezenregisters van het Brugse Vrije (Tavernier)','https://www.geneaknowhow.net/script/wvl/WezenregistersBrugseVrije3.pdf'),
 'CD':('Stamboom Cuenen-Duelen','https://www.genealogieonline.nl/stamboom-cuenen-duelen/'),

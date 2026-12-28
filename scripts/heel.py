@@ -1,12 +1,12 @@
 # schrijft heel.json: de hele boom (familie en adel), elke persoon één keer, met het kind waaraan hij hangt
-import json,re
+import json
 D=json.load(open('kern.json')); AW=json.load(open('adelwd.json')); AK,AO,AR=AW['K'],AW['OU'],AW['OUD']
 P,R,G=D['P'],D['R'],D['GEN']; nr={G[i][0][1]:i for i in G}
 N=[]; ix={}
 def voeg(k,**w): ix[k]=len(N); N.append(dict(k=k,**w))
 for n in sorted(nr):
     i=nr[n]; q=P[i]; r=(R.get(i) or [None])[0]
-    voeg(i,nr=n,g=G[i][0][0],v=q['v'],n=q['n'],b=q.get('jb'),d=q.get('jd'),kind=ix[nr[n//2]] if n>1 else None,s='v' if n%2==0 else 'm',z=r['conf'] if r else '-',a=0,gb=q.get('g') or q.get('ob') or '',ov=q.get('o') or q.get('od') or '',pl=q.get('gp') or q.get('op') or '')
+    voeg(i,nr=n,g=G[i][0][0],v=q['v'],n=q['n'],b=q.get('jb'),d=q.get('jd'),kind=ix[nr[n//2]] if n>1 else None,s='v' if n%2==0 else 'm',z=r['conf'] if r else '-',a=0,gb=q.get('g') or (q.get('ob') if q.get('jb') else ''),ov=q.get('o') or (q.get('od') if q.get('jd') else ''),pl=q.get('gp') or q.get('op') or '')
 WORTEL=[w for w in AR if w in ix and not R.get(w)]
 def ouders(k): return AR[k] if k in AR else AO[k]
 def paar(o):

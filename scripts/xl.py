@@ -1,6 +1,6 @@
-import json,re
+import json
 from openpyxl import Workbook
-from openpyxl.styles import Font,PatternFill,Alignment,Border,Side
+from openpyxl.styles import Font,PatternFill,Alignment
 from openpyxl.utils import get_column_letter as CL
 D=json.load(open('kern.json')); P,R,G,X,BR,WEG=D['P'],D['R'],D['GEN'],D['X'],D['BR'],D['WEG']
 F='Arial'; ink='2B2622'; kop=PatternFill('solid',fgColor='5B2333'); licht=PatternFill('solid',fgColor='F4EFEA')

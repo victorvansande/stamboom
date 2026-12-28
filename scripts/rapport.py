@@ -1,4 +1,4 @@
-import json,os,re
+import json,re
 from collections import Counter
 import nog,juist
 t_,e_,v_=juist.tel(json.load(open('kern.json'))['GEN']); EX=round(100*e_/t_); VY=round(100*v_/t_)
@@ -95,7 +95,7 @@ B.append(f'''<h2>Wat er fout zat en nu aangepast is</h2>
 <p>Van de vier bestanden is "version 7" het beste vertrekpunt. In de andere vond ik vijf cellen die daar per ongeluk overschreven waren. De verdwenen kolom ontbreekt in alle vier. Enkel een nog oudere back-up of de versiegeschiedenis van OneDrive kan ze teruggeven.</p>''')
 B.append(f'''<h2>Adel, Karolingers en oudheid</h2>
 <p>Meer dan 95 % van het bestand hangt aan één persoon: Joanna van Haveskercke, geboren rond 1663 in Wingene. Klopt haar afkomst niet, dan zijn alle ridders, graven en keizers erboven geen voorouders.</p>
-<p>Dat deel is naast Wikidata gelegd, en op enkele cruciale plaatsen naast de oorkonden in Medieval Lands. Veel namen stonden er meermaals in, en andere hingen aan een ouder die niet klopt. Zo bleven er van {pt(TL['regels'])} regels {pt(NA-TL['nieuw'])} mensen over, en kwamen er {TL['nieuw']} bij. {TL['verbeterd']} ouders zijn vervangen en twee geschrapt.</p>
+<p>Dat deel is naast Wikidata gelegd, en op enkele cruciale plaatsen naast de oorkonden in Medieval Lands. Veel namen stonden er meermaals in, en andere hingen aan een ouder die niet klopt. Zo bleven er van {pt(TL['regels'])} regels {pt(NA-TL['nieuw'])} mensen over, en kwamen er {TL['nieuw']} bij. {TL['verbeterd']} ouders zijn vervangen. Bij {TL['man']} kinderen stond er een man op de plaats van de moeder: die zijn eruit, net als twee moeders die door oorkonden worden tegengesproken.</p>
 {tab(['Periode','Mensen','Ouders bekend','Ook elders gevonden','Toelichting'],[[a[0],pt(a[1]),a[2],a[3],a[4]] for a in adeltel.rij],[15,10,11,13,51])}
 <p style="margin-top:4mm">De beste vondst is een tak die bij opa nog ontbrak. Louis van Haveskercke was de kleinzoon van Leonora van Borselen, en via haar komt de boom bij Aleida van Henegouwen. Een oorkonde van 9 maart 1317 noemt haar de zuster van graaf Willem III van Holland (Cawley, 2026). Van daar tot Karel de Grote staat elke ouder ook op Wikidata.</p>
 <p>Bijzonder is dat minder dan het klinkt: Europeanen delen onderling zo'n duizend jaar terug haast al hun voorouders (Ralph & Coop, 2013). Een afstamming van Karel de Grote is dus bijna zeker, enkel het precieze pad ernaartoe is dat niet.</p>

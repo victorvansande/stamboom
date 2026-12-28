@@ -268,7 +268,7 @@ N H138 | Judoca | Van Hoonacker
 X H137 H138 | 11-01-1660 | Beveren-Leie | CD
 D I140 | ± 1604 | Beveren-Leie | 01-10-1675 | Beveren-Leie | CD |
 D I141 | 22-10-1605 | Beveren-Leie | 09-03-1656 | Beveren-Leie | CD | opa schreef +1653
-D I143 | ± 1590-1605 | Beveren-Leie | 21-11-1678 | Beveren-Leie | CD | heet daar Judocus, bij opa Simon
+D I143 | tussen 1590 en 1605 | Beveren-Leie | 21-11-1678 | Beveren-Leie | CD | heet daar Judocus, bij opa Simon
 - I143 ?BUL > H138 | vervangen door naam
 - J147 J148 > ?BUL | vervangen
 N N27 | Christina | Vanden Bulcke
