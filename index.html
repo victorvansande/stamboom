@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="description" content="De voorouders van Roger Caerels, van Ruddervoorde en Wingene terug tot 1360, met bij elke naam hoe zeker hij is.">
+<meta property="og:title" content="Stamboom Caerels">
+<meta property="og:description" content="De voorouders van Roger Caerels, van Ruddervoorde en Wingene terug tot 1360.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://victorvansande.github.io/stamboom/">
+<meta property="og:image" content="https://victorvansande.github.io/stamboom/icoon-512.png">
 <meta name="theme-color" content="#fbf9f6">
 <title>Stamboom Caerels</title>
 <link rel="icon" href="icoon.svg" type="image/svg+xml">
@@ -11,7 +18,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>try{if(localStorage.getItem('modus')=='donker')document.documentElement.dataset.modus='donker'}catch{}</script>
 </head>
 <body>
@@ -26,7 +33,7 @@
     <a data-w="namen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Namen</span></a>
   </nav>
   <div class="rechts">
-    <span class="letters" role="group" aria-label="Grootte van de letters"><button class="ico" data-letter="-.15" aria-label="Kleinere letters">A−</button><button class="ico" data-letter=".15" aria-label="Grotere letters">A+</button></span>
+    <span class="letters" role="group" aria-label="Grootte van de letters"><button class="ico" data-letter="-.15" aria-label="A− kleinere letters">A−</button><button class="ico" data-letter=".15" aria-label="A+ grotere letters">A+</button></span>
     <a class="knop klein eenvoudig" data-w="simpel">Eenvoudig</a>
     <button class="ico" id="zoekknop" aria-label="Zoeken" title="Zoeken (toets /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></button>
     <button class="ico" id="modus" aria-label="Licht of donker" title="Licht of donker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="zon" cx="12" cy="12" r="6"/><circle class="maan" cx="17" cy="9" r="6"/></svg></button>
@@ -35,18 +42,19 @@
 <main id="main" tabindex="-1"></main>
 <dialog id="zoek" class="glas" aria-label="Zoeken">
   <form method="dialog"><input type="search" id="q" placeholder="Naam, jaar of plaats" aria-label="Naam, jaar of plaats" autocomplete="off" spellcheck="false"><button class="knop">Sluiten</button></form>
+  <p class="vh" role="status" id="telling"></p>
   <ul id="res"></ul>
   <p class="zoekvoet"><button class="tekst" id="toeval">Toon een toevallige voorouder</button></p>
 </dialog>
-<div id="tip" class="glas" role="status" hidden></div>
+<div id="tip" class="glas" aria-hidden="true" hidden></div>
 <div id="melding" role="status"></div>
 <noscript>Deze stamboom heeft JavaScript nodig.</noscript>
-<script src="personen.js?v=5"></script>
-<script src="hulp.js?v=2"></script>
-<script src="veld.js?v=2"></script>
-<script src="boom.js?v=2"></script>
-<script src="paginas.js?v=2"></script>
-<script src="verhalen.js?v=3"></script>
-<script src="app.js?v=6"></script>
+<script src="personen.js?v=6"></script>
+<script src="hulp.js?v=3"></script>
+<script src="veld.js?v=3"></script>
+<script src="boom.js?v=3"></script>
+<script src="paginas.js?v=3"></script>
+<script src="verhalen.js?v=4"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

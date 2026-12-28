@@ -51,7 +51,7 @@ function veld(c,o={}){
     const zet=(i,t,vet,kleurtje)=>{const l=liggend();let a=sx(PX[i])+(l?8:0),b=sy(PY[i])+(!i&&!start&&z.k<2?-18:l?-7:TAKKEN.indexOf(i)%2?10:-9);if(a<-160||a>W||b<6||b>H+4)return;const gr=vet>1?17:vet&&l?15:l?14:13;x.font=(vet?600:500)+' '+gr+'px "Familjen Grotesk"';const w=x.measureText(t).width;
       if(!l)a-=w/2;a=Math.max(4,Math.min(a,W-w-4));if(!vrij(a-3,b-gr,a+w+3,b+4))return;x.textAlign='left';x.strokeStyle=kl.bg;x.lineWidth=5;x.strokeText(t,a,b);x.fillStyle=kleurtje||kl.ink;x.fillText(t,a,b)};
     if(licht>=0&&!start){const r=pad(licht);zet(licht,naam(licht)+' '+jaren(licht),2);if(z.k>=1.5)for(const i of r)zet(i,kortNaam(i),1)}
-    if(z.k<4)for(const [i,t] of LABEL_VAST)if(mee(i)&&(!start||innerWidth>760||i&&i!=IX.get('759')))zet(i,t,i&&N[i][TK]!=ADEL?1:1);
+    if(z.k<4)for(const [i,t] of LABEL_VAST)if(mee(i)&&(!start||innerWidth>760||i&&i!=IX.get('759')))zet(i,t,1);
     if(!start&&z.k>=2.2){const lim=vak.length+260;for(const i of N.keys())if(mee(i)&&(N[i][TK]!=ADEL||z.k>=5)&&fel(i)&&(!s.jaar||leeft(i))){if(vak.length>lim)break;zet(i,(z.k>6?naam(i):kortNaam(i))+(jaar(N[i][GB])?' '+jaar(N[i][GB]):''))}}}
   // overzichtje rechtsonder, om te weten waar je bent
   function miniTeken(){const m=mini.getContext('2d'),w=mini.clientWidth,h=mini.clientHeight;mini.width=w*dpr;mini.height=h*dpr;mini.hidden=z.k<1.3;if(mini.hidden)return;m.scale(dpr*w/W,dpr*h/H);m.lineWidth=2.5;m.globalAlpha=.6;const Q={};N.forEach((p,i)=>{if(i&&mee(i)){const q=Q[p[TK]]??=new Path2D;q.moveTo(PX[p[K]],PY[p[K]]);q.lineTo(PX[i],PY[i])}});for(const t in Q){m.strokeStyle=kl['t'+(t<0?'x':t)];m.stroke(Q[t])}
@@ -68,7 +68,7 @@ function veld(c,o={}){
     if(v&&!start){P.set(e.pointerId,n);if(P.size==2){const a=[...P].find(q=>q[0]!=e.pointerId)[1],r=q=>Math.hypot(q[0]-a[0],q[1]-a[1])||1;zoom(r(n)/r(v),(n[0]+a[0])/2,(n[1]+a[1])/2);weg=99}else{z.x+=n[0]-v[0];z.y+=n[1]-v[1];weg+=Math.abs(n[0]-v[0])+Math.abs(n[1]-v[1]);klem();nu()}tip();return}
     if(e.pointerType!='mouse')return;const i=raak(...n);if(i!=hov){hov=i;c.style.cursor=i>=0?'pointer':start?'default':'grab';nu()}tip(i>=0?tipPersoon(i):'',e.clientX,e.clientY)});
   c.addEventListener('pointerleave',()=>{if(hov>=0){hov=-1;nu()}tip()});
-  c.addEventListener('pointerdown',e=>{if(!start){c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'}P.set(e.pointerId,[e.offsetX,e.offsetY]);if(P.size==1)weg=0});
+  c.addEventListener('pointerdown',e=>{cancelAnimationFrame(doel);if(!start){c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'}P.set(e.pointerId,[e.offsetX,e.offsetY]);if(P.size==1)weg=0});
   c.addEventListener('pointercancel',e=>P.delete(e.pointerId));
   c.addEventListener('pointerup',e=>{const was=P.delete(e.pointerId);c.style.cursor='';if(!was||weg>8||P.size)return;const i=raak(e.offsetX,e.offsetY,e.pointerType=='mouse'?24:34);tip();
     if(i>=0)o.kies?.(i,e);else if(!start){if(vastP>=0)o.kies?.(-1);else zoom(2,e.offsetX,e.offsetY)}});

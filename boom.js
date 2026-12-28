@@ -35,8 +35,7 @@ function maakPodium(el){
       e.a.href='#/boom/'+pers[ID];e.a.tabIndex=t.o?0:-1;e.a.classList.toggle('kern',!t.k);e.a.classList.toggle('re',!!t.r);
       e.a.style.maxWidth=t.c?t.c-22+'px':p.sm&&!p.tijd?W-t.x-10+'px':'';
       const nm=p.d>4&&!p.sm&&!p.tijd&&W/p.d<190?pers[V][0]+'. '+pers[NM]:kortNaam(t.i);
-      e.a.innerHTML=`<b>${esc(nm)}</b><span>${esc(jaren(t.i,!p.tijd&&(p.sm||t.c>215)))||'geen data'}${t.rest?` <em>+ ${t.rest}</em>`:''}</span>`;
-      e.a.setAttribute('aria-label',`${naam(t.i)}, ${relatie(t.i)}, ${jaren(t.i,1)}`);
+      e.a.innerHTML=`<b>${esc(nm)}</b><span>${esc(jaren(t.i,!p.tijd&&(p.sm||t.c>215)))||'geen data'}${t.rest?` <em>+ ${t.rest}</em>`:''}</span><i class="vh">${esc((nm==naam(t.i)?'':naam(t.i)+', ')+relatie(t.i))}</i>`;
       e.arm.classList.toggle('stip',t.kind>=0&&onzeker(t.kind));e.bar.classList.toggle('stip',p.tijd&&(/^(±|$)/.test(pers[GB])||!pers[D]))}
     cancelAnimationFrame(raf);const klaar=()=>{for(const e of el_.values())e.nu={...e.naar};m=mdoel;verf()};
     if(meteen||stil()||document.hidden)return klaar();
@@ -70,6 +69,6 @@ function boom(i){
     main.className='p-boom';main.innerHTML=`<div class="kruimvak"></div><div class="boomvak"><aside class="portret" aria-live="polite"></aside><section class="rechtervak" aria-label="Voorouders"><div class="werk"><div class="wissel" role="group" aria-label="Vorm"><button data-v="tafel">Stamtafel</button><button data-v="tijd">Tijdlijn</button></div><div class="diep" role="group" aria-label="Aantal generaties"><button data-d="-1" aria-label="Een generatie minder">−</button><output></output><button data-d="1" aria-label="Een generatie meer">+</button></div>${kijkKeuze()}</div><p class="wie" data-leeg=""></p><div class="podium"></div><p class="leg"><span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32"/></svg>gevonden in een akte of andere stamboom</span><span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32" stroke-dasharray="4 5"/></svg>nog niet bevestigd</span><span><b>+ 12</b> zoveel voorouders nog verder terug</span></p></section></div>`;
     podium=maakPodium($('.podium'))}
   const p=planBoom(i,podium.el.clientWidth);$('.kruimvak').innerHTML=kruim(i);const kr=$('.kruim');kr.scrollLeft=kr.scrollWidth;
-  $('.portret').innerHTML=portret(i);const w=$('.wie'),n=AANTAL(i);w.dataset.leeg=n?`<b>${dui(n)}</b> ${n==1?'voorouder':'voorouders'} van ${esc(kortNaam(i))}. Klik op een naam om verder terug te gaan.`:`De ouders van ${esc(kortNaam(i))} zijn nog niet gevonden.`;w.innerHTML=w.dataset.leeg;
+  $('.portret').innerHTML=portret(i);const w=$('.wie'),n=AANTAL(i);w.dataset.leeg=n?`<b>${dui(n)}</b> ${n==1?'voorouder':'voorouders'} van ${esc(kortNaam(i))}. Kies een naam om verder terug te gaan.`:`De ouders van ${esc(kortNaam(i))} zijn nog niet gevonden.`;w.innerHTML=w.dataset.leeg;
   $$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==vorm));$('.diep output').textContent=p.d+' generaties';$('[data-d="-1"]').disabled=p.d<=2;$('[data-d="1"]').disabled=p.d>=p.max;$('.leg').hidden=!n;
   podium.d=p.d;podium.i=i;podium.zet(i);$('.portret').scrollTop=0;glijd(main);onthoud(i)}

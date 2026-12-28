@@ -15,18 +15,20 @@ const kleur=i=>'var(--t'+(N[i][TK]<0?'x':N[i][TK])+')';
 
 const naam=i=>(N[i][V]+' '+N[i][NM]).trim();
 const kortNaam=i=>N[i][TK]==ADEL?naam(i):(N[i][V].split(' ')[0]+' '+N[i][NM]).trim();
-const jaar=s=>(String(s).match(/\d{3,4}(?!.*\d{3,4})/)||[''])[0];
+const jaar=s=>{s=String(s);const t=s.match(/^tussen (\d{4}) en (\d{4})$/);return t?String((+t[1]+ +t[2])>>1):(s.match(/\d{3,4}(?!.*\d{3,4})/)||[''])[0]};
+// geen exacte datum: ± 1600, na 1678, vóór 1647, tussen 1590 en 1605
+const ongeveer=s=>/^(±|tussen|na |v[oó]+r )/.test(s), teken=s=>/^(±|tussen)/.test(s)?'± ':ongeveer(s)?s.split(' ')[0]+' ':'';
 const MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 const vast=s=>/^\d\d-\d\d-\d{4}$/.test(s);
-const datum=s=>{s=String(s);const m=s.match(/^(± )?(\d\d)-(\d\d)-(\d{4})$/);return m?(m[1]?'rond ':'')+ +m[2]+' '+MND[m[3]-1]+' '+m[4]:s.replace(/^± ?/,'rond ').replace(/^voor /,'vóór ')};
-const opDatum=s=>vast(s)?'op '+datum(s):/^\d{3,4}$/.test(s)?'in '+s:datum(s);
-const jaren=(i,pl)=>{const p=N[i],a=jaar(p[GB]),b=jaar(p[OV]),r=(p[GB].startsWith('±')?'± ':'')+a,e=(p[OV].startsWith('±')?'± ':'')+b;return (a&&b?r+' - '+e:a?'° '+r:b?'† '+e:'')+(pl&&p[GP]?', '+p[GP].split(' of ')[0]:'')};
+const datum=s=>{s=String(s);const m=s.match(/^(± )?(?:(\d\d)-)?(\d\d)-(\d{4})$/);return m?(m[1]?'rond ':'')+(m[2]?+m[2]+' ':'')+MND[m[3]-1]+' '+m[4]:s.replace(/^± ?/,'rond ').replace(/^voor /,'vóór ')};
+const opDatum=s=>vast(s)?'op '+datum(s):/^(\d\d-)?\d{3,4}$/.test(s)?'in '+datum(s):datum(s);
+const jaren=(i,pl)=>{const p=N[i],a=jaar(p[GB]),b=jaar(p[OV]),r=teken(p[GB])+a,e=teken(p[OV])+b;return (a&&b?r+' - '+e:a?'° '+r:b?'† '+e:'')+(pl&&p[GP]?', '+p[GP].split(' of ')[0]:'')};
 const ouders=i=>[N[i][F],N[i][M]].filter(x=>x>=0);
 const pad=i=>{const r=[];for(;i>=0;i=N[i][K])r.push(i);return r};
 const voorouders=i=>{const s=new Set,r=[i];while(r.length)for(const p of ouders(r.pop()))if(!s.has(p)){s.add(p);r.push(p)}return s};
 const AANTAL=(()=>{const c=[];return i=>c[i]??=voorouders(i).size})();
 const vrouw=i=>N[i][S]=='m', hij=i=>vrouw(i)?'zij':'hij', Hij=i=>vrouw(i)?'Zij':'Hij', zijn=i=>vrouw(i)?'haar':'zijn';
-const n1=(n,e,m)=>n+' '+(n==1?e:m), dui=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.'), komma=(n,d=1)=>n.toFixed(d).replace('.',',');
+const n1=(n,e,m)=>n+' '+(n==1?e:m), dui=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 
 // Wie kijkt er? 0 = Roger zelf, 1 = kind, 2 = kleinkind, 3 = achterkleinkind: elke verwantschap schuift mee op
 let kijk=+lees('kijk',0);
@@ -43,7 +45,7 @@ const eind=i=>{const p=N[i];return p[D]>p[J]&&p[D]<p[J]+110?p[D]:p[J]+60};
 
 // grote gebeurtenissen uit de streek, om een leven te plaatsen
 const TOEN=[[1302,'de Guldensporenslag bij Kortrijk'],[1384,'Vlaanderen dat bij Bourgondië kwam'],[1482,'de dood van Maria van Bourgondië, na een val van haar paard bij Wijnendale'],[1500,'de geboorte van keizer Karel in Gent'],[1566,'de Beeldenstorm'],[1585,'de val van Antwerpen'],[1604,'het einde van het beleg van Oostende'],[1648,'de Vrede van Münster'],[1709,'de Grote Winter van 1709'],[1713,'de Vrede van Utrecht, waarna onze streken Oostenrijks werden'],[1789,'de Franse Revolutie'],[1795,'de inlijving van onze streken bij Frankrijk'],[1798,'de Boerenkrijg'],[1815,'de slag bij Waterloo'],[1830,'de onafhankelijkheid van België'],[1838,'de eerste trein naar Brugge'],[1845,'de aardappelziekte en de hongerjaren in Vlaanderen'],[1914,'het begin van de Eerste Wereldoorlog'],[1940,'het begin van de Tweede Wereldoorlog']];
-const beleefde=i=>{const p=N[i];if(p[TK]==ADEL||!p[GB])return[];const e=p[D]||p[J]+45,ex=!/[±nv]/.test(p[GB][0]);return TOEN.filter(([j])=>j>=p[J]+1&&j<=e).map(([j,t])=>[j,t,j-p[J],ex])};
+const beleefde=i=>{const p=N[i];if(p[TK]==ADEL||!p[GB])return[];const e=p[D]||p[J]+45,ex=!ongeveer(p[GB]);return TOEN.filter(([j])=>j>=p[J]+1&&j<=e).map(([j,t])=>[j,t,j-p[J],ex])};
 
 const ZEKER={A:['In een akte','De ouders staan in een akte of register.'],B:['Ook in een andere bron','De ouders staan ook in minstens één andere stamboom of op Wikidata.'],C:['Waarschijnlijk','De ouders zijn waarschijnlijk, maar niet bewezen.'],D:['Enkel bij Roger','De ouders komen enkel uit het bestand van Roger.'],'-':['Einde van de tak','De ouders zijn nog niet gevonden.']};
 const zeker=i=>ouders(i).length?N[i][Z]:'-', onzeker=i=>'CD'.includes(zeker(i));
@@ -52,7 +54,9 @@ const bronnen=i=>N[i][SRC].filter(s=>BR[s]).map(s=>`<a href="${esc(s=='WD'&&WP[i
 const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();
 const ga=h=>{location.hash=h};
 let mt;const meld=t=>{const m=$('#melding');m.textContent=t;m.classList.add('aan');clearTimeout(mt);mt=setTimeout(()=>m.classList.remove('aan'),2600)};
-const deel=async(t,h)=>{const url=location.origin+location.pathname+h;try{if(navigator.share&&matchMedia('(pointer: coarse)').matches)await navigator.share({title:t,url});else{await navigator.clipboard.writeText(url);meld('Link gekopieerd')}}catch{}};
+// delen: op gsm en tablet het deelvenster van het toestel, anders naar het klembord
+const verstuur=async(wat,tekst,klaar)=>{try{if(navigator.share&&matchMedia('(pointer: coarse)').matches)await navigator.share(wat);else{await navigator.clipboard.writeText(tekst);meld(klaar)}}catch(e){if(e.name!='AbortError')meld('Kopiëren lukt niet in deze browser')}};
+const deel=(title,h)=>{const url=location.origin+location.pathname+h;verstuur({title,url},url,'Link gekopieerd')};
 const tip=(h,x,y)=>{const t=$('#tip');if(!h){t.hidden=true;return}t.innerHTML=h;t.hidden=false;const r=t.getBoundingClientRect();t.style.translate=Math.max(8,Math.min(innerWidth-r.width-8,x+16))+'px '+(y+r.height+24>innerHeight?y-r.height-14:y+18)+'px'};
 const tipPersoon=i=>`<b>${esc(naam(i))}</b><span>${esc(jaren(i,1))}</span><span>${esc(relatie(i))}</span>`;
 
