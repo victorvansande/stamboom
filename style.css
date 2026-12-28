@@ -131,7 +131,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .kruim{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--marge));padding:4px var(--marge) 4px 0}.kruim ol{display:flex;white-space:nowrap;font-size:var(--t-ui);width:max-content}
 .kruim li:only-child{visibility:hidden}.kruim li{display:flex;align-items:center}.kruim li+li::before{content:"";width:20px;height:2px;margin:0 8px;background:var(--tak);border-radius:1px}.kruim a{color:var(--dim);text-decoration:none;padding:12px 0}.kruim a:hover{color:var(--ink);text-decoration:underline}.kruim b{font-weight:600}
 .boomvak{display:grid;grid-template-columns:364px minmax(0,1fr);align-items:start}
-.portret{position:sticky;top:calc(var(--khoog) + 12px);max-height:calc(100vh - var(--khoog) - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--vlak);border-radius:var(--r-l);padding:24px 28px 8px;transition:background-color .9s var(--ease-kleur)}
+.portret{position:sticky;top:calc(var(--khoog) + 12px);max-height:calc(100vh - var(--khoog) - 24px);max-height:calc(100dvh - var(--khoog) - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--vlak);border-radius:var(--r-l);padding:24px 28px 8px;transition:background-color .9s var(--ease-kleur)}
 .portret-in{animation:komt .5s var(--ease)}@keyframes komt{from{opacity:0;translate:12px 0}}
 .band{color:var(--dim);font-weight:500;font-size:var(--t-knop)}
 .portret h1{font-size:clamp(2.4rem,3.4vw,3.2rem);margin:8px 0 20px;overflow-wrap:break-word}.portret h1 span{display:block}.portret h1 .ach{color:var(--tak)}
@@ -176,13 +176,16 @@ body[data-w=heel],[data-w=heel] main{overflow:hidden}.p-heel{position:fixed;inse
 /* ingeklapt is het paneel weg en blijft er één knop over, op dezelfde plek */
 .filters{grid-column:1;grid-row:1}.filters:not([open]){position:absolute;z-index:2;left:var(--marge);top:auto;bottom:24px;width:auto;padding:0;background:none;overflow:visible}
 .filters .als-dicht,.filters:not([open]) .als-open{display:none}.filters:not([open]) .als-dicht,.filters .doe{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid var(--rand);border-radius:var(--r-s);font-size:var(--t-ui);transition:background-color .3s var(--ease-hover)}.filters .doe{margin-left:auto}.filters:not([open]) .als-dicht{min-height:44px;padding:0 16px;font-size:var(--t-knop);background:var(--ink);color:var(--bg);border-color:var(--ink)}.filters summary svg{width:18px;height:18px}.filters .doe:hover{background:var(--waas)}
-.filters summary{font-weight:600;min-height:44px;display:flex;align-items:center}.filters .wissel{display:flex}
+.filters summary{font-weight:600;min-height:44px;display:flex;align-items:center}
+/* de kop met "Verberg" blijft staan als het paneel zelf moet schuiven */
+.filters[open] summary{position:sticky;top:-16px;z-index:1;margin:-16px 0 0;padding:16px 0 8px;background:var(--vlak);transition:background-color .9s var(--ease-kleur)}.filters .wissel{display:flex}
 .tak-lijst{margin:12px 0 8px}.tak-lijst button{width:calc(100% + 16px);text-align:left;border:0;background:none;padding:6px 8px;margin:0 -8px;border-radius:var(--r-s);display:flex;align-items:center;gap:12px;font-size:var(--t-knop);font-weight:500;transition:background-color .3s var(--ease-hover)}.tak-lijst button:hover{background:var(--waas)}.tak-lijst [aria-pressed=true]{background:var(--ink);color:var(--bg)}.tak-lijst i{width:20px;height:4px;border-radius:2px;background:var(--tak)}
 /* hoe de boom reageert op wat je aanwijst: vier knoppen, twee per rij */
 .aanwijs{margin:12px 0 16px;font-size:var(--t-ui)}.aanwijs .kln{margin-top:8px;min-height:3em}.keuze{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;padding:4px;background:var(--waas);border-radius:var(--r-s)}
 .keuze button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:8px 4px;border:0;border-radius:var(--r-xs);background:none;font-weight:500;font-size:var(--t-ui);color:var(--zacht);transition:color .3s var(--ease-hover),background-color .3s var(--ease-hover)}.keuze button:hover{color:var(--ink)}.keuze svg{width:22px;height:22px}.keuze .vul{fill:currentColor}.keuze [aria-pressed=true]{background:var(--ink);color:var(--bg)!important}
 .jaarkies{display:block;margin-top:12px;font-size:var(--t-ui)}.jaarkies output{font-weight:600}
-.kaartje{position:absolute;z-index:3;right:var(--marge);top:24px;width:320px;padding:20px 24px 24px;border:1px solid var(--lijn);border-radius:var(--r-m);box-shadow:var(--sch-zweef);animation:komt .32s var(--ease)}.kaartje h2{margin:4px 0 12px;color:var(--tak)}.kaartje p+p{margin-top:8px}.kaartje .knop{margin-top:8px;width:100%}.kaartje [data-dicht]{position:absolute;right:12px;top:12px}.kaartje .band{padding-right:44px}
+/* wat over de boom ligt, is nooit hoger dan de boom zelf: past het niet, dan schuift de inhoud */
+.kaartje{position:absolute;z-index:3;right:var(--marge);top:24px;width:320px;max-height:calc(100% - 48px);overflow:auto;overscroll-behavior:contain;padding:20px 24px 24px;border:1px solid var(--lijn);border-radius:var(--r-m);box-shadow:var(--sch-zweef);animation:komt .32s var(--ease)}.kaartje h2{margin:4px 0 12px;color:var(--tak)}.kaartje p+p{margin-top:8px}.kaartje .knop{margin-top:8px;width:100%}.kaartje [data-dicht]{position:absolute;right:12px;top:12px}.kaartje .band{padding-right:44px}
 .zoomers{position:absolute;z-index:2;right:var(--marge);bottom:24px;display:flex;gap:4px;align-items:center;border:1px solid var(--lijn);border-radius:var(--r-m);padding:4px}.zoomers :is(.knop,.ico){border-color:transparent}
 .mini{position:absolute;z-index:2;right:var(--marge);bottom:84px;width:200px;height:120px;border:1px solid var(--lijn);border-radius:var(--r-m);cursor:crosshair;touch-action:none}
 
@@ -250,8 +253,8 @@ body[data-w=heel],[data-w=heel] main{overflow:hidden}.p-heel{position:fixed;inse
 .s-weg a{display:block;text-decoration:none;font-size:calc(1.06rem*var(--sz));line-height:1.3;padding:4px 24px 4px 0;min-width:88px}.s-weg b{display:block;font-weight:600}.s-weg span{color:var(--dim)}
 
 /* ---------- Vensters ---------- */
-dialog{width:min(640px,calc(100vw - 32px));max-height:min(720px,84vh);margin:9vh auto auto;padding:0;border:1px solid var(--lijn);border-radius:var(--r-xl);color:var(--ink);box-shadow:var(--sch-groot)}dialog[open]{display:flex;flex-direction:column;animation:val .24s var(--ease)}@keyframes val{from{opacity:0;translate:0 -8px}}dialog::backdrop{background:rgb(19 17 17/.4)}
-#zoek form{display:flex;gap:12px;padding:16px}#q{flex:1;font-size:var(--t-koptekst)}#res{overflow:auto;flex:1;border-top:1px solid var(--lijn)}#res a{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:8px 20px;text-decoration:none;position:relative}#res a::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 2px 2px 0;background:var(--tak)}#res a:is(:hover,:focus){background:var(--waas);outline:none}#res b{font-weight:600}#res span{color:var(--dim);font-size:var(--t-ui)}#res span:last-child{grid-column:1/-1}#res .kln{padding:12px 20px}#res .label{padding:16px 20px 4px}
+dialog{width:min(640px,calc(100vw - 32px));max-height:min(720px,84vh);max-height:min(720px,84dvh);margin:9vh auto auto;padding:0;border:1px solid var(--lijn);border-radius:var(--r-xl);color:var(--ink);box-shadow:var(--sch-groot)}dialog[open]{display:flex;flex-direction:column;animation:val .24s var(--ease)}@keyframes val{from{opacity:0;translate:0 -8px}}dialog::backdrop{background:rgb(19 17 17/.4)}
+#zoek{background:var(--bg)}#zoek form{display:flex;gap:12px;padding:16px}#q{flex:1;font-size:var(--t-koptekst)}#res{overflow:auto;flex:1;border-top:1px solid var(--lijn)}#res a{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:8px 20px;text-decoration:none;position:relative}#res a::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 2px 2px 0;background:var(--tak)}#res a:is(:hover,:focus){background:var(--waas);outline:none}#res b{font-weight:600}#res span{color:var(--dim);font-size:var(--t-ui)}#res span:last-child{grid-column:1/-1}#res .kln{padding:12px 20px}#res .label{padding:16px 20px 4px}
 #tip{position:fixed;left:0;top:0;z-index:50;pointer-events:none;border:1px solid var(--lijn);color:var(--ink);border-radius:var(--r-s);padding:8px 12px;font-size:var(--t-ui);line-height:1.4;max-width:300px}#tip b{display:block;font-weight:600;font-size:var(--t-basis)}#tip span{display:block;color:var(--zacht)}
 #mail{padding:28px 32px 24px;overflow:auto;background:var(--bg)}#mail h2:focus{outline:none}#mail p{margin:8px 0 16px}#mail h3{margin:20px 0 8px;font-size:1.35rem}#mail form{margin-top:20px}
 .mail-weg{flex-direction:column;align-items:flex-start;gap:0;padding:12px 20px;margin-top:8px;white-space:normal;line-height:1.4;flex:none}.mail-weg b{font-size:var(--t-koptekst);font-weight:600}.mail-weg span{font-weight:400;font-size:var(--t-ui)}
@@ -265,15 +268,23 @@ dialog{width:min(640px,calc(100vw - 32px));max-height:min(720px,84vh);margin:9vh
 /* ---------- Kleinere schermen ---------- */
 @media(max-width:1180px){.boomvak{grid-template-columns:316px minmax(0,1fr)}.portret{padding:20px 20px 4px}.fam{--fk:12rem 7rem 1fr}.fam-o{display:none}.fam .fam-as{margin:0 0 4px calc(19rem + 48px)}.menu a{padding:8px}.kop{gap:16px}.luiken{grid-template-columns:1fr 1fr}.luik .cijfer{font-size:6.4rem}.cijfers{grid-template-columns:1fr 1fr}.s-kern{padding:28px}}
 @media(max-width:900px){.boomvak{grid-template-columns:1fr;gap:20px}.portret{position:static;max-height:none}.werk,.leg{padding-left:0}.kolommen{width:100%;margin-left:0}.verder{order:3;flex:1 0 100%;margin:0}.verder input{flex:1;width:0}.p-kaart{grid-template-columns:1fr;height:auto}.kaartvak{height:56vh}.kaartzij{padding:24px var(--marge) 48px}.simpel{grid-template-columns:minmax(0,1fr)}.verhalen{gap:20px}.kop{gap:8px}.menu a{padding:8px 6px}}
+/* met "Terug" erbij is de balk het volst: tot 820 px wijkt het woord Stamboom */
+@media(max-width:820px){.merk .weg-gsm{display:none}}
+@media(min-width:621px) and (max-width:700px){.kop{padding:0 16px;gap:4px}.rechts{gap:4px}.kop .klein{padding:0 8px}.menu a{padding:8px 4px}}
 
 /* ---------- Half venster en gsm ---------- */
 @media(max-width:900px){
  .opening{height:auto;min-height:min(820px,calc(100vh - var(--khoog) - 60px));min-height:min(820px,calc(100svh - var(--khoog) - 60px - env(safe-area-inset-bottom)));display:flex;flex-direction:column;padding:24px var(--marge) 20px}.opening canvas{position:relative;order:2;width:calc(100% + 2*var(--marge));margin:12px calc(-1*var(--marge)) 0;height:190px;flex:1 0 190px}.op-titel,.op-knop{position:relative;left:auto;top:auto;bottom:auto}.op-titel h1{font-size:clamp(4.5rem,25.5vw,8rem)}.op-titel p{margin-top:12px}.op-knop{order:3;margin-top:16px;flex-wrap:wrap}.op-knop .knop{flex:1 0 auto;padding:0 12px}
  .fams{padding-top:0}}
 @media(max-width:760px){
- :root{--marge:max(24px,env(safe-area-inset-left),env(safe-area-inset-right));--bh:0px}.merk .weg-gsm{display:none}.rechts{margin-left:auto}
+ :root{--marge:max(24px,env(safe-area-inset-left),env(safe-area-inset-right));--bh:0px}.rechts{margin-left:auto}
  .sm.tijd .kn b{font-size:var(--t-knop)}.fam{--fk:9rem 6.5rem 1fr}.fam a{gap:0 16px}.fam .fam-as{margin-left:calc(15.5rem + 32px)}
- .p-heel{bottom:var(--bh);grid-template-columns:1fr}.doek{grid-column:1}.paneel{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;width:auto;padding:0 16px;border:1px solid var(--lijn);border-radius:var(--r-m)}.filters:not([open]){left:12px;right:auto;bottom:12px;border:0}.p-heel:has(.kaartje:not([hidden])) .filters:not([open]){visibility:hidden}.filters[open]{z-index:4;padding-bottom:16px}.tak-lijst{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.zoomers{right:12px;bottom:12px}.mini{right:12px;bottom:72px;width:128px;height:84px}.kaartje{left:12px;right:12px;top:auto;bottom:12px;width:auto;z-index:4;padding:16px 20px 20px}
+ .p-heel{bottom:var(--bh);grid-template-columns:1fr}.doek{grid-column:1}.filters:not([open]){left:12px;bottom:12px}.p-heel:has(.kaartje:not([hidden])) .filters:not([open]){visibility:hidden}
+ /* open is het een lade over de volle breedte, met altijd een strook van de boom erboven om ze weer dicht te tikken */
+ .filters[open]{position:absolute;z-index:4;grid-area:auto;inset:auto 0 0;width:auto;max-height:calc(100% - 32px);padding:0 var(--marge) 12px;overflow:hidden auto;overscroll-behavior:contain;border-top:1px solid var(--lijn);border-radius:var(--r-xl) var(--r-xl) 0 0;animation:lade .32s var(--ease)}@keyframes lade{from{translate:0 24px;opacity:0}}
+ .filters[open] summary{top:0;margin:0;padding:6px 0}.filters .doe svg{rotate:-90deg}
+ .keuze button{flex-direction:row;gap:8px;min-height:40px;padding:4px 8px}.aanwijs{margin-bottom:8px}.aanwijs .kln{min-height:0;margin-top:4px;line-height:1.45}.tak-lijst{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin:8px 0 4px}.jaarkies{margin-top:4px}
+ .zoomers{right:12px;bottom:12px}.mini{right:12px;bottom:72px;width:128px;height:84px}.kaartje{left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:calc(100% - 24px);z-index:4;padding:16px 20px 20px}
  .kaartvak{height:56vh}.kaart-mini{display:none}.kaartzij h1{font-size:2.5rem}}
 /* tot 620 px: een gsm. De vijf weergaven staan dan onderaan, zoals op het cv; een half venster op een pc houdt het menu bovenaan */
 @media(max-width:620px){
@@ -291,10 +302,14 @@ dialog{width:min(640px,calc(100vw - 32px));max-height:min(720px,84vh);margin:9vh
  .p-namen .wissel{display:flex}.p-namen nav.wissel a{padding:4px 6px;min-height:36px;display:flex;align-items:center;justify-content:center}.lijst.vlak{padding:4px 16px}.lijst summary{grid-template-columns:1fr auto;gap:0 12px;padding:8px 0}.lijst summary span:last-of-type{grid-column:1/-1}.lijst summary span:first-of-type{padding:0}.p-namen .werk>*{flex:1 1 100%}
  .gen summary{grid-template-columns:2.4rem 1fr auto}.gen .meter{grid-column:2/-1;grid-row:2;margin-bottom:4px}.gen summary span:last-of-type{grid-column:auto}.lijst.gen details ul{columns:1}
  .p-simpel{font-size:calc(1.25rem*var(--sz))}.simpel{padding:12px var(--marge) 24px;gap:16px}.s-kern{padding:24px 20px}.s-kern h1{font-size:calc(clamp(2.75rem,13vw,3.8rem)*var(--sz));margin-bottom:16px}.s-doe{margin-top:20px;gap:8px}.s-doe .knop{flex:1 1 auto;padding:0 12px}.s-rechts{gap:16px}.s-ouders{gap:12px}.s-ouder{min-height:144px;padding:16px}.s-ouder b{font-size:calc(1.6rem*var(--sz))}.s-kaart{height:160px}.s-blokken{columns:1}.s-blok{padding:20px;margin-bottom:16px}
- #zoek form{padding:12px}#mail{padding:20px 20px 16px}}
-@media(max-width:400px){.kop .klein{padding:0 8px}.merk{font-size:1.06rem}.kop{gap:4px}}
+ /* --zicht is wat het toetsenbord van de gsm vrijlaat (app.js) */
+ dialog{margin-top:12px;max-height:calc(100vh - 24px);max-height:calc(var(--zicht,100dvh) - 24px)}#zoek form{padding:12px}#mail{padding:20px 20px 16px}}
+@media(max-width:400px){.kop .klein{padding:0 8px}.merk{font-size:1.06rem}.kop{gap:4px}[data-w=simpel] .kop:has(#terug:not([hidden])) .merk{display:none}}
+@media(max-width:340px){#terug svg{display:none}}
 @media(max-width:360px){.tel th{white-space:normal}.tel :is(th,td){padding-right:12px}.s-ouders{grid-template-columns:1fr}.s-tak{display:none}}
-@media(max-height:620px) and (min-width:761px){.opening{min-height:480px}.filters .tak-lijst{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-height:620px) and (min-width:761px){.opening{min-height:480px}.filters .tak-lijst{display:grid;grid-template-columns:1fr 1fr}.tak-lijst button{gap:8px;padding:6px 4px;font-size:var(--t-ui);white-space:nowrap}.tak-lijst i{width:12px}}
+/* een gsm die dwars ligt: het kaartje wordt breder dan hoog, met de twee knoppen naast elkaar */
+@media(max-height:480px){.kaartje{top:12px;bottom:auto;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);padding:12px 20px 16px}.kaartje h2{margin:0 0 4px;font-size:1.6rem}.kaartje p+p{margin-top:4px}.kaart-doe{display:flex;gap:8px}.kaart-doe .knop{flex:1;padding:0 8px}.mini{display:none}}
 
 /* ---------- Minder beweging, hoog contrast, afdrukken ---------- */
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}

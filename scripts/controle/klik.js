@@ -237,6 +237,36 @@ async function gsm(b) {
   await vinger('touchStart', 150, 360); await wacht(500); await vinger('touchMove', 156, 366); await wacht(900);
   ok('ingedrukt houden maakt de boom groter rond je vinger', await p.evaluate(() => V1.uit.hov >= 0 && !!V1.uit.X)); await vinger('touchEnd'); await wacht(500);
   ok('en loslaten toont wie het is', await p.evaluate(() => !$('.kaartje').hidden));
+  // een laag scherm: het paneel, het kaartje en de vensters blijven tussen de balken, en elke knop erin is te bereiken
+  const past = kies => p.evaluate(kies => {
+    const v = $(kies), r = v.getBoundingClientRect(), balk = $('.menu').getBoundingClientRect(), venster = v.matches('dialog');
+    const boven = venster ? 0 : $('.kop').getBoundingClientRect().bottom, onder = venster || balk.top < 100 ? innerHeight : balk.top;
+    const mis = [...v.querySelectorAll('button, a, input, summary')].filter(k => k.offsetWidth).filter(k => {
+      k.scrollIntoView({ block: 'nearest' });
+      const q = k.getBoundingClientRect(), e = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+      return !e || !(k.contains(e) || e.closest('label')?.contains(k));
+    }).map(k => k.textContent.trim().slice(0, 20));
+    return r.top >= boven - 1 && r.bottom <= onder + 1 && !mis.length ? '' : `${kies} van ${r.top | 0} tot ${r.bottom | 0}, onbereikbaar: ${mis}`;
+  }, kies);
+  const mis = [];
+  for (const [width, height] of [[393, 671], [360, 560], [667, 320], [852, 330]]) {
+    await p.setViewportSize({ width, height });
+    await naar('#/heel'); await p.evaluate(() => { $('.filters').open = true; }); await wacht(450); mis.push(await past('.filters'));
+    if (width < 700) { await p.touchscreen.tap(width / 2, 78); await wacht(400); mis.push(await p.evaluate(() => $('.filters').open || !$('.kaartje').hidden ? 'een tik op de boom sluit de lade niet' : '')); }
+    await naar('#/heel/16'); await wacht(500); mis.push(await past('.kaartje'));
+    await p.evaluate(() => $('#zoekknop').click()); await wacht(350); mis.push(await past('#zoek')); await p.evaluate(() => $('#zoek').close());
+    await naar('#/'); await p.evaluate(() => $('[data-mail]').click()); await wacht(350); mis.push(await past('#mail')); await p.evaluate(() => $('#mail').close());
+  }
+  ok('gsm: op een laag of liggend scherm valt niets weg', !mis.some(Boolean), mis.filter(Boolean).join(' / '));
+  // met de knop Terug erbij is de menubalk het volst
+  const breed = [];
+  await naar('#/boom/1');
+  for (const width of [320, 340, 360, 393, 480, 621, 640, 668, 683, 753, 768, 821, 901]) {
+    await p.setViewportSize({ width, height: 700 }); await wacht(40);
+    // een venster op een pc heeft nog een schuifbalk van 15 px, een gsm niet
+    if (await p.evaluate(balk => { $('.kop').style.right = balk + 'px'; return $('.rechts').getBoundingClientRect().right > innerWidth - balk - 4 || $('#terug').hidden; }, width > 620 ? 15 : 0)) breed.push(width);
+  }
+  ok('de menubalk past op elke breedte, ook met Terug', !breed.length, breed.join(' '));
   await klaar('gsm');
 }
 

@@ -65,6 +65,8 @@ document.addEventListener('click',e=>{
 const dl=$('#zoek'),q=$('#q');
 const ZT=N.map((p,i)=>plat(naam(i)+' '+p[GB]+' '+p[GP]+' '+p[OV]+' '+p[OP]));
 const zoekOpen=()=>{if(!dl.open)dl.showModal();q.select();zoek()};
+// het toetsenbord van een gsm schuift over de pagina: het zoekvenster wordt dan zo laag als wat er vrij blijft
+visualViewport?.addEventListener('resize',()=>{const v=visualViewport;if(v.scale<1.05)document.documentElement.style.setProperty('--zicht',v.height+'px')});
 function zoek(){const w=plat(q.value).split(/\s+/).filter(Boolean),r=w.join('').length<2?[]:N.map((p,i)=>i).filter(i=>w.every(s=>ZT[i].includes(s))).sort((a,b)=>(N[a][TK]==ADEL)-(N[b][TK]==ADEL)||N[a][G]-N[b][G]),h=document.body.dataset.w=='heel'?'#/heel/':document.body.dataset.w=='simpel'?'#/simpel/':'#/boom/';
   const rij=i=>`<li><a href="${h}${N[i][ID]}" style="--tak:${kleur(i)}"><b>${esc(naam(i))}</b><span>${esc(jaren(i,1))}</span><span>${esc(relatie(i))}</span></a></li>`,oud=laatst().map(k=>IX.get(k));
   $('#res').innerHTML=w.join('').length<2?(oud.length?'<li class="label">Laatst bekeken</li>'+oud.map(rij).join(''):'<li class="kln">Zoek op naam, jaar of plaats, bijvoorbeeld: caerels 1805.</li>'):r.slice(0,80).map(rij).join('')+(r.length>80?`<li class="kln">En nog ${r.length-80} anderen.</li>`:'')||'<li class="kln">Niets gevonden. Probeer enkel de familienaam, of een andere spelling.</li>';

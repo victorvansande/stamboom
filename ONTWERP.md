@@ -75,6 +75,8 @@ Op een aanraakscherm hou je een vinger even op de boom, en gaat het over de plek
 
 Het paneel links klapt in met "Verberg", zodat enkel de boom overblijft. Dan staat er een zwarte knop "Toon opties" linksonder, op de hoogte van de zoomknoppen, waar de boom nooit komt. De keuze blijft bewaard.
 
+Tot 760 px is het paneel een lade onderaan, over de volle breedte. Ze opent met "Toon opties" en sluit met "Verberg" of een tik op de strook van de boom erboven.
+
 "Zoom in op deze tak" vult het scherm met één persoon en al zijn voorouders, de rest vervaagt. Verder zijn er het wiel, knijpen, slepen en het kaartje rechtsonder.
 
 De breedte en de hoogte zoomen apart, want de boom is veel hoger dan breed. De kolommen worden smaller na twintig generaties: daar staat enkel nog de adel.
@@ -90,6 +92,8 @@ Elke cirkel is een geboorteplaats, of de plaats van overlijden als de geboortepl
 ## Half venster
 
 Boven 620 px blijft het menu bovenaan, ook in een half venster op een pc. Tot 620 px is het een gsm en staan de vijf weergaven onderaan. De andere grenzen zijn 1180, 900 en 760 px.
+
+Wat over de pagina ligt (het paneel, het kaartje van een persoon, zoeken, mailen) is nooit hoger dan wat er vrij is tussen de balken. Past het niet, dan schuift de inhoud en blijft de knop om te sluiten in beeld. Reken daarvoor in `dvh` of in procenten van het vak, niet in `vh`: op een iPhone telt `vh` de balken van de browser mee. `klik.js gsm` kijkt dit na, ook met de gsm dwars, en of de menubalk past met de knop Terug erbij.
 
 ## Afgewezen
 
