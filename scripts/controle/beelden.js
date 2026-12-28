@@ -15,7 +15,8 @@ const donker = opties.includes('donker'), vol = opties.includes('vol');
     p.on('console', m => { if (m.type() == 'error') { fout++; console.log(r, 'FOUT', m.text()); } });
     await p.goto('http://localhost:4399/#' + r);
     await p.waitForTimeout(r == '/' ? 2300 : 1200);
-    const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    // niet met innerWidth: op een gsm groeit die mee met wat te breed is
+    const over = await p.evaluate(() => document.documentElement.scrollWidth) - p.viewportSize().width;
     if (over > 0) { fout++; console.log(r, 'loopt', over, 'px over'); }
     await p.screenshot({ path: `${uit}/${wie.replace(/ /g, '')}${donker ? '-donker' : ''}${r.replace(/\//g, '_')}.png`, fullPage: vol });
     await p.close();

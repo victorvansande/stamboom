@@ -208,7 +208,7 @@ path.as{stroke:var(--lijn);stroke-width:1}text.as{stroke:none;fill:var(--dim);fo
 .simpel{max-width:1280px;margin:auto;padding:24px var(--marge) 36px;display:grid;grid-template-columns:1.15fr 1fr;gap:24px}
 .s-kern{background:var(--vlak);border-radius:var(--r-l);padding:36px 40px;transition:background-color .9s var(--ease-kleur)}
 .s-kern h1{font-size:calc(clamp(3rem,5.6vw,4.8rem)*var(--sz));color:var(--tak);margin-bottom:20px}.s-kern p{margin-bottom:.5em;max-width:30em;text-wrap:pretty}
-.op{animation:s-op .5s var(--ease) both}.neer{animation:s-neer .5s var(--ease) both}@keyframes s-op{from{opacity:0;translate:28px 0}}@keyframes s-neer{from{opacity:0;translate:-28px 0}}
+.op{animation:s-op .5s var(--ease) both}.neer{animation:s-neer .5s var(--ease) both}@keyframes s-op{from{opacity:0;translate:min(28px,var(--marge)) 0}}@keyframes s-neer{from{opacity:0;translate:-28px 0}}
 .s-doe{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.p-simpel .knop{min-height:56px;padding:0 20px;font-size:calc(1.15rem*var(--sz));white-space:normal}.p-simpel .knop svg{width:24px;height:24px}
 .s-rechts{display:flex;flex-direction:column;gap:24px;min-width:0}.s-boom{flex:1;display:flex;flex-direction:column}.s-tak{display:block;width:100%;height:40px;stroke:var(--tak);stroke-width:4;flex:none}.s-ouders{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .s-boom.geen{background:var(--vlak);border-radius:var(--r-l);padding:28px;justify-content:center}.s-boom.geen p{margin-bottom:20px}
@@ -258,7 +258,7 @@ dialog{width:min(640px,calc(100vw - 32px));max-height:min(720px,84vh);margin:9vh
  .p-simpel{font-size:calc(1.25rem*var(--sz))}.simpel{padding:12px var(--marge) 24px;gap:16px}.s-kern{padding:24px 20px}.s-kern h1{font-size:calc(clamp(2.75rem,13vw,3.8rem)*var(--sz));margin-bottom:16px}.s-doe{margin-top:20px;gap:8px}.s-doe .knop{flex:1 1 auto;padding:0 12px}.s-rechts{gap:16px}.s-ouders{gap:12px}.s-ouder{min-height:168px;padding:16px}.s-ouder b{font-size:calc(1.6rem*var(--sz))}.s-kaart{height:160px}
  #melding{bottom:calc(76px + env(safe-area-inset-bottom))}#zoek form{padding:12px}.zoekvoet{flex-direction:column;gap:8px}}
 @media(max-width:400px){.kop .klein{padding:0 8px}.merk{font-size:1.06rem}.kop{gap:4px}}
-@media(max-width:360px){.s-ouders{grid-template-columns:1fr}.s-tak{display:none}}
+@media(max-width:360px){.tel th{white-space:normal}.tel :is(th,td){padding-right:12px}.s-ouders{grid-template-columns:1fr}.s-tak{display:none}}
 @media(max-height:620px) and (min-width:761px){.opening{min-height:480px}.filters .tak-lijst{display:grid;grid-template-columns:1fr 1fr}}
 
 /* ---------- Minder beweging, hoog contrast, afdrukken ---------- */

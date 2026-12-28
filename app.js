@@ -1,8 +1,14 @@
 // Adressen, zoeken, licht en donker, afdrukken, meenemen. De weergaven staan in veld.js, boom.js en paginas.js.
 let vorig='',vorigI=0;
-// Terug brengt je naar waar je was: dezelfde plaats op de pagina, dezelfde filter en dezelfde open rijen in een lijst
+// Terug, Vooruit en herladen brengen je naar waar je was: dezelfde plaats, dezelfde filter en dezelfde open rijen in een lijst
 history.scrollRestoration='manual';
-document.addEventListener('click',()=>history.replaceState({y:scrollY,f:$('.p-namen input')?.value,s:$('.p-namen select')?.value,o:$('.p-namen [data-o][aria-pressed=true]')?.dataset.o,open:$$('.lijst details[open]>summary b').map(b=>b.textContent)},''),true);
+let getoond,wacht;
+const bewaarPlek=()=>{clearTimeout(wacht);
+  // na Terug staat het nieuwe adres er al voor de pagina getekend is: dan is wat er staat nog van de vorige
+  if(location.hash==getoond)history.replaceState({y:scrollY,f:$('.p-namen input')?.value,s:$('.p-namen select')?.value,o:$('.p-namen [data-o][aria-pressed=true]')?.dataset.o,open:$$('.lijst details[open]>summary b').map(b=>b.textContent)},'')};
+const straks=()=>{clearTimeout(wacht);wacht=setTimeout(bewaarPlek,200)};
+for(const t of ['click','pagehide'])addEventListener(t,bewaarPlek,true);
+for(const t of ['scroll','input','change','toggle'])addEventListener(t,straks,{capture:true,passive:true});
 const adres=()=>{try{return decodeURIComponent(location.hash).split('/')}catch{return []}};
 // de grond neemt de kleur van de tak aan waar je zit
 const kleurGrond=i=>{const b=document.body;i<0?delete b.dataset.tak:b.dataset.tak=N[i][TK];requestAnimationFrame(zetThema)};
@@ -19,7 +25,9 @@ function toon(){
   if(w=='boom'||w=='simpel'||(w=='heel'&&id))vorigI=i;
   $$('[data-w]:not(body)').forEach(a=>{const q=a.dataset.w;a.href='#/'+q+(q=='boom'||q=='simpel'?'/'+N[vorigI][ID]:'');q==w?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   const ev=$('.eenvoudig');ev.textContent=w=='simpel'?(innerWidth<=760?'Volledig':'Volledige versie'):'Eenvoudig';if(w=='simpel')ev.href='#/boom/'+N[vorigI][ID];
-  if(!zelfde||w!='boom'){scrollTo(0,history.state?.y||0);if(!zelfde&&!stil())main.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})}else if(innerWidth<=900)scrollTo({top:0,behavior:stil()?'auto':'smooth'});
+  const y=history.state?.y;getoond=location.hash;
+  if(y!=null||!zelfde||w!='boom')scrollTo(0,y||0);else if(innerWidth<=900)scrollTo({top:0,behavior:stil()?'auto':'smooth'});
+  if(!zelfde&&!stil())main.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});
   glijd(main);lijntje();
   // de link waarop je klikte, is weg: zet wie met het toetsenbord of een schermlezer werkt bij de nieuwe inhoud
   if(vorig&&document.activeElement==document.body)main.focus({preventScroll:true});

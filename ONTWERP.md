@@ -20,7 +20,7 @@ Niets beweegt uit zichzelf, behalve de opening van een seconde op de startpagina
 
 Een schakelaar met twee standen wisselt waar je ook klikt. Een keuze uit drie of meer niet.
 
-De knop Terug brengt je naar waar je was: dezelfde plaats op de pagina, dezelfde filter en dezelfde open rijen. In "Alles" blijven de keuzes staan. Een nieuwe lijst of filter doet daaraan mee (zie bovenaan `app.js`).
+De knop Terug en herladen brengen je naar waar je was: dezelfde plaats op de pagina, dezelfde filter en dezelfde open rijen. In "Alles" blijven de keuzes staan. Een nieuwe lijst of filter doet daaraan mee (zie bovenaan `app.js`).
 
 Na een klik staat de focus in de nieuwe inhoud. Op de kaart zijn de cirkels er enkel voor de muis: de lijst ernaast doet hetzelfde voor het toetsenbord en de schermlezer.
 

@@ -84,6 +84,11 @@ async function alles(b) {
   ok('van de lijst naar de boom', adres().startsWith('/boom/'));
   await p.goBack(); await wacht(400);
   ok('Terug: zelfde filter, volgorde, open rij en plaats', await p.evaluate(([n, y]) => $('.werk input').value == 'van' && $('[data-o="1"]').ariaPressed == 'true' && $('.lijst details[open] b')?.textContent == n && Math.abs(scrollY - y) < 5, [naam, y]), naam);
+  await p.fill('.werk input', 'de'); await wacht(300); await p.evaluate(() => scrollTo(0, 900)); await wacht(400);
+  await p.reload(); await wacht(400);
+  ok('herladen: zelfde filter en plaats, ook zonder te klikken', await p.evaluate(() => $('.werk input').value == 'de' && Math.abs(scrollY - 900) < 5));
+  await p.goBack(); await wacht(400); await p.goForward(); await wacht(400);
+  ok('Terug en Vooruit van de browser: idem', await p.evaluate(() => $('.werk input').value == 'de' && Math.abs(scrollY - 900) < 5));
   await naar('#/namen/zoek'); await p.selectOption('.werk select', 'mogelijk'); await wacht(200);
   ok('werklijst Waarschijnlijk', /waarschijnlijk/.test(await p.textContent('.in')));
   await klaar('alles, kaart en namen');
@@ -106,12 +111,24 @@ async function meenemen(b) {
   await klaar('meenemen');
 }
 
+async function gsm(b) {
+  const { p, naar, adres, klaar, wacht } = await open(b, devices['iPhone 13']);
+  await naar('#/boom/1');
+  await p.evaluate(() => scrollTo(0, 500)); await wacht(300);
+  const y = await p.evaluate(() => scrollY);
+  await p.evaluate(() => $('.kn[href$="/2"]').click()); await wacht(900);
+  ok('gsm: een andere persoon begint bovenaan', adres() == '/boom/2' && await p.evaluate(() => scrollY < 5));
+  await p.goBack(); await wacht(900);
+  ok('gsm: Terug in de boom brengt je naar waar je was', adres() == '/boom/1' && Math.abs(await p.evaluate(() => scrollY) - y) < 5, y);
+  await klaar('gsm');
+}
+
 async function eenvoudig(b) {
   const { p, naar, adres, klaar, wacht } = await open(b, devices['iPhone 13']);
   await naar('#/simpel/1');
   const maat = () => p.evaluate(() => getComputedStyle($('.s-kern p')).fontSize), voor = await maat();
   await p.tap('[data-letter=".15"]'); await p.tap('[data-letter=".15"]');
-  ok('grotere letters zonder overloop', voor != await maat() && await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  ok('grotere letters zonder overloop', voor != await maat() && await p.evaluate(() => document.documentElement.scrollWidth) <= p.viewportSize().width);
   await p.tap('[data-verder]'); await wacht(5200);
   ok('Vertel verder gaat naar de vader', adres() == '/simpel/2', adres());
   await p.tap('[data-verder]'); const hier = p.url(); await wacht(8000);
@@ -121,7 +138,7 @@ async function eenvoudig(b) {
 
 (async () => {
   const b = await chromium.launch();
-  await Promise.all([boom, alles, meenemen, eenvoudig].map(t => t(b).catch(e => ok(t.name + ' is gestopt', false, e.message.slice(0, 300)))));
+  await Promise.all([boom, alles, meenemen, gsm, eenvoudig].map(t => t(b).catch(e => ok(t.name + ' is gestopt', false, e.message.slice(0, 300)))));
   await b.close();
   console.log(uit.join('\n'));
   process.exit(fouten ? 1 : 0);
