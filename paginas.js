@@ -52,11 +52,11 @@ function heelPagina(id){
   // het kaartje van wie je koos. Sta je al in zijn tak, dan gaat de knop één vertakking terug: naar de tak van zijn kind
   const kaartje=i=>{kr.hidden=i<0;if(i<0)return;const l=leeftijd(i),k=N[i][K],in_=V1.focus==i;kr.style.setProperty('--tak',kleur(i));
     kr.innerHTML=`<button class="ico" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="band">${esc(relatie(i))}</p><h2>${esc(naam(i))}</h2><p>${[N[i][GB]&&'geboren '+esc(datum(N[i][GB]))+(N[i][GP]?' in '+esc(N[i][GP]):''),N[i][OV]&&'overleden '+esc(datum(N[i][OV])),l&&(l[1]?'':'ongeveer ')+l[0]+' jaar'].filter(Boolean).join(', ')||'Geen data bekend'}</p><p class="kln">${zekerheid(i)[1]}</p><p class="kaart-doe">${in_&&k>0?`<button class="knop" data-inzoom="${k}">${links_}Naar de tak van ${esc(voorNaam(k))}</button>`:in_||!i?`<button class="knop" data-z="0">${links_}Hele boom</button>`:`<button class="knop" data-inzoom="${i}">Zoom in op deze tak</button>`}<a class="knop" href="#/boom/${N[i][ID]}">Open in de boom ${pijl}</a></p>`};
-  const kies=(i,vl)=>{V1.kies(i,vl);kaartje(i)}, inTak=i=>{V1.tak(i);V1.kies(V1.focus);kaartje(V1.focus)};
-  V1=veld($('canvas'),{kies:(i,vl)=>{if(i!=V1.stand.v)stap();kies(i,vl)},stap,onder:()=>innerWidth<=760?150:70,rechts:()=>innerWidth<=760?null:$('.zoomers').getBoundingClientRect().left-$('.doek').getBoundingClientRect().left});V1.mini($('.mini'));V1.zet(was);heelStand=V1.s;
+  const kies=i=>{V1.kies(i);kaartje(i)}, inTak=i=>{V1.tak(i);V1.kies(V1.focus);kaartje(V1.focus)};
+  V1=veld($('canvas'),{kies:i=>{if(i!=V1.stand.v)stap();kies(i)},stap,onder:()=>innerWidth<=760?150:70,rechts:()=>innerWidth<=760?null:$('.zoomers').getBoundingClientRect().left-$('.doek').getBoundingClientRect().left});V1.mini($('.mini'));V1.zet(was);heelStand=V1.s;
   const v=V1,herstel=(q,ms)=>{q??={z:0,f:-1,v:-1};v.herstel(q,ms);kaartje(q.v)},oud=history.state?.stand,i=id!=null?IX.get(id):null;
   hier={get stand(){return v.stand},herstel};
-  if(oud)herstel(oud,0);else if(i!=null)setTimeout(()=>V1==v&&kies(i,true),250);
+  if(oud)herstel(oud,0);else if(i!=null)kies(i);
   // het paneel inklappen: de boom krijgt het hele scherm, en iedereen glijdt naar zijn nieuwe plaats
   $('.filters summary').onclick=e=>{if(innerWidth<=760)return;e.preventDefault();const f=$('.filters'),na=V1.maat(true);f.open=!f.open;bewaar('paneel',f.open?1:0);na()};
   $('.filters .wissel').onclick=()=>{const t=!V1.s.tijd;$$('[data-h]').forEach(q=>q.setAttribute('aria-pressed',(q.dataset.h=='tijd')==t));glijd(main);V1.zet({tijd:t})};

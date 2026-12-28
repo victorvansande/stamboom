@@ -80,7 +80,7 @@ addEventListener('keydown',e=>{if(e.key=='/'&&!dl.open&&!ml.open&&!document.acti
 
 /* ---------- De stamboom doormailen ---------- */
 const ml=$('#mail'),site=location.origin+location.pathname;
-{const kop=encodeURIComponent('De stamboom van de familie Caerels'),brief_=encodeURIComponent(`Dag,\n\nOp deze pagina kan je de stamboom van de familie Caerels bekijken:\n${site}\n\nKlik op de link om hem te openen.\n\nGroeten`);
+{const kop=encodeURIComponent('De stamboom van de familie Caerels'),brief_=encodeURIComponent(`Dag,\n\nOp deze pagina kan je de stamboom van de familie Caerels bekijken:\n${site}\n\nKlik op de link om hem te openen.\n\nGroeten`).replace(/%0A/g,'%0D%0A');
   $('[data-mail-app]').href=`mailto:?subject=${kop}&body=${brief_}`;$('[data-mail-web]').href=`https://outlook.live.com/mail/0/deeplink/compose?subject=${kop}&body=${brief_}`}
 const mailOpen=()=>{$('[role=status]',ml).textContent='';ml.showModal()};
 ml.addEventListener('click',e=>{if(e.target==ml)ml.close()});

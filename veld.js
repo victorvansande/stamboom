@@ -68,7 +68,6 @@ function veld(c,o={}){
   const klem=()=>{z.k=perk(z.k);z.ky=perk(z.ky);z.x=Math.min(W*.3,Math.max(W*.7-W*z.k,z.x));z.y=Math.min(H*.4,Math.max(H*.6-H*z.ky,z.y));if(z.k==1)z.x=0;if(z.ky==1)z.y=0;if(zk()<1.15)weg_van()};
   const zoom=(f,mx=W/2,my=H/2)=>{const k=perk(z.k*f),ky=perk(z.ky*f);z={k,ky,x:mx-(mx-z.x)*k/z.k,y:my-(my-z.y)*ky/z.ky};klem();nu()};
   function vlieg(t,ms=650){if(stil()||!ms){z={...t};klem();nu();return}const a={...z},t0=performance.now();cancelAnimationFrame(doel);const f=n=>{const u=Math.min(1,(n-t0)/ms),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;for(const [k,v] of [['k','x'],['ky','y']]){z[k]=a[k]*(t[k]/a[k])**e;const q=t[k]==a[k]?e:(z[k]-a[k])/(t[k]-a[k]);z[v]=a[v]+(t[v]-a[v])*q}VX?go():teken();if(u<1)doel=requestAnimationFrame(f)};doel=requestAnimationFrame(f)}
-  const naar=(i,k=Math.max(z.k,9),ky=Math.max(z.ky,13))=>vlieg({k,ky,x:W*.42-PX[i]*k,y:H*.45-PY[i]*ky});
   // vult het scherm met één tak: wie je kiest en al zijn voorouders
   function naarTak(i,ms=900){if(!ouders(i).length&&i)i=N[i][K];focusWie=i;const r=[i,...voorouders(i)].sort((a,b)=>N[a][G]-N[b][G]);focus=new Set(r);const xs=r.map(q=>PX[q]),ys=r.map(q=>PY[q]),a=Math.min(...xs),b=Math.max(...xs),c_=Math.min(...ys),d=Math.max(...ys),
     br=W>900?W-360:W,ho=W>900?H-60:H*.6,k=Math.min(24,perk(br*.74/Math.max(b-a,1))),ky=Math.min(40,perk(ho*.86/Math.max(d-c_,1)));vlieg({k,ky,x:br*.46-(a+b)/2*k,y:ho/2+(W>900?30:10)-(c_+d)/2*ky},ms)}
@@ -290,7 +289,7 @@ function veld(c,o={}){
   kleuren();maat();
   if(start&&!stil()){groei=0;const t0=performance.now(),f=n=>{groei=Math.min(1,(n-t0)/950);groei=1-Math.pow(1-groei,2.2);if(n-t0>=950)groei=1;if(!c.isConnected)return;teken();if(groei<1)requestAnimationFrame(f)};requestAnimationFrame(f)}else nu();
   document.fonts.ready.then(()=>{BR.clear();nu()});
-  return {s,glas,zk,get uit(){return {op,open,hov,lens:A,rust:!lus,X:VX,Y:VY,E}},zet(q){const l='tijd' in q&&q.tijd!=s.tijd;Object.assign(s,q);if('loep' in q||l)plat();if(l){z={...HEEL};weg_van();leg()}if('tak' in q)weg_van();if(s.loep!='glas')glasWeg();nu()},kies(i,vl){vastP=i;hov=-1;if(i>=0&&focus&&!focus.has(i))weg_van();if(i>=0&&vl)naar(i);nu()},zoom,alles(){weg_van();vlieg({...HEEL})},tak:naarTak,get focus(){return focusWie},
+  return {s,glas,zk,get uit(){return {op,open,hov,lens:A,rust:!lus,X:VX,Y:VY,E}},zet(q){const l='tijd' in q&&q.tijd!=s.tijd;Object.assign(s,q);if('loep' in q||l)plat();if(l){z={...HEEL};weg_van();leg()}if('tak' in q)weg_van();if(s.loep!='glas')glasWeg();nu()},kies(i){vastP=i;hov=-1;if(i>=0&&focus&&!focus.has(i))weg_van();nu()},zoom,alles(){weg_van();vlieg({...HEEL})},tak:naarTak,get focus(){return focusWie},
    maat(glij){const oud=glij&&!stil()&&zk()<2&&!VX?[c.getBoundingClientRect().left,N.map((_,i)=>[sx(PX[i]),sy(PY[i])])]:0;if(oud)return ()=>{maat();klem();const d=oud[0]-c.getBoundingClientRect().left;VX=Float32Array.from(oud[1],q=>q[0]+d);VY=Float32Array.from(oud[1],q=>q[1]);E=new Float32Array(V);teken();go()};plat();maat();klem();nu();return ()=>{plat();maat();klem();nu()}},
    // waar je staat: hoe ver ingezoomd, op welke tak en bij wie. Zo kan Terug je daar opnieuw zetten
    get stand(){return {z:z.k==1&&z.ky==1?0:[z.k,z.ky,z.x/W,z.y/H].map(v=>+v.toFixed(3)),t:s.tijd?1:0,f:focusWie,v:vastP}},
