@@ -1,0 +1,78 @@
+// Stamboom Caerels: de velden van personen.js en hulpjes die elke weergave gebruikt.
+const [ID,V,NM,GB,GP,OV,OP,J,D,F,M,Z,TK,S,G,K,Y,SRC,NOTA,RUW]=Array(20).keys(), ADEL=8;
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)], main=$('#main');
+const esc=s=>String(s??'').replace(/'/g,'’').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const bewaar=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}, lees=(k,a)=>{try{return localStorage.getItem(k)??a}catch{return a}};
+const stil=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IX=new Map(N.map((p,i)=>[String(p[ID]),i]));
+const KIN=N.map(()=>[]); N.forEach((p,i)=>p[K]>=0&&KIN[p[K]].push(i));
+const FAM=N.map((p,i)=>i).filter(i=>N[i][TK]!=ADEL);
+// alle kinderen die in de boom staan, en langs hoeveel wegen iemand bij Roger uitkomt (kwartierverlies)
+const KI=N.map(()=>[]); N.forEach((p,i)=>[p[F],p[M]].forEach(o=>o>=0&&KI[o].push(i)));
+const WEG=N.map(()=>0); const wegen=i=>WEG[i]||=i?KI[i].reduce((s,k)=>s+wegen(k),0):1;
+const TAKKEN=[16,17,18,19,20,21,22,23].map(n=>IX.get(String(n)));
+const kleur=i=>'var(--t'+(N[i][TK]<0?'x':N[i][TK])+')';
+
+// namen uit de adel staan als één tekst in Rogers bestand, met hier en daar een los teken achteraan
+const naam=i=>{const p=N[i];if(p[TK]!=ADEL)return (p[V]+' '+p[NM]).trim();const s=p[NM].replace(/\s*[-^]+\s*([vm]|en)?\s*$/i,'').trim();return s[0].toUpperCase()+s.slice(1)};
+const kortNaam=i=>N[i][TK]==ADEL?naam(i):(N[i][V].split(' ')[0]+' '+N[i][NM]).trim();
+const jaar=s=>(String(s).match(/\d{3,4}(?!.*\d{3,4})/)||[''])[0];
+const MND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const vast=s=>/^\d\d-\d\d-\d{4}$/.test(s);
+const datum=s=>{s=String(s);const m=s.match(/^(± )?(\d\d)-(\d\d)-(\d{4})$/);return m?(m[1]?'rond ':'')+ +m[2]+' '+MND[m[3]-1]+' '+m[4]:s.replace(/^± ?/,'rond ').replace(/^voor /,'vóór ')};
+const opDatum=s=>vast(s)?'op '+datum(s):/^\d{3,4}$/.test(s)?'in '+s:datum(s);
+const jaren=(i,pl)=>{const p=N[i],a=jaar(p[GB]),b=jaar(p[OV]),r=(p[GB].startsWith('±')?'± ':'')+a,e=(p[OV].startsWith('±')?'± ':'')+b;return (a&&b?r+' - '+e:a?'° '+r:b?'† '+e:'')+(pl&&p[GP]?', '+p[GP].split(' of ')[0]:'')};
+const ouders=i=>[N[i][F],N[i][M]].filter(x=>x>=0);
+const pad=i=>{const r=[];for(;i>=0;i=N[i][K])r.push(i);return r};
+const voorouders=i=>{const s=new Set,r=[i];while(r.length)for(const p of ouders(r.pop()))if(!s.has(p)){s.add(p);r.push(p)}return s};
+const AANTAL=(()=>{const c=[];return i=>c[i]??=voorouders(i).size})();
+const vrouw=i=>N[i][S]=='m', hij=i=>vrouw(i)?'zij':'hij', Hij=i=>vrouw(i)?'Zij':'Hij', zijn=i=>vrouw(i)?'haar':'zijn';
+const n1=(n,e,m)=>n+' '+(n==1?e:m), dui=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.'), komma=(n,d=1)=>n.toFixed(d).replace('.',',');
+
+// Wie kijkt er? 0 = Roger zelf, 1 = kind, 2 = kleinkind, 3 = achterkleinkind: elke verwantschap schuift mee op
+let kijk=+lees('kijk',0);
+const KIJK=['Vanuit Roger','Ik ben een kind van Roger','Ik ben een kleinkind van Roger','Ik ben een achterkleinkind van Roger'];
+const band=i=>{const n=N[i][G]-1+kijk,w=vrouw(i)?'moeder':'vader',v=['zelf','','groot','overgroot','betovergroot'];return n<5?v[n]+(n?w:''):`voor${w}, ${n} generaties terug`};
+const relatie=i=>{const n=N[i][G]-1+kijk,b=band(i);if(!i)return kijk?'Jouw '+b:'Hier begint de stamboom';if(kijk)return 'Jouw '+b;return n<5?b[0].toUpperCase()+b.slice(1)+' van Roger':b[0].toUpperCase()+b.slice(1)};
+const kijkKeuze=()=>`<label class="kijk"><span class="vh">Verwantschap</span><select data-kijk>${KIJK.map((t,n)=>`<option value="${n}"${n==kijk?' selected':''}>${t}</option>`).join('')}</select></label>`;
+
+const partner=i=>{const k=N[i][K];if(k<0)return null;const [f,m]=[N[k][F],N[k][M]],p=f==i?m:f;return {p:p>=0?p:null,h:HUW[f+'+'+m]||null}};
+const leeftijd=i=>{const p=N[i];if(!p[D]||!p[GB])return null;const a=p[GB],b=p[OV];
+  if(vast(a)&&vast(b)){const [d,m,j]=a.split('-').map(Number),[e,n,k]=b.split('-').map(Number);return [k-j-(n<m||(n==m&&e<d)?1:0),1]}
+  const l=p[D]-p[J];return l>=0&&l<110?[l,0]:null};
+const eind=i=>{const p=N[i];return p[D]>p[J]&&p[D]<p[J]+110?p[D]:p[J]+60};
+
+// grote gebeurtenissen uit de streek, om een leven te plaatsen
+const TOEN=[[1302,'de Guldensporenslag bij Kortrijk'],[1384,'Vlaanderen dat bij Bourgondië kwam'],[1482,'de dood van Maria van Bourgondië, na een val van haar paard bij Wijnendale'],[1500,'de geboorte van keizer Karel in Gent'],[1566,'de Beeldenstorm'],[1585,'de val van Antwerpen'],[1604,'het einde van het beleg van Oostende'],[1648,'de Vrede van Münster'],[1709,'de Grote Winter van 1709'],[1713,'de Vrede van Utrecht, waarna onze streken Oostenrijks werden'],[1789,'de Franse Revolutie'],[1795,'de inlijving van onze streken bij Frankrijk'],[1798,'de Boerenkrijg'],[1815,'de slag bij Waterloo'],[1830,'de onafhankelijkheid van België'],[1838,'de eerste trein naar Brugge'],[1845,'de aardappelziekte en de hongerjaren in Vlaanderen'],[1914,'het begin van de Eerste Wereldoorlog'],[1940,'het begin van de Tweede Wereldoorlog']];
+const beleefde=i=>{const p=N[i];if(p[TK]==ADEL||!p[GB])return[];const e=p[D]||p[J]+45,ex=!/[±nv]/.test(p[GB][0]);return TOEN.filter(([j])=>j>=p[J]+1&&j<=e).map(([j,t])=>[j,t,j-p[J],ex])};
+
+const ZEKER={A:['In een akte','De ouders staan in een akte of register.'],B:['In een andere stamboom','De ouders staan ook in minstens één andere stamboom.'],C:['Waarschijnlijk','De ouders zijn waarschijnlijk, maar niet bewezen.'],D:['Enkel bij Roger','De ouders komen enkel uit het bestand van Roger.'],E:['Niet nagekeken','Adel en oudheid: enkel volgens het bestand van Roger, niet één voor één nagekeken.'],'-':['Einde van de tak','De ouders zijn nog niet gevonden.']};
+const zeker=i=>ouders(i).length?N[i][Z]:'-', onzeker=i=>'CDE'.includes(zeker(i));
+const bronnen=i=>N[i][SRC].filter(s=>BR[s]).map(s=>`<a href="${esc(BR[s][1])}" target="_blank" rel="noopener">${esc(BR[s][0])}</a>`);
+
+const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();
+const ga=h=>{location.hash=h};
+let mt;const meld=t=>{const m=$('#melding');m.textContent=t;m.classList.add('aan');clearTimeout(mt);mt=setTimeout(()=>m.classList.remove('aan'),2600)};
+const deel=async(t,h)=>{const url=location.origin+location.pathname+h;try{if(navigator.share&&matchMedia('(pointer: coarse)').matches)await navigator.share({title:t,url});else{await navigator.clipboard.writeText(url);meld('Link gekopieerd')}}catch{}};
+const tip=(h,x,y)=>{const t=$('#tip');if(!h){t.hidden=true;return}t.innerHTML=h;t.hidden=false;const r=t.getBoundingClientRect();t.style.translate=Math.max(8,Math.min(innerWidth-r.width-8,x+16))+'px '+(y+r.height+24>innerHeight?y-r.height-14:y+18)+'px'};
+const tipPersoon=i=>`<b>${esc(naam(i))}</b><span>${esc(jaren(i,1))}</span><span>${esc(relatie(i))}</span>`;
+
+// de boom als silhouet, met de weg naar één persoon erop. De vormen staan één keer in de pagina (<defs>).
+const SX=i=>4+(N[i][G]-1)/19*190, SY=i=>6+(({0:.5,1:.47,2:.6})[i]??N[i][Y])*88, tak1=(a,b)=>{const m=(SX(a)+SX(b))/2;return `M${SX(a).toFixed(1)} ${SY(a).toFixed(1)}C${m.toFixed(1)} ${SY(a).toFixed(1)} ${m.toFixed(1)} ${SY(b).toFixed(1)} ${SX(b).toFixed(1)} ${SY(b).toFixed(1)}`};
+{const p={};for(const i of FAM)if(i)p[N[i][TK]]=(p[N[i][TK]]||'')+tak1(N[i][K],i);
+ document.body.insertAdjacentHTML('afterbegin',`<svg class="defs" aria-hidden="true"><defs><g id="g-sil">${Object.entries(p).map(([t,d])=>`<path style="stroke:var(--t${t<0?'x':t})" d="${d}"/>`).join('')}</g><path id="g-be" d="${LAND.be}"/><g id="g-buur"><path d="${LAND.nl}"/><path d="${LAND.fr}"/></g></defs></svg>`)}
+const silhouet=i=>{const r=i==null?[]:pad(i).filter(q=>N[q][TK]!=ADEL);return `<svg class="sil" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use class="gewoon" href="#g-sil"/>${r.length?`<path class="weg" d="${r.slice(0,-1).map((q,n)=>tak1(r[n+1],q)).join('')}"/>`:''}</svg>`};
+const land=vb=>`viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use class="buur" href="#g-buur"/><use class="land" href="#g-be"/>`;
+// waar iemand geboren is (of stierf), op de kaart van de streek
+const plaats=i=>{const p=N[i],q=PL[p[GP]]||PL[p[OP]];return q&&{n:q[0],x:q[1],y:q[2],geb:!!PL[p[GP]]}};
+// steden om je te oriënteren, ook als er niemand uit de boom vandaan komt
+const STEDEN=[['Oostende',300,294],['Brugge',605,304],['Gent',1097,550],['Kortrijk',645,911],['Ieper',266,874]];
+const steden=(weg,rand)=>`<g class="steden">${STEDEN.filter(([n,x,y])=>!weg.some(q=>Math.abs(q[1]-x)<rand&&Math.abs(q[2]-y)<rand*.5)).map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="6"/><text x="${x+(x>900?-16:16)}" y="${y+10}" text-anchor="${x>900?'end':'start'}">${n}</text>`).join('')}</g>`;
+const lokaal=(q,vb,naast)=>`<svg ${land(vb)}${naast?steden([['',q.x,q.y]],170):''}<g class="lok"><circle cx="${q.x}" cy="${q.y}" r="17"/>${naast?`<text x="${q.x+(q.x>760?-30:30)}" y="${q.y+11}" text-anchor="${q.x>760?'end':'start'}">${q.n}</text>`:''}</g></svg>`;
+const km=(a,b)=>{const p=PL[a],q=PL[b];return p&&q?Math.hypot(p[1]-q[1],p[2]-q[2])*Math.cos(51.1*Math.PI/180)*.11132:null};
+
+// het gekozen vlak in een .wissel, en het lijntje onder het menu, glijden naar hun plaats
+const glijd=(e=document)=>$$('.wissel',e).forEach(w=>{const a=$('[aria-pressed=true],[aria-current]',w);if(!a)return;w.style.setProperty('--sx',a.offsetLeft+'px');w.style.setProperty('--sb',a.offsetWidth+'px');if(!w.classList.contains('klaar'))requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('klaar')))});
+const vulLijn=r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');
+// de laatst bekeken mensen, voor het zoekvenster
+const laatst=()=>lees('laatst','').split(',').filter(k=>IX.has(k)), onthoud=i=>bewaar('laatst',[String(N[i][ID]),...laatst().filter(k=>k!=N[i][ID])].slice(0,7).join(','));

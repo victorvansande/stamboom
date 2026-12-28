@@ -1,2 +1,2 @@
 # Jekyll sluit alles uit dat met deze naam begint: noem dus geen bestand van de site zo
-exclude: [opa/, gegevens/, scripts/, ontwerpen/, README.md]
+exclude: [opa/, gegevens/, scripts/, ontwerpen/, README.md, ONTWERP.md]

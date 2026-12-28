@@ -1,87 +1,80 @@
-// Stamboom Caerels. Eén rij per persoon in personen.js:
-const ID=0,V=1,NM=2,GB=3,GP=4,OV=5,OP=6,J=7,D=8,F=9,M=10,Z=11,AD=12,S=13,G=14,K=15,Y=16,SRC=17;
-const IX=new Map(N.map((p,i)=>[String(p[ID]),i])), $=s=>document.querySelector(s), main=$('#main');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let vorm='tafel'; try{vorm=localStorage.getItem('vorm')||vorm}catch{}
-const naam=p=>(p[V]+' '+p[NM]).trim(), jaar=s=>(String(s).match(/\d{3,4}(?!.*\d{3,4})/)||[''])[0];
-const ouders=i=>[N[i][F],N[i][M]].filter(x=>x>=0), smal=()=>innerWidth<=760;
-const kort=(p,pl)=>[p[GB]&&'° '+(jaar(p[GB])||p[GB])+(pl&&p[GP]?' '+p[GP].split(' of ')[0]:''),p[OV]&&'+ '+(jaar(p[OV])||p[OV])].filter(Boolean).join('  ');
-const rechteLijn=i=>{const n=N[i][ID];return typeof n=='number'&&(n&(n-1))==0};
-const klasse=z=>z=='A'||z=='B'?'':z=='E'?'a':'o';
-const aantal=i=>{const s=new Set,r=[i];while(r.length)for(const p of ouders(r.pop()))if(!s.has(p)){s.add(p);r.push(p)}return s.size};
-const T=(x,y,t,c,a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${t}</text>`;
-const link=(i,binnen)=>`<a href="#/stap/${N[i][ID]}" aria-label="${esc(naam(N[i])+' '+kort(N[i]))}">${binnen}</a>`;
-const label=(i,x,y,a,extra='')=>{const p=N[i],t=`${esc(p[V].split(' ')[0])} <tspan class="sc">${esc(p[NM])}</tspan>`;return link(i,T(x,y,t,'n halo',a)+T(x,y,t,'n',a)+T(x,y+16,esc(kort(p,!smal()))+extra,'d',a))};
+// Adressen, zoeken, licht en donker, afdrukken, meenemen. De weergaven staan in veld.js, boom.js en paginas.js.
+let vorig='',vorigI=0;
+// de grond neemt de kleur van de tak aan waar je zit
+const kleurGrond=i=>{const b=document.body;i<0?delete b.dataset.tak:b.dataset.tak=N[i][TK];requestAnimationFrame(zetThema)};
+const zetThema=()=>{const e=document.createElement('i');e.style.color='var(--bg)';document.body.append(e);$('meta[name=theme-color]').content=getComputedStyle(e).color;e.remove()};
+const lijntje=()=>{const a=$('.menu [aria-current]'),l=$('.lijntje');l.style.width=(a?a.offsetWidth-24:0)+'px';if(a)l.style.transform=`translateX(${a.offsetLeft+12}px)`};
+function toon(){
+  let [,w='start',id]=decodeURIComponent(location.hash).split('/');if(!w)w='start';if(w=='stap')w='boom';if(w=='uitleg')w='verhalen';
+  const i=IX.get(id)??(w=='boom'||w=='simpel'?0:vorigI),zelfde=vorig==w;
+  if('speechSynthesis' in window)speechSynthesis.cancel();tip();kleurGrond(w=='boom'||w=='simpel'?i:-1);clearInterval(kaartT);kaartT=0;
+  if(!(w=='boom'&&zelfde)){main.onclick=main.onkeydown=null;V1=null;if(w!='boom')podium=null}
+  document.body.dataset.w=w;
+  if(w!='simpel'&&vertel)stopVertel();if(w=='heel')heelPagina(id);else if(w=='kaart')kaartPagina(id);else if(w=='verhalen')verhalenPagina();else if(w=='namen')namenPagina(id);
+  else if(w=='simpel')simpelPagina(i,zelfde&&N[i][G]<N[vorigI][G]?'terug':'');else if(w=='boom')boom(i);else{w='start';startPagina()}
+  if(w=='boom'||w=='simpel'||(w=='heel'&&id))vorigI=i;
+  $$('[data-w]:not(body)').forEach(a=>{const q=a.dataset.w;a.href='#/'+q+(q=='boom'||q=='simpel'?'/'+N[vorigI][ID]:'');q==w?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  const ev=$('.eenvoudig');ev.textContent=w=='simpel'?(innerWidth<=760?'Volledig':'Volledige versie'):'Eenvoudig';if(w=='simpel')ev.href='#/boom/'+N[vorigI][ID];
+  if(!zelfde||w!='boom'){scrollTo(0,0);if(!zelfde&&!stil())main.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'})}else if(innerWidth<=900)scrollTo({top:0,behavior:stil()?'auto':'smooth'});
+  glijd(main);lijntje();
+  document.title=(w=='boom'||w=='simpel'?naam(i)+', ':w=='heel'?'De hele boom, ':w=='kaart'?'Kaart, ':w=='verhalen'?'Verhalen, ':w=='namen'?'Namen, ':'')+'Stamboom Caerels';vorig=w}
 
-// welke mensen in beeld: zoveel generaties als er plaats is
-function stuk(i,maxD,maxB){let d=maxD;const blad=(p,k)=>{const o=k?ouders(p):[];return o.length?o.reduce((s,q)=>s+blad(q,k-1),0):1};while(d>1&&blad(i,d)>maxB)d--;return d}
-function tafel(i){
-  const w=main.clientWidth,sm=smal(),d=stuk(i,sm?3:Math.max(2,Math.min(5,Math.floor(w/205)-1)),sm?8:18),x0=sm?18:28,st=sm?38:(w-x0-50)/(d+1),h=sm?56:40;
-  let t=0,L='',B='';
-  const f=(p,k)=>{const o=k<d?ouders(p):[],P=N[p];let y;
-    if(!o.length){y=t++*h}
-    else if(sm){const a=f(o[0],k+1);y=t++*h;const b=o[1]!=null?f(o[1],k+1):null;for(const [q,yy] of [[o[0],a],[o[1],b]])if(yy!=null){const x=x0+k*st;L+=`<path class="${rechteLijn(q)?'r':klasse(P[Z])}" d="M${x+14} ${yy<y?y-20:y+22}V${yy-5}H${x+st-6}"/>`}}
-    else{const ys=o.map(q=>f(q,k+1));y=(ys[0]+ys.at(-1))/2;const x=x0+k*st,X=x+st-14;o.forEach((q,n)=>L+=`<path class="${rechteLijn(q)?'r':klasse(P[Z])}" d="M${x} ${y-5}H${X}V${ys[n]-5}H${X+9}"/>`)}
-    const rest=k==d&&aantal(p);B+=label(p,x0+k*st,y,'start',rest?`<tspan dx="8" fill="#7a1f1f">nog ${rest}</tspan>`:'');return y};
-  f(i,0);main.innerHTML=info(i)+`<svg width="${w}" height="${t*h+50}"><g transform="translate(0 34)">${L}${B}</g></svg>`}
-function tijd(i){
-  const w=main.clientWidth,sm=smal(),d=stuk(i,sm?3:4,16),h=sm?46:27,rij=[];
-  const f=(p,k)=>{const o=k<d?ouders(p):[];if(o[0]!=null)f(o[0],k+1);rij.push([p,o]);if(o[1]!=null)f(o[1],k+1)};f(i,0);
-  const eind=p=>p[D]>p[J]&&p[D]<p[J]+105?p[D]:p[J]+60,a=Math.min(...rij.map(r=>N[r[0]][J]))-5,b=Math.max(...rij.map(r=>eind(N[r[0]]))),l=sm?16:28,X=j=>l+(j-a)/(b-a)*(w-2*l),yy=new Map(rij.map((r,n)=>[r[0],70+n*h]));
-  let L='',B='';const stap=[10,20,50,100,200].find(s=>(b-a)/s<(sm?6:14))||500;
-  for(let j=Math.ceil(a/stap)*stap;j<=b;j+=stap)L+=`<path class="k" d="M${X(j)} 32V${70+rij.length*h}"/>`+T(X(j),22,j,'d','middle');
-  for(const [p,o] of rij){const P=N[p],y=yy.get(p),x=X(P[J]),onb=!P[GB]||!P[OV];
-    if(o.length){const q=o.map(n=>yy.get(n));L+=`<path class="t ${klasse(P[Z])}" d="M${x} ${Math.min(...q,y)}V${Math.max(...q,y)}"/>`}
-    L+=`<path d="M${x} ${y}H${X(eind(P))}" style="stroke-width:3;${onb?'stroke-dasharray:4 3;':''}stroke:${rechteLijn(p)?'#7a1f1f':P[AD]?'#8d7440':'#191714'}"/>`;
-    const re=x>w*.62,t=`${esc(naam(P))} <tspan class="d" dx="4">${esc([jaar(P[GB]),jaar(P[OV])].filter(Boolean).join(' - '))}</tspan>`,tx=re?w-l:x+2;B+=link(p,T(tx,y-6,t,'n halo dun',re?'end':'start')+T(tx,y-6,t,'n',re?'end':'start'))}
-  main.innerHTML=info(i)+`<svg width="${w}" height="${90+rij.length*h}">${L}${B}</svg>`}
-const ZIN={A:'Zijn of haar ouders staan in een akte of register.',B:'Zijn of haar ouders staan ook in een andere stamboom.',C:'Wie de ouders zijn, is waarschijnlijk maar niet zeker.',D:'De ouders komen enkel uit het bestand van Roger.',E:'Adel: niet nagekeken, enkel volgens het bestand van Roger.','-':'De ouders zijn niet bekend.'};
-function info(i){const p=N[i],k=p[K],o=ouders(i),wie=p[S]=='m'?'Haar':'Zijn';
-  const z=!o.length?'-':p[Z],br=p[SRC].filter(s=>BR[s]).map(s=>`<a href="${esc(BR[s][1]||'#')}" rel="noopener">${esc(BR[s][0])}</a>`).join(', ');
-  return `<p class="info">${k>=0?`<a href="#/stap/${N[k][ID]}">Terug naar ${esc(naam(N[k]))}</a><br>`:''}<b>${esc(naam(p))}</b>${p[GB]?`, geboren of gedoopt ${esc(p[GB])}${p[GP]?' in '+esc(p[GP]):''}`:''}${p[OV]?`, overleden ${esc(p[OV])}${p[OP]?' in '+esc(p[OP]):''}`:''}. ${i?ZIN[z].replace('Zijn of haar',wie):''} ${br?'Bron: '+br+'.':''}</p>`}
+// klikken die op meer dan één pagina voorkomen
+document.addEventListener('click',e=>{
+  // een schakelaar met twee standen wisselt waar je ook klikt
+  if(e.target.closest('.wissel')?.matches('.werk [aria-label=Vorm]')){vorm=vorm=='tafel'?'tijd':'tafel';bewaar('vorm',vorm);boom(podium.i);return}
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.d){diep=podium.d+ +d.d;bewaar('diep',diep);boom(podium.i)}
+  else if(d.deel){deel(document.title,d.deel)}
+  else if('druk' in d)print();
+  else if(d.vraag)vraag(+d.vraag);
+  else if(d.letter){letter=Math.max(.85,Math.min(1.45,+(letter+ +d.letter).toFixed(2)));bewaar('letter',letter);zetLetter()}
+  else if(d.dag){dagOf+= +d.dag;toonDag()}
+  else if(d.kiesKijk){kijk=+d.kiesKijk;bewaar('kijk',kijk);vb();toonDag()}
+  else if(d.mee)meenemen(d.mee)});
+document.addEventListener('change',e=>{if(e.target.matches('[data-kijk]')){kijk=+e.target.value;bewaar('kijk',kijk);boom(podium.i)}});
 
-// de hele boom op een canvas: slepen, scrollen of knijpen om te zoomen
-const TAK=[16,17,18,19,20,21,22,23].map(n=>IX.get(String(n))),BEK=[['Charlemagne',742,'Karel de Grote, 742'],['Clovis',466,'Clovis, 466'],['Boudewijn V van',1010,'Boudewijn V van Vlaanderen, 1010']].map(([n,j,t])=>[N.findIndex(p=>p[AD]&&p[NM].startsWith(n)&&p[J]==j),t]);
-const EX=new Map([[0,'Roger Caerels'],...TAK.map(i=>[i,N[i][NM]]),...BEK,[IX.get('759'),'Joanna van Haveskercke']]);
-let zicht={k:1,x:0,y:0};
-function heel(){
-  main.innerHTML=`<canvas role="img" aria-label="De hele stamboom met ${N.length} mensen. Gebruik Zoeken om een naam te vinden."></canvas><p class="leg">Zwart: akte of andere stamboom. Grijs: enkel Roger. Oker: adel, niet nagekeken. Zoom in om de namen te zien.</p><div class="zoom"><button aria-label="Uitzoomen">−</button><button>Alles</button><button aria-label="Inzoomen">+</button></div>`;
-  const c=main.querySelector('canvas'),x=c.getContext('2d'),dpr=devicePixelRatio||1,W=main.clientWidth,H=main.clientHeight;c.width=W*dpr;c.height=H*dpr;
-  const ti=vorm=='tijd',xg=g=>g<=16?.02+(g-1)*.026:.41+(g-16)*.0145,xj=j=>j<1400?.02+(j-100)/1300*.46:.48+(j-1400)/560*.5;
-  const PX=N.map(p=>(ti?xj(p[J]):xg(p[G]))*W),PY=N.map(p=>30+p[Y]*(H-(smal()?160:100))),kin=N.map(()=>[]);N.forEach((p,i)=>p[K]>=0&&kin[p[K]].push(i));
-  let box=[],plan=0;const teken=()=>{plan=0;const {k,x:ox,y:oy}=zicht,sx=v=>v*k+ox,sy=v=>v*k+oy;
-    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);const Q={};const pad=n=>Q[n]??=new Path2D;
-    if(ti){x.font='400 13px Spectral';x.fillStyle='#635d54';x.textAlign='center';const jj=k<3?[200,400,600,800,1000,1200,1400,1500,1600,1700,1800,1900]:Array.from({length:180},(_,n)=>200+n*10).filter(j=>j%(k<8?50:k<25?20:10)==0);for(const j of jj){const v=sx(xj(j)*W);if(v>0&&v<W){pad('k').moveTo(v,24);pad('k').lineTo(v,H);x.fillText(j,v,16)}}}
-    N.forEach((p,i)=>{const a=sx(PX[i]),y=sy(PY[i]);
-      if(ti){const e=p[D]>p[J]&&p[D]<p[J]+105?p[D]:p[J]+55,q=pad(rechteLijn(i)?'r':p[AD]?'E':'n');q.moveTo(a,y);q.lineTo(sx(xj(e)*W),y);for(const o of kin[i]){const l=pad(N[o][AD]?'e':'t');l.moveTo(a,y);l.lineTo(a,sy(PY[o]))}}
-      else for(const o of kin[i]){const b=sx(PX[o]),m=b-(b-a)*.32,yo=sy(PY[o]),q=pad(rechteLijn(o)?'r':N[o][AD]?'E':klasse(p[Z])==''?'n':'o');q.moveTo(a,y);q.lineTo(m,y);q.lineTo(m,yo);q.lineTo(b,yo)}});
-    const st={k:['#e6e2da',1],e:['#d9cba9',.5],E:['#a2843f',k<3?.55:1.2],t:['#bbb5aa',.7],o:['#a39c90',k<3?.8:1.2],n:['#191714',k<3?1:1.4],r:['#7a1f1f',2.4]};
-    for(const n in st)if(Q[n]){x.strokeStyle=st[n][0];x.lineWidth=st[n][1];x.stroke(Q[n])}
-    box=[];const vak=new Map,vrij=(l,t,r,b)=>{for(let u=t>>5;u<=b>>5;u++)for(const v of vak.get(u)||[])if(l<v[2]&&r>v[0]&&t<v[3]&&b>v[1])return 0;for(let u=t>>5;u<=b>>5;u++)vak.has(u)?vak.get(u).push([l,t,r,b]):vak.set(u,[[l,t,r,b]]);return 1};
-    x.lineJoin='round';x.textAlign='left';
-    const zet=(i,tekst,vet)=>{const a=sx(PX[i])+3,y=sy(PY[i])-4;if(a<-250||a>W||y<8||y>H)return;x.font=(vet?600:500)+' 14.5px Spectral';const br=x.measureText(tekst).width,l=vet?Math.max(4,Math.min(a,W-br-6)):a;if(!vrij(l,y-14,l+br+6,y+5))return;x.strokeStyle='#fff';x.lineWidth=5;x.strokeText(tekst,l,y);x.fillStyle='#191714';x.fillText(tekst,l,y);box.push([l,y-16,l+br,y+8,i])};
-    if(k<5)for(const [i,t] of EX)zet(i,t,1);if(k>=2.5)N.forEach((p,i)=>{if(!p[AD]||k>=5)zet(i,naam(p)+(jaar(p[GB])?' '+jaar(p[GB]):''))})};
-  const nu=()=>plan||=requestAnimationFrame(teken),zoom=(f,mx=W/2,my=H/2)=>{const k=Math.max(1,Math.min(60,zicht.k*f));f=k/zicht.k;zicht={k,x:mx-(mx-zicht.x)*f,y:my-(my-zicht.y)*f};if(k==1)zicht={k:1,x:0,y:0};nu()};
-  const P=new Map;let weg=0;c.onwheel=e=>{e.preventDefault();zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.003),e.offsetX,e.offsetY)};
-  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX,e.offsetY]);if(P.size==1)weg=0};
-  c.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.offsetX,e.offsetY];if(P.size==2){const a=[...P].find(q=>q[0]!=e.pointerId)[1],r=q=>Math.hypot(q[0]-a[0],q[1]-a[1])||1;zoom(r(n)/r(o),(n[0]+a[0])/2,(n[1]+a[1])/2);weg=99}else{zicht.x+=n[0]-o[0];zicht.y+=n[1]-o[1];weg+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1]);nu()}P.set(e.pointerId,n)};
-  c.onpointercancel=e=>P.delete(e.pointerId);c.onpointerup=e=>{P.delete(e.pointerId);if(weg<8&&!P.size){const b=box.find(b=>e.offsetX>=b[0]&&e.offsetX<=b[2]&&e.offsetY>=b[1]&&e.offsetY<=b[3]);if(b)location.hash='#/stap/'+N[b[4]][ID];else zoom(2.2,e.offsetX,e.offsetY)}};
-  const [m,al,pl]=main.querySelectorAll('.zoom button');m.onclick=()=>zoom(1/1.7);pl.onclick=()=>zoom(1.7);al.onclick=()=>zoom(0.0001);teken();document.fonts.ready.then(nu)}
+/* ---------- Zoeken ---------- */
+const dl=$('#zoek'),q=$('#q');
+const ZT=N.map((p,i)=>plat(naam(i)+' '+p[GB]+' '+p[GP]+' '+p[OV]+' '+p[OP]));
+const zoekOpen=()=>{if(!dl.open)dl.showModal();q.select();zoek()};
+function zoek(){const w=plat(q.value).split(/\s+/).filter(Boolean),r=w.join('').length<2?[]:N.map((p,i)=>i).filter(i=>w.every(s=>ZT[i].includes(s))).sort((a,b)=>(N[a][TK]==ADEL)-(N[b][TK]==ADEL)||N[a][G]-N[b][G]),h=document.body.dataset.w=='heel'?'#/heel/':document.body.dataset.w=='simpel'?'#/simpel/':'#/boom/';
+  const rij=i=>`<li><a href="${h}${N[i][ID]}" style="--tak:${kleur(i)}"><b>${esc(naam(i))}</b><span>${esc(jaren(i,1))}</span><span>${N[i][TK]==ADEL?'Adel, niet nagekeken':esc(relatie(i))}</span></a></li>`,oud=laatst().map(k=>IX.get(k));
+  $('#res').innerHTML=w.join('').length<2?(oud.length?'<li class="label">Laatst bekeken</li>'+oud.map(rij).join(''):'<li class="kln">Zoek op naam, jaar of plaats, bijvoorbeeld: caerels 1805.</li>'):r.slice(0,80).map(rij).join('')+(r.length>80?`<li class="kln">En nog ${r.length-80} anderen.</li>`:'')||'<li class="kln">Niets gevonden. Probeer enkel de familienaam, of een andere spelling.</li>'}
+$('#zoekknop').onclick=zoekOpen;q.oninput=zoek;
+dl.addEventListener('keydown',e=>{const a=$$('#res a'),n=a.indexOf(document.activeElement);if(e.key=='Enter'&&document.activeElement==q){e.preventDefault();a[0]?.click()}if(e.key=='ArrowDown'){e.preventDefault();a[Math.min(a.length-1,n+1)]?.focus()}if(e.key=='ArrowUp'){e.preventDefault();n>0?a[n-1].focus():q.focus()}});
+dl.addEventListener('click',e=>{if(e.target==dl||e.target.closest('#res a'))dl.close()});
+$('#toeval').onclick=()=>{dl.close();const l=FAM.filter(i=>N[i][GB]&&N[i][G]>3);ga((document.body.dataset.w=='simpel'?'#/simpel/':'#/boom/')+N[l[Math.random()*l.length|0]][ID])};
+addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();zoekOpen()}
+  // pijltjes in de boom: links naar het kind, omhoog naar de vader, omlaag naar de moeder
+  if(document.body.dataset.w=='boom'&&!dl.open&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&podium){const p=N[podium.i],n={ArrowLeft:p[K],ArrowRight:ouders(podium.i)[0]}[e.key];if(n>=0){e.preventDefault();ga('#/boom/'+N[n][ID])}}});
 
-const BAND=p=>{const m=p[S]=='m',g=p[G]-1,w=m?'moeder':'vader';return g==0?'Dit ben jij':g<5?'Je '+['','','groot','overgroot','betovergroot'][g]+w:(m?'Voormoeder':'Voorvader')+', '+g+' generaties terug'};
-function simpel(i){const p=N[i],o=ouders(i),j=q=>q[GB]?`geboren ${jaar(q[GB])?'in '+jaar(q[GB]):esc(q[GB])}${q[GP]?', '+esc(q[GP]):''}`:'';
-  main.innerHTML=`<div class="simpel"><div>${BAND(p)}<strong>${esc(naam(p))}</strong>${j(p)}</div><div class="${o.length?'ouders':''}">${o.map(q=>`<a href="#/simpel/${N[q][ID]}">${BAND(N[q])}<strong>${esc(naam(N[q]))}</strong>${j(N[q])}</a>`).join('')||'De ouders zijn niet bekend.'}</div><div class="knoppen">${o.length?`<a class="vol" href="#/simpel/${N[o[0]][ID]}">Verder terug</a>`:''}${p[K]>=0?`<a href="#/simpel/${N[p[K]][ID]}">Eén stap terug</a><a href="#/simpel/1">Naar het begin</a>`:''}</div></div>`}
+/* ---------- Licht en donker: een kleine eclips vanuit de knop ---------- */
+const md=$('#modus'),donker=()=>document.documentElement.dataset.modus=='donker';
+const zetModus=()=>{md.setAttribute('aria-label',donker()?'Lichte versie':'Donkere versie');zetThema();V1?.kleuren()};
+let bezig=false;md.onclick=()=>{const W=document.documentElement,w=()=>{donker()?delete W.dataset.modus:W.dataset.modus='donker';bewaar('modus',donker()?'donker':'licht');zetModus()};
+  if(bezig)return;if(!document.startViewTransition||stil())return w();bezig=true;const r=md.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),st=[];
+  // de oppervlakte van de cirkel groeit gelijkmatig, zoals op het cv
+  for(let i=0;i<=24;i++)st.push(((R+140)*Math.sqrt((1-Math.cos(Math.PI*i/24))/2)-140).toFixed(1)+'px');
+  W.style.setProperty('--vx',x+'px');W.style.setProperty('--vy',y+'px');W.classList.add('eclips');
+  const t=document.startViewTransition(w);t.ready.then(()=>W.animate({'--vr':st},{duration:1200,easing:'linear',fill:'both',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});t.finished.finally(()=>{W.classList.remove('eclips');bezig=false})};
 
-let vorig='';
-function toon(){const [,w='stap',id='1']=decodeURIComponent(location.hash).split('/'),i=IX.get(id)??0;
-  document.querySelectorAll('[data-w]').forEach(a=>{a.href='#/'+a.dataset.w+(a.dataset.w=='uitleg'||a.dataset.w=='heel'?'':'/'+N[i][ID]);a.dataset.w==w?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==vorm));$('#vorm').hidden=w=='simpel'||w=='uitleg';$('#vorm').style.display=$('#vorm').hidden?'none':'';
-  if(w=='heel')heel();else if(w=='simpel')simpel(i);else if(w=='uitleg')main.replaceChildren($('#uitleg').content.cloneNode(true));else vorm=='tijd'?tijd(i):tafel(i);
-  if(vorig!=location.hash)main.scrollTop=0;vorig=location.hash;document.title=(w=='stap'||w=='simpel'?naam(N[i])+', ':'')+'Stamboom Caerels'}
-$('#vorm').onclick=()=>{vorm=vorm=='tijd'?'tafel':'tijd';zicht={k:1,x:0,y:0};try{localStorage.setItem('vorm',vorm)}catch{}toon()};
-addEventListener('hashchange',toon);let r,br=innerWidth;addEventListener('resize',()=>{clearTimeout(r);r=setTimeout(()=>{if(innerWidth!=br||location.hash.startsWith('#/heel')){br=innerWidth;toon()}},150)});
-const dl=$('#zoek'),plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-$('#zoekknop').onclick=()=>{dl.showModal();$('#q').focus()};
-$('#q').oninput=e=>{const w=plat(e.target.value).split(/\s+/).filter(Boolean),t=w.join('').length<2?[]:N.filter(p=>{const n=plat(naam(p)+' '+p[GB]+' '+p[GP]);return w.every(s=>n.includes(s))});$('#res').innerHTML=t.slice(0,60).map(p=>`<li><a href="#/stap/${p[ID]}">${esc(naam(p))} <span>${esc(kort(p,1))}${p[AD]?' (adel)':''}</span></a></li>`).join('')||(w.length?'<li>Niets gevonden.</li>':'')};
-$('#q').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#res a')?.click()}};$('#res').onclick=e=>e.target.closest('a')&&dl.close();
-toon();
+/* ---------- Afdrukken: de stamtafel op één liggend blad ---------- */
+addEventListener('beforeprint',()=>{$$('.gen details').forEach(d=>{d._o=d.open;d.open=true});if(!podium?.el.isConnected)return;document.body.classList.add('druk');const v=vorm,d=diep;vorm='tafel';diep=4;podium.el.style.width='1040px';podium.zet(podium.i,true);const h=podium.el.offsetHeight;podium.el.style.zoom=Math.min(1,560/h);podium.el._v=[v,d]});
+addEventListener('afterprint',()=>{$$('.gen details').forEach(d=>{d.open=d._o});if(!podium?.el._v)return;[vorm,diep]=podium.el._v;document.body.classList.remove('druk');podium.el.style.width=podium.el.style.zoom='';podium.zet(podium.i,true)});
+
+/* ---------- Meenemen: GEDCOM voor elk stamboomprogramma, of een lijst voor Excel ---------- */
+function meenemen(soort){
+  const M_=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],dt=s=>{const m=s.match(/(\d\d)-(\d\d)-(\d{4})/),q=m?+m[1]+' '+M_[m[2]-1]+' '+m[3]:jaar(s);return !q?'':(s.startsWith('±')?'ABT ':/^v[oó]+r/.test(s)?'BEF ':s.startsWith('na ')?'AFT ':'')+q};let t,n;
+  if(soort=='ged'){const r=['0 HEAD','1 SOUR StamboomCaerels','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8','1 LANG Dutch'],fm=new Map;
+    for(const i of FAM){const o=[N[i][F],N[i][M]].map(q=>q>=0&&N[q][TK]!=ADEL?q:-1);if(o[0]>=0||o[1]>=0)fm.set(o.join('+'),[...o,i])}
+    const als=new Map;for(const [k,[a,b]] of fm)for(const q of [a,b])if(q>=0)als.set(q,(als.get(q)||[]).concat(k));const fid=k=>'@F'+([...fm.keys()].indexOf(k)+1)+'@';
+    for(const i of FAM){const p=N[i];r.push(`0 @I${p[ID]}@ INDI`,`1 NAME ${p[V]} /${p[NM]}/`,`1 SEX ${vrouw(i)?'F':'M'}`);for(const [k,d,pl] of [['BIRT',p[GB],p[GP]],['DEAT',p[OV],p[OP]]])if(d||pl){r.push('1 '+k);if(dt(d))r.push('2 DATE '+dt(d));if(pl)r.push('2 PLAC '+pl)}
+      const eigen=[...fm].find(([,v])=>v[2]==i);if(eigen)r.push('1 FAMC '+fid(eigen[0]));for(const k of als.get(i)||[])r.push('1 FAMS '+fid(k));r.push('1 NOTE '+ZEKER[zeker(i)][1]+(p[NOTA]?' '+p[NOTA]:'')+(p[SRC].length?' Bron: '+p[SRC].map(s=>BR[s]?.[0]).filter(Boolean).join(', '):''))}
+    for(const [k,[a,b,c]] of fm){r.push(`0 ${fid(k)} FAM`);if(a>=0)r.push(`1 HUSB @I${N[a][ID]}@`);if(b>=0)r.push(`1 WIFE @I${N[b][ID]}@`);r.push(`1 CHIL @I${N[c][ID]}@`);const h=HUW[k];if(h){r.push('1 MARR');if(dt(h[0]))r.push('2 DATE '+dt(h[0]));if(h[1])r.push('2 PLAC '+h[1])}}
+    r.push('0 TRLR');t=r.join('\r\n');n='stamboom-caerels.ged'}
+  else{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';t='\ufeff'+[['Nummer','Voornaam','Familienaam','Geboren','Plaats','Overleden','Plaats','Verwantschap met Roger','Vader','Moeder','Zekerheid van de ouders','Bronnen'],...FAM.map(i=>[N[i][ID],N[i][V],N[i][NM],N[i][GB],N[i][GP],N[i][OV],N[i][OP],(k=>{const o=kijk;kijk=0;const b=band(i);kijk=o;return b})(),N[i][F]>=0?naam(N[i][F]):'',N[i][M]>=0?naam(N[i][M]):'',ZEKER[zeker(i)][0],N[i][SRC].map(s=>BR[s]?.[0]).filter(Boolean).join(', ')])].map(r=>r.map(c).join(';')).join('\r\n');n='stamboom-caerels.csv'}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);meld(n+' is opgeslagen')}
+
+let rt,rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(document.body.classList.contains('druk'))return;const b=innerWidth!=rw;if(V1&&(b||Math.abs(innerHeight-rh)>120))V1.maat();if(b&&podium?.el.isConnected)boom(podium.i);glijd();lijntje();rw=innerWidth;rh=innerHeight},120)});
+addEventListener('hashchange',toon);toon();zetModus();document.fonts.ready.then(()=>{glijd();lijntje()});window.speechSynthesis?.getVoices();
