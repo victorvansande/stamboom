@@ -18,7 +18,7 @@ function toon(){
   let [,w='start',id]=adres();if(!w)w='start';if(w=='stap')w='boom';if(w=='uitleg')w='verhalen';
   const i=IX.get(id)??(w=='boom'||w=='simpel'?0:vorigI),zelfde=vorig==w;
   if('speechSynthesis' in window)speechSynthesis.cancel();tip();kleurGrond(w=='boom'||w=='simpel'?i:-1);clearInterval(kaartT);kaartT=0;
-  if(!(w=='boom'&&zelfde)){main.onclick=main.onkeydown=null;V1=null;if(w!='boom')podium=null}
+  if(!(w=='boom'&&zelfde)){main.onclick=null;V1=null;if(w!='boom')podium=null}
   document.body.dataset.w=w;
   if(w!='simpel'&&vertel)stopVertel();if(w=='heel')heelPagina(id);else if(w=='kaart')kaartPagina(id);else if(w=='verhalen')verhalenPagina();else if(w=='namen')namenPagina(id);
   else if(w=='simpel')simpelPagina(i,zelfde&&N[i][G]<N[vorigI][G]?'terug':'');else if(w=='boom')boom(i);else{w='start';startPagina()}
@@ -60,7 +60,7 @@ $('#zoekknop').onclick=zoekOpen;q.oninput=zoek;
 dl.addEventListener('keydown',e=>{const a=$$('#res a'),n=a.indexOf(document.activeElement);if(e.key=='Enter'&&document.activeElement==q){e.preventDefault();a[0]?.click()}if(e.key=='ArrowDown'){e.preventDefault();a[Math.min(a.length-1,n+1)]?.focus()}if(e.key=='ArrowUp'){e.preventDefault();n>0?a[n-1].focus():q.focus()}});
 dl.addEventListener('click',e=>{if(e.target==dl||e.target.closest('#res a'))dl.close()});
 $('#toeval').onclick=()=>{dl.close();const l=FAM.filter(i=>N[i][GB]&&N[i][G]>3);ga((document.body.dataset.w=='simpel'?'#/simpel/':'#/boom/')+N[l[Math.random()*l.length|0]][ID])};
-addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();zoekOpen()}
+addEventListener('keydown',e=>{if(e.key=='/'&&!dl.open&&!document.activeElement.matches('[type=search]')){e.preventDefault();zoekOpen()}
   // pijltjes in de boom: links naar het kind, rechts naar de vader (of naar de moeder als hij niet bekend is)
   if(document.body.dataset.w=='boom'&&!dl.open&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&podium){const p=N[podium.i],n={ArrowLeft:p[K],ArrowRight:ouders(podium.i)[0]}[e.key];if(n>=0){e.preventDefault();ga('#/boom/'+N[n][ID])}}});
 

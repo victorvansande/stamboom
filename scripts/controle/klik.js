@@ -56,6 +56,8 @@ async function alles(b) {
   await p.check('[data-adel]');
   await p.evaluate(() => { const e = $('.jaarkies input'); e.value = 1650; e.dispatchEvent(new Event('input', { bubbles: true })); });
   ok('wie leefde er in 1650', /1650: ongeveer \d+/.test(await p.textContent('.jaarkies output')), await p.textContent('.jaarkies output'));
+  await p.keyboard.press('/'); await wacht(200);
+  ok('/ opent het zoeken ook na een klik op een vinkje', await p.evaluate(() => $('#zoek').open)); await p.keyboard.press('Escape');
   await p.evaluate(() => { location.hash = '#/boom/16'; }); await wacht(300);
   await p.goBack(); await wacht(400);
   ok('Terug: de keuzes staan er nog', await p.evaluate(() => V1.s.tijd && V1.s.adel && V1.s.jaar == 1650 && $('[data-adel]').checked && $('[data-h=tijd]').ariaPressed == 'true' && /1650/.test($('.jaarkies output').textContent)));
