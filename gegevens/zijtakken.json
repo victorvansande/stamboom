@@ -751,6 +751,41 @@
 ]
 },
 {
+"kind": "F201",
+"nr": 34,
+"f": "F193",
+"m": "F195",
+"kinderen": [
+{
+"v": "Catharina Regina",
+"d": "13-09-1763",
+"j": 1763,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joannes Jacobus",
+"d": "10-01-1766",
+"j": 1766,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jacobus",
+"d": "24-11-1774",
+"j": 1774,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": true
+}
+]
+},
+{
 "kind": "F204",
 "nr": 36,
 "f": "G204",
@@ -1155,6 +1190,15 @@
 "m": "J112",
 "kinderen": [
 {
+"v": "Philip Jacob",
+"d": "20-11-1732",
+"j": 1732,
+"pl": "Egem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
 "v": "Pieter Jan",
 "d": "09-01-1735",
 "j": 1735,
@@ -1246,6 +1290,112 @@
 ]
 },
 {
+"kind": "F193",
+"nr": 68,
+"f": "G188",
+"m": "G189",
+"kinderen": [
+{
+"v": "Maria",
+"d": "25-06-1732",
+"j": 1732,
+"pl": "Brugge / Sint-Anna",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria",
+"d": "09-11-1734",
+"j": 1734,
+"pl": "Brugge / Sint-Anna",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Barbara",
+"d": "03-06-1736",
+"j": 1736,
+"pl": "Brugge / Sint-Anna",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jan",
+"d": "05-08-1738",
+"j": 1738,
+"pl": "Brugge / Sint-Anna",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Georgius",
+"d": "24-02-1741",
+"j": 1741,
+"pl": "Brugge / Sint-Anna",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Vincentius",
+"d": "23-07-1743",
+"j": 1743,
+"pl": "Brugge / Sint-Anna",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "F195",
+"nr": 69,
+"f": "G191",
+"m": "G192",
+"kinderen": [
+{
+"v": "Francisca",
+"d": "20-11-1727",
+"j": 1727,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria Anna",
+"d": "01-10-1729",
+"j": 1729,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Joanna Theresia",
+"d": "28-08-1732",
+"j": 1732,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus Joannes",
+"d": "11-04-1737",
+"j": 1737,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
 "kind": "F197",
 "nr": 70,
 "f": "N02",
@@ -1313,6 +1463,41 @@
 "nr": "",
 "soort": "doop",
 "lijn": false
+}
+]
+},
+{
+"kind": "F198",
+"nr": 71,
+"f": "G197",
+"m": "G198",
+"kinderen": [
+{
+"v": "Petrus Jacobus",
+"d": "07-03-1727",
+"j": 1727,
+"pl": "Damme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joannes",
+"d": "25-03-1729",
+"j": 1729,
+"pl": "Damme",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petronella Francisca",
+"d": "29-06-1736",
+"j": 1736,
+"pl": "Damme",
+"nr": "",
+"soort": "doop",
+"lijn": true
 }
 ]
 },
@@ -1456,9 +1641,54 @@
 "m": "N09",
 "kinderen": [
 {
+"v": "Joannes Ambrosius",
+"d": "06-12-1732",
+"j": 1732,
+"pl": "Beernem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
 "v": "Josephus",
 "d": "24-01-1740",
 "j": 1740,
+"pl": "Beernem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Hubertus",
+"d": "06-11-1742",
+"j": 1742,
+"pl": "Beernem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petronilla",
+"d": "10-09-1745",
+"j": 1745,
+"pl": "Beernem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Anna Maria",
+"d": "01-03-1749",
+"j": 1749,
+"pl": "Beernem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus",
+"d": "01-03-1749",
+"j": 1749,
 "pl": "Beernem",
 "nr": "",
 "soort": "doop",
@@ -1705,6 +1935,129 @@
 ]
 },
 {
+"kind": "G189",
+"nr": 137,
+"f": "H128",
+"m": "H129",
+"kinderen": [
+{
+"v": "Christophorus",
+"d": "30-03-1691",
+"j": 1691,
+"pl": "Brugge / Sint-Anna",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Theresia",
+"d": "02-04-1696",
+"j": 1696,
+"pl": "Brugge / Sint-Anna",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Christophorus",
+"d": "16-11-1697",
+"j": 1697,
+"pl": "Brugge / Sint-Anna",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "G191",
+"nr": 138,
+"f": "H131",
+"m": "H132",
+"kinderen": [
+{
+"v": "Jacoba",
+"d": "15-09-1684",
+"j": 1684,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joannes",
+"d": "18-04-1686",
+"j": 1686,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Cornelius",
+"d": "11-04-1689",
+"j": 1689,
+"pl": "Sint-Kruis",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "G192",
+"nr": 139,
+"f": "H134",
+"m": "H135",
+"kinderen": [
+{
+"v": "Petronilla Clara",
+"d": "12-09-1692",
+"j": 1692,
+"pl": "Zande",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Petrus Joannes",
+"d": "27-03-1695",
+"j": 1695,
+"pl": "Zande",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Isabella Theresia",
+"d": "31-03-1696",
+"j": 1696,
+"pl": "Zande",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria Francisca",
+"d": "05-12-1698",
+"j": 1698,
+"pl": "Bovekerke",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Petrus Joannes",
+"d": "14-02-1701",
+"j": 1701,
+"pl": "Bovekerke",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
 "kind": "N02",
 "nr": 140,
 "f": "H137",
@@ -1837,6 +2190,120 @@
 ]
 },
 {
+"kind": "N08",
+"nr": 166,
+"f": "H235",
+"m": "H236",
+"kinderen": [
+{
+"v": "Maria Catharina",
+"d": "14-05-1704",
+"j": 1704,
+"pl": "Sint-Joris-ten-distel",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Henricus Josephus",
+"d": "03-07-1706",
+"j": 1706,
+"pl": "Sint-Joris-ten-distel",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Petrus",
+"d": "11-09-1715",
+"j": 1715,
+"pl": "Sint-Joris-ten-distel",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "N09",
+"nr": 167,
+"f": "Y11",
+"m": "Y12",
+"kinderen": [
+{
+"v": "Petrus",
+"d": "29-08-1701",
+"j": 1701,
+"pl": "Beernem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Philippus Jacobus",
+"d": "09-05-1704",
+"j": 1704,
+"pl": "Beernem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Francisca",
+"d": "29-11-1710",
+"j": 1710,
+"pl": "Beernem",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Rosa Theresia",
+"d": "11-02-1714",
+"j": 1714,
+"pl": "Beernem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "H245",
+"nr": 173,
+"f": "I255",
+"m": "I256",
+"kinderen": [
+{
+"v": "Joanna Maria",
+"d": "20-06-1726",
+"j": 1726,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Isabella",
+"d": "20-10-1729",
+"j": 1729,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Jacoba",
+"d": "24-10-1729",
+"j": 1729,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
 "kind": "K115",
 "nr": 265,
 "f": "L121",
@@ -1865,6 +2332,23 @@
 "d": "17-09-1667",
 "j": 1667,
 "pl": "Egem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "H134",
+"nr": 278,
+"f": "I134",
+"m": "I135",
+"kinderen": [
+{
+"v": "Joannes",
+"d": "27-02-1660",
+"j": 1660,
+"pl": "Brugge / Onze-Lieve-Vrouw 3°",
 "nr": "",
 "soort": "doop",
 "lijn": false
@@ -2095,6 +2579,154 @@
 "d": "06-07-1666",
 "j": 1666,
 "pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "I270",
+"nr": 382,
+"f": "Y13",
+"m": "Y14",
+"kinderen": [
+{
+"v": "Francisca",
+"d": "03-03-1663",
+"j": 1663,
+"pl": "Ardooie",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Catharina",
+"d": "15-10-1665",
+"j": 1665,
+"pl": "Ardooie",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Antonius",
+"d": "10-07-1669",
+"j": 1669,
+"pl": "Ardooie",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joannes",
+"d": "14-06-1672",
+"j": 1672,
+"pl": "Ardooie",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Maria",
+"d": "05-05-1675",
+"j": 1675,
+"pl": "Ardooie",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "J242",
+"nr": 682,
+"f": "K241",
+"m": "K242",
+"kinderen": [
+{
+"v": "Willem",
+"d": "12-01-1638",
+"j": 1638,
+"pl": "Koolskamp",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "J245",
+"nr": 684,
+"f": "K246",
+"m": "K247",
+"kinderen": [
+{
+"v": "Egidius",
+"d": "14-12-1649",
+"j": 1649,
+"pl": "Waregem",
+"nr": "",
+"soort": "doop",
+"lijn": true
+},
+{
+"v": "Maria",
+"d": "04-07-1653",
+"j": 1653,
+"pl": "Waregem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joannes",
+"d": "14-07-1660",
+"j": 1660,
+"pl": "Waregem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+},
+{
+"v": "Joanna",
+"d": "30-06-1663",
+"j": 1663,
+"pl": "Waregem",
+"nr": "",
+"soort": "doop",
+"lijn": false
+}
+]
+},
+{
+"kind": "J252",
+"nr": 689,
+"f": "K258",
+"m": "K259",
+"kinderen": [
+{
+"v": "Catharina",
+"d": "15-08-1659",
+"j": 1659,
+"pl": "Ruddervoorde",
+"nr": "",
+"soort": "doop",
+"lijn": true
+}
+]
+},
+{
+"kind": "J248",
+"nr": 692,
+"f": "K249",
+"m": "K250",
+"kinderen": [
+{
+"v": "Adriana",
+"d": "07-06-1610",
+"j": 1610,
+"pl": "Brugge / Sint-Anna",
 "nr": "",
 "soort": "doop",
 "lijn": false

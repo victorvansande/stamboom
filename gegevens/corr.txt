@@ -1246,3 +1246,66 @@ X H155 H156 | 02-09-1731 | Ruddervoorde | RAB |
 X J248 J249 | 23-11-1666 | Ruddervoorde | RAB |
 D H137 | 08-12-1636 | Beveren-Leie | 1691 | | RAB | in een andere stamboom staat 08-02-1636; de index op het doopregister geeft december
 + I140 I141 > H137 | A | RAB | doop in Beveren-aan-de-Leie, 08-12-1636, met beide ouders
+# --- laatste ronde in de aktendatabank (28 dec 2026)
+D H245 | 20-06-1726 | Ruddervoorde | 1768 | | RAB | opa had het juiste jaar
++ I255 I256 > H245 | A | RAB | doop in Ruddervoorde, 20-06-1726, met beide ouders
+N Y11 | Engelbertus | Van Maele
+D Y11 | | | | | RAB |
+N Y12 | Judoca | Martens
+D Y12 | | | | | RAB |
++ Y11 Y12 > N09 | A | RAB | doop in Beernem, 29-11-1710, met beide ouders; ze lieten er tussen 1696 en 1714 zeven kinderen dopen
+N Y13 | Natalis | Van Neste
+D Y13 | | | | | RAB | mogelijk Noel, gedoopt in Ingelmunster op 27-07-1631, zoon van Marten Van Neste en Tanneken De Backere
+N Y14 | Maria | De Caluwe
+D Y14 | | | | | RAB |
++ Y13 Y14 > I270 | A | RAB | doop in Ardooie: geboren op 26-12-1660, gedoopt op 02-01-1661, met beide ouders
+N Y15 | Josephus | Aernout
+D Y15 | | | | | RAB |
+N Y16 | Joanna | Van Uuwerck
+D Y16 | | | | | RAB | de index twijfelt aan de lezing van haar familienaam
+D H230 | 14-02-1700 | Aartrijke | 27-11-1742 | Ruddervoorde | RAB,DB | opa schreef 14-08-1700
++ Y15 Y16 > H230 | A | RAB | doop in Aartrijke: geboren op 14-02-1700, gedoopt op 15-02-1700, met beide ouders
+N Y17 | Joannes | Verhelst
+D Y17 | | | | | RAB |
+N Y18 | Elisabeth | De Gey
+D Y18 | | | | | RAB |
+X Y17 Y18 | 26-07-1661 | Ruddervoorde | RAB |
+D Y05 | 27-02-1664 | Ruddervoorde | | | RAB |
++ Y17 Y18 > Y05 | C | RAB | enige Judocus Verhelst die rond die tijd in Ruddervoorde gedoopt werd (27-02-1664); hij was dan 24 bij zijn huwelijk
+N Y19 | Egidius | De Wilde
+D Y19 | 24-02-1639 | Ruddervoorde | | | RAB |
+N Y20 | Maria | D'Hulst
+D Y20 | | | | | RAB |
+D Y06 | 27-07-1667 | Brugge Sint-Anna | | | RAB |
++ Y19 Y20 > Y06 | C | RAB | gedoopt in Brugge (Sint-Anna) op 27-07-1667; haar ouders woonden voor en na die tijd in Ruddervoorde, waar ze in 1688 trouwde
+N Y21 | Nicolaus | De Wilde
+D Y21 | | | | | RAB |
+N Y22 | Adriana | Brant
+D Y22 | | | | | RAB |
++ Y21 Y22 > Y19 | C | RAB | enige Egidius De Wilde die rond die tijd in Ruddervoorde gedoopt werd (24-02-1639); zijn dochter kreeg de naam van zijn moeder
+N Y23 | Judocus | De Leersnyder
+D Y23 | | | | | RAB |
+N Y24 | Joanna | Vercruysse
+D Y24 | | | | | RAB |
+D K246 | 08-12-1625 | Waregem | 1697 | | RAB | opa had het juiste jaar
++ Y23 Y24 > K246 | C | RAB | doop in Waregem, 08-12-1625. Naam, jaar en parochie passen; er is geen tweede akte die het bevestigt
+N Y25 | Georgius | Derynck
+D Y25 | | | | | RAB |
+N Y26 | Joanna | Vanden Bussche
+D Y26 | | | | | RAB |
+D J259 | 12-10-1670 | Hooglede | 1743 | | RAB | opa had het juiste jaar
++ Y25 Y26 > J259 | C | RAB | enige doop van een Adriana Derynck in het jaar dat opa noteerde (Hooglede, 12-10-1670); er is geen tweede akte die het bevestigt
+D I267 | 26-12-1678 | Zwevezele | | | RAB | opa had het juiste jaar; de index noemt de ouders niet
+= J272 | C | haar afstamming steunt op één notitie bij Patteeuw: natuurlijke dochter van Sophia Bultinck en Jacob van Haveskercke, heer van Wingene. Een akte is niet gevonden
+X Y13 Y14 | 11-07-1660 | Ardooie | RAB |
+D F197 | 31-10-1712 | Sint-Kruis | 1775 | Oostkerke | RAB,WA,CD | opa gebruikte de doop van 04-09-1709, maar dat was zijn neef met dezelfde naam, zoon van Petrus Berton en Judoca Eligeers; overleden op 16-04 of 15-05-1775
++ N02 N03 > F197 | A | RAB,WA,CD | doop in Sint-Kruis, 31-10-1712, met beide ouders. Ook de wezenakte van 13-02-1777 noemt hem zoon van Jan Berton en Joanna Restoor. Dat zijn vader de Joannes Josephus van 1666 is, is zeer waarschijnlijk
+N Y27 | Guilielmus | Parmentier
+D Y27 | | | | | RAB | liet tussen 1615 en 1635 in Waregem vijf kinderen dopen
+N Y28 | Joanna | D'Huvetter
+D Y28 | | | | | RAB |
+D K247 | 19-09-1623 | Waregem | 1676 | | RAB | opa had het juiste jaar
++ Y27 Y28 > K247 | C | RAB | doop in Waregem, 19-09-1623. Naam, jaar en parochie passen, en vanaf 1649 laat ze daar met Judocus De Leersnyder kinderen dopen
+D J245 | 14-12-1649 | Waregem | | | RAB |
++ K246 K247 > J245 | A | RAB | doop in Waregem, 14-12-1649, met beide ouders
+= F197 | A | doop in Sint-Kruis, 31-10-1712, met beide ouders. Ook de wezenakte van 13-02-1777 noemt hem zoon van Jan Berton en Joanna Restoor. Dat zijn vader de Joannes Josephus van 1666 is, is zeer waarschijnlijk

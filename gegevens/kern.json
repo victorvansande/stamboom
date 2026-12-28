@@ -430,17 +430,18 @@
 "ruw": "Joseph Berton - St Kruis Brugge °1709- Oostkerke 1775",
 "ob": "1709",
 "od": "1775",
-"g": "± 1709",
-"gp": "",
+"g": "31-10-1712",
+"gp": "Sint-Kruis",
 "o": "1775",
 "op": "Oostkerke",
 "src": [
+"RAB",
 "WA",
 "CD"
 ],
-"nota": "de doop van 04-09-1709 die opa gebruikt, is die van een neef met dezelfde naam of een foute koppeling; overleden 16-04 of 15-05-1775",
+"nota": "opa gebruikte de doop van 04-09-1709, maar dat was zijn neef met dezelfde naam, zoon van Petrus Berton en Judoca Eligeers; overleden op 16-04 of 15-05-1775",
 "hand": 1,
-"jb": 1709,
+"jb": 1712,
 "jd": 1775
 },
 "F198": {
@@ -1868,15 +1869,15 @@
 "ruw": "Maria Aernout 1700 - 1742",
 "ob": "1700",
 "od": "1742",
-"g": "14-08-1700",
+"g": "14-02-1700",
 "gp": "Aartrijke",
 "o": "27-11-1742",
 "op": "Ruddervoorde",
 "src": [
-"JV",
+"RAB",
 "DB"
 ],
-"nota": "Deboysere geeft 14-02-1700 en 29-11-1742",
+"nota": "opa schreef 14-08-1700",
 "hand": 1,
 "jb": 1700,
 "jd": 1742
@@ -2061,14 +2062,15 @@
 "ruw": "Pype Joanna 1726-1768",
 "ob": "1726",
 "od": "1768",
-"g": "",
-"gp": "",
-"o": "",
+"g": "20-06-1726",
+"gp": "Ruddervoorde",
+"o": "1768",
 "op": "",
 "src": [
-"GS"
+"RAB"
 ],
-"nota": "",
+"nota": "opa had het juiste jaar",
+"hand": 1,
 "jb": 1726,
 "jd": 1768
 },
@@ -3381,12 +3383,14 @@
 "ruw": "Judocus Vandoor(ne)en1678-1699 (H256)",
 "ob": "1678",
 "od": "1699",
-"g": "1678",
-"gp": "",
+"g": "26-12-1678",
+"gp": "Zwevezele",
 "o": "",
 "op": "",
-"src": [],
-"nota": "opa's 1699 is vermoedelijk het huwelijksjaar",
+"src": [
+"RAB"
+],
+"nota": "opa had het juiste jaar; de index noemt de ouders niet",
 "hand": 1,
 "jb": 1678,
 "jd": null
@@ -4650,13 +4654,16 @@
 "ruw": "De Leersnyder Egidiusx (I246)",
 "ob": "",
 "od": "",
-"g": "",
-"gp": "",
+"g": "14-12-1649",
+"gp": "Waregem",
 "o": "",
 "op": "",
-"src": [],
+"src": [
+"RAB"
+],
 "nota": "",
-"jb": null,
+"hand": 1,
+"jb": 1649,
 "jd": null
 },
 "J246": {
@@ -4818,12 +4825,15 @@
 "ruw": "Adriana derynck 1670-1743",
 "ob": "1670",
 "od": "1743",
-"g": "",
-"gp": "",
-"o": "",
+"g": "12-10-1670",
+"gp": "Hooglede",
+"o": "1743",
 "op": "",
-"src": [],
-"nota": "",
+"src": [
+"RAB"
+],
+"nota": "opa had het juiste jaar",
+"hand": 1,
 "jb": 1670,
 "jd": 1743
 },
@@ -6370,12 +6380,15 @@
 "ruw": "Judocus de Leersnyder1625-1697 (J245)",
 "ob": "1625",
 "od": "1697",
-"g": "",
-"gp": "",
-"o": "",
+"g": "08-12-1625",
+"gp": "Waregem",
+"o": "1697",
 "op": "",
-"src": [],
-"nota": "",
+"src": [
+"RAB"
+],
+"nota": "opa had het juiste jaar",
+"hand": 1,
 "jb": 1625,
 "jd": 1697
 },
@@ -6387,12 +6400,15 @@
 "ruw": "Catharina Parmentier 1623-1676",
 "ob": "1623",
 "od": "1676",
-"g": "",
-"gp": "",
-"o": "",
+"g": "19-09-1623",
+"gp": "Waregem",
+"o": "1676",
 "op": "",
-"src": [],
-"nota": "",
+"src": [
+"RAB"
+],
+"nota": "opa had het juiste jaar",
+"hand": 1,
 "jb": 1623,
 "jd": 1676
 },
@@ -16809,8 +16825,8 @@
 "ruw": "",
 "ob": "",
 "od": "",
-"g": "",
-"gp": "",
+"g": "27-02-1664",
+"gp": "Ruddervoorde",
 "o": "",
 "op": "",
 "src": [
@@ -16819,7 +16835,7 @@
 "nota": "",
 "nieuw": 1,
 "hand": 1,
-"jb": null,
+"jb": 1664,
 "jd": null
 },
 "Y06": {
@@ -16830,8 +16846,8 @@
 "ruw": "",
 "ob": "",
 "od": "",
-"g": "",
-"gp": "",
+"g": "27-07-1667",
+"gp": "Brugge Sint-Anna",
 "o": "",
 "op": "",
 "src": [
@@ -16840,7 +16856,7 @@
 "nota": "",
 "nieuw": 1,
 "hand": 1,
-"jb": null,
+"jb": 1667,
 "jd": null
 },
 "Y07": {
@@ -16869,6 +16885,384 @@
 "cel": "",
 "v": "Joanna",
 "n": "De Gruytere",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y11": {
+"id": "Y11",
+"cel": "",
+"v": "Engelbertus",
+"n": "Van Maele",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y12": {
+"id": "Y12",
+"cel": "",
+"v": "Judoca",
+"n": "Martens",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y13": {
+"id": "Y13",
+"cel": "",
+"v": "Natalis",
+"n": "Van Neste",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "mogelijk Noel, gedoopt in Ingelmunster op 27-07-1631, zoon van Marten Van Neste en Tanneken De Backere",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y14": {
+"id": "Y14",
+"cel": "",
+"v": "Maria",
+"n": "De Caluwe",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y15": {
+"id": "Y15",
+"cel": "",
+"v": "Josephus",
+"n": "Aernout",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y16": {
+"id": "Y16",
+"cel": "",
+"v": "Joanna",
+"n": "Van Uuwerck",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "de index twijfelt aan de lezing van haar familienaam",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y17": {
+"id": "Y17",
+"cel": "",
+"v": "Joannes",
+"n": "Verhelst",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y18": {
+"id": "Y18",
+"cel": "",
+"v": "Elisabeth",
+"n": "De Gey",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y19": {
+"id": "Y19",
+"cel": "",
+"v": "Egidius",
+"n": "De Wilde",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "24-02-1639",
+"gp": "Ruddervoorde",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": 1639,
+"jd": null
+},
+"Y20": {
+"id": "Y20",
+"cel": "",
+"v": "Maria",
+"n": "D'Hulst",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y21": {
+"id": "Y21",
+"cel": "",
+"v": "Nicolaus",
+"n": "De Wilde",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y22": {
+"id": "Y22",
+"cel": "",
+"v": "Adriana",
+"n": "Brant",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y23": {
+"id": "Y23",
+"cel": "",
+"v": "Judocus",
+"n": "De Leersnyder",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y24": {
+"id": "Y24",
+"cel": "",
+"v": "Joanna",
+"n": "Vercruysse",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y25": {
+"id": "Y25",
+"cel": "",
+"v": "Georgius",
+"n": "Derynck",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y26": {
+"id": "Y26",
+"cel": "",
+"v": "Joanna",
+"n": "Vanden Bussche",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y27": {
+"id": "Y27",
+"cel": "",
+"v": "Guilielmus",
+"n": "Parmentier",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "liet tussen 1615 en 1635 in Waregem vijf kinderen dopen",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": null
+},
+"Y28": {
+"id": "Y28",
+"cel": "",
+"v": "Joanna",
+"n": "D'Huvetter",
 "ruw": "",
 "ob": "",
 "od": "",
@@ -17277,7 +17671,7 @@
 "WA",
 "CD"
 ],
-"nota": "de akte noemt Jan Berton en Joanna Restoor; dat hij de Joannes Josephus van 1666 is, is zeer waarschijnlijk"
+"nota": "doop in Sint-Kruis, 31-10-1712, met beide ouders. Ook de wezenakte van 13-02-1777 noemt hem zoon van Jan Berton en Joanna Restoor. Dat zijn vader de Joannes Josephus van 1666 is, is zeer waarschijnlijk"
 }
 ],
 "F198": [
@@ -17838,9 +18232,11 @@
 {
 "f": "I255",
 "m": "I256",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "A",
+"src": [
+"RAB"
+],
+"nota": "doop in Ruddervoorde, 20-06-1726, met beide ouders"
 }
 ],
 "H250": [
@@ -18770,9 +19166,11 @@
 {
 "f": "K246",
 "m": "K247",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "A",
+"src": [
+"RAB"
+],
+"nota": "doop in Waregem, 14-12-1649, met beide ouders"
 }
 ],
 "J248": [
@@ -18905,11 +19303,11 @@
 {
 "f": "K308",
 "m": "K309",
-"conf": "A",
+"conf": "C",
 "src": [
 "W"
 ],
-"nota": ""
+"nota": "haar afstamming steunt op één notitie bij Patteeuw: natuurlijke dochter van Sophia Bultinck en Jacob van Haveskercke, heer van Wingene. Een akte is niet gevonden"
 }
 ],
 "J274": [
@@ -21911,6 +22309,105 @@
 ],
 "nota": "de enige Petrus Jacobus en de enige Jacobus Debaene die in die jaren in Ruddervoorde gedoopt zijn, zijn allebei kinderen van dit paar; dit had opa nog niet"
 }
+],
+"N09": [
+{
+"f": "Y11",
+"m": "Y12",
+"conf": "A",
+"src": [
+"RAB"
+],
+"nota": "doop in Beernem, 29-11-1710, met beide ouders; ze lieten er tussen 1696 en 1714 zeven kinderen dopen"
+}
+],
+"I270": [
+{
+"f": "Y13",
+"m": "Y14",
+"conf": "A",
+"src": [
+"RAB"
+],
+"nota": "doop in Ardooie: geboren op 26-12-1660, gedoopt op 02-01-1661, met beide ouders"
+}
+],
+"H230": [
+{
+"f": "Y15",
+"m": "Y16",
+"conf": "A",
+"src": [
+"RAB"
+],
+"nota": "doop in Aartrijke: geboren op 14-02-1700, gedoopt op 15-02-1700, met beide ouders"
+}
+],
+"Y05": [
+{
+"f": "Y17",
+"m": "Y18",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "enige Judocus Verhelst die rond die tijd in Ruddervoorde gedoopt werd (27-02-1664); hij was dan 24 bij zijn huwelijk"
+}
+],
+"Y06": [
+{
+"f": "Y19",
+"m": "Y20",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "gedoopt in Brugge (Sint-Anna) op 27-07-1667; haar ouders woonden voor en na die tijd in Ruddervoorde, waar ze in 1688 trouwde"
+}
+],
+"Y19": [
+{
+"f": "Y21",
+"m": "Y22",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "enige Egidius De Wilde die rond die tijd in Ruddervoorde gedoopt werd (24-02-1639); zijn dochter kreeg de naam van zijn moeder"
+}
+],
+"K246": [
+{
+"f": "Y23",
+"m": "Y24",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "doop in Waregem, 08-12-1625. Naam, jaar en parochie passen; er is geen tweede akte die het bevestigt"
+}
+],
+"J259": [
+{
+"f": "Y25",
+"m": "Y26",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "enige doop van een Adriana Derynck in het jaar dat opa noteerde (Hooglede, 12-10-1670); er is geen tweede akte die het bevestigt"
+}
+],
+"K247": [
+{
+"f": "Y27",
+"m": "Y28",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "doop in Waregem, 19-09-1623. Naam, jaar en parochie passen, en vanaf 1649 laat ze daar met Judocus De Leersnyder kinderen dopen"
+}
 ]
 },
 "X": {
@@ -23046,6 +23543,22 @@
 "J248+J249": [
 "23-11-1666",
 "Ruddervoorde",
+[
+"RAB"
+],
+""
+],
+"Y17+Y18": [
+"26-07-1661",
+"Ruddervoorde",
+[
+"RAB"
+],
+""
+],
+"Y13+Y14": [
+"11-07-1660",
+"Ardooie",
 [
 "RAB"
 ],
@@ -25689,6 +26202,18 @@
 163
 ]
 ],
+"Y15": [
+[
+9,
+326
+]
+],
+"Y16": [
+[
+9,
+327
+]
+],
 "F213": [
 [
 6,
@@ -26181,6 +26706,18 @@
 167
 ]
 ],
+"Y11": [
+[
+9,
+334
+]
+],
+"Y12": [
+[
+9,
+335
+]
+],
 "E211": [
 [
 5,
@@ -26535,10 +27072,34 @@
 1368
 ]
 ],
+"Y23": [
+[
+12,
+2736
+]
+],
+"Y24": [
+[
+12,
+2737
+]
+],
 "K247": [
 [
 11,
 1369
+]
+],
+"Y27": [
+[
+12,
+2738
+]
+],
+"Y28": [
+[
+12,
+2739
 ]
 ],
 "J246": [
@@ -26671,6 +27232,18 @@
 [
 10,
 691
+]
+],
+"Y25": [
+[
+11,
+1382
+]
+],
+"Y26": [
+[
+11,
+1383
 ]
 ],
 "H245": [
@@ -26817,10 +27390,46 @@
 360
 ]
 ],
+"Y17": [
+[
+10,
+720
+]
+],
+"Y18": [
+[
+10,
+721
+]
+],
 "Y06": [
 [
 9,
 361
+]
+],
+"Y19": [
+[
+10,
+722
+]
+],
+"Y21": [
+[
+11,
+1444
+]
+],
+"Y22": [
+[
+11,
+1445
+]
+],
+"Y20": [
+[
+10,
+723
 ]
 ],
 "Y04": [
@@ -27791,6 +28400,18 @@
 [
 9,
 382
+]
+],
+"Y13": [
+[
+10,
+764
+]
+],
+"Y14": [
+[
+10,
+765
 ]
 ],
 "I271": [
