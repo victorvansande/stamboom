@@ -50,12 +50,15 @@ function toon(){
   if(vorig&&document.activeElement==document.body)main.focus({preventScroll:true});
   document.title=(w=='boom'||w=='simpel'?naam(i)+', ':w=='heel'?'De hele boom, ':w=='kaart'?'Kaart, ':w=='verhalen'?'Verhalen, ':w=='namen'?'Namen, ':'')+'Stamboom Caerels';vorig=w}
 
+// links en rechts wisselen, en onthouden
+function draaiOm(){om=!om;bewaar('om',om?1:0);zetOm()}
 // klikken die op meer dan één pagina voorkomen
 document.addEventListener('click',e=>{
   // een schakelaar met twee standen wisselt waar je ook klikt
-  if(e.target.closest('.wissel')?.matches('.werk [aria-label=Vorm]')){vorm=vorm=='tafel'?'tijd':'tafel';bewaar('vorm',vorm);boom(podium.i);return}
+  if(e.target.closest('.wissel')?.matches('.werk [aria-label=Vorm]')){vorm=vorm=='tafel'?'tijd':'tafel';bewaar('vorm',vorm);om?vaag($('.podium'),()=>boom(podium.i,true)):boom(podium.i);return}
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('mail' in d)return mailOpen();
+  if('om' in d&&podium?.el.isConnected){vaag(main,()=>{draaiOm();boom(podium.i,true);kruimZicht()});return}
   if(d.d){diep=podium.d+ +d.d;bewaar('diep',diep);boom(podium.i)}
   else if(d.verder)schuif(+d.verder*Math.max(1,podium.p.d-1));
   else if(d.letter){letter=Math.max(.85,Math.min(1.45,+(letter+ +d.letter).toFixed(2)));bewaar('letter',letter);zetLetter()}
@@ -77,12 +80,12 @@ dl.addEventListener('click',e=>{if(e.target==dl||e.target.closest('#res a'))dl.c
 addEventListener('keydown',e=>{if(e.key=='/'&&!dl.open&&!ml.open&&!document.activeElement.matches('[type=search]')){e.preventDefault();zoekOpen()}
   // Escape sluit wat open staat op de hele boom of de kaart
   if(e.key=='Escape'&&!dl.open&&!ml.open&&hier&&nr>0&&JSON.parse(standen[nr-1]||'[0]')[0]==location.hash)terug();
-  // pijltjes in de boom: links naar het kind, rechts naar de vader (of naar de moeder als hij niet bekend is)
-  if(document.body.dataset.w=='boom'&&!dl.open&&!ml.open&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&podium){const p=N[podium.i],n={ArrowLeft:p[K],ArrowRight:ouders(podium.i)[0]}[e.key];if(n>=0){e.preventDefault();ga('#/boom/'+N[n][ID])}}});
+  // pijltjes in de boom: links naar het kind, rechts naar de vader (of naar de moeder als hij niet bekend is). Omgedraaid net andersom
+  if(document.body.dataset.w=='boom'&&!dl.open&&!ml.open&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&podium){const p=N[podium.i],kant=om?-1:1,n={[-kant]:p[K],[kant]:ouders(podium.i)[0]}[{ArrowLeft:-1,ArrowRight:1}[e.key]];if(n>=0){e.preventDefault();ga('#/boom/'+N[n][ID])}}});
 
 /* ---------- De stamboom doormailen ---------- */
 const ml=$('#mail'),site=location.origin+location.pathname;
-{const kop=encodeURIComponent('De stamboom van de familie Caerels'),brief_=encodeURIComponent(`Dag,\n\nOp deze pagina kan je de stamboom van de familie Caerels bekijken:\n${site}\n\nKlik op de link om hem te openen.\n\nGroeten`).replace(/%0A/g,'%0D%0A');
+{const kop=encodeURIComponent('De stamboom van de familie Caerels'),brief_=encodeURIComponent(`Dag,\n\nOp deze pagina kan je de stamboom van de familie Caerels bekijken:\n${site}\n\nKlik op de link om hem te openen. De website is gemaakt door Victor Van Sande, kleinkind van Roger.\n\nGroeten`).replace(/%0A/g,'%0D%0A');
   $('[data-mail-app]').href=`mailto:?subject=${kop}&body=${brief_}`;$('[data-mail-web]').href=`https://outlook.live.com/mail/0/deeplink/compose?subject=${kop}&body=${brief_}`}
 const mailOpen=()=>{$('[role=status]',ml).textContent='';ml.showModal()};
 ml.addEventListener('click',e=>{if(e.target==ml)ml.close()});

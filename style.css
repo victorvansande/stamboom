@@ -109,6 +109,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .op-titel h1{font-size:clamp(4.6rem,min(9.6vw,20vh),11rem);line-height:.8}.op-titel p{margin-top:20px;font-size:var(--t-koptekst);color:var(--zacht);max-width:min(30ch,24vw);text-wrap:balance}
 /* het verloop vult enkel het vak van de regel, en dat is lager dan de letters: vandaar de opvulling */
 .op-titel h1{padding:.14em 0 .08em;margin:-.14em 0 -.08em;background:linear-gradient(100deg,#d75363,#e4865f 48%,#f0c27e);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* de opening: de boom groeit eerst (veld.js), dan wordt de naam van links naar rechts zichtbaar, en de rest volgt */
+.opent .op-titel h1{-webkit-mask:linear-gradient(100deg,#000 38%,transparent 62%) 0 0/265% 100% no-repeat;mask:linear-gradient(100deg,#000 38%,transparent 62%) 0 0/265% 100% no-repeat;animation:naam-in 1.15s var(--ease-kleur) .75s both}
+.opent :is(.op-titel p,.op-knop){animation:rest-in .7s var(--ease) 1.45s both}.opent .op-knop{animation-delay:1.6s}
+@keyframes naam-in{from{-webkit-mask-position:100% 0;mask-position:100% 0}}@keyframes rest-in{from{opacity:0;translate:0 8px}}
 .op-knop{bottom:var(--onder);display:flex;gap:12px}.op-knop .knop{pointer-events:auto;background-color:var(--bg)}.op-knop .knop:hover{background-color:var(--lijn)}
 .blok{padding:64px var(--marge);max-width:1400px;margin:auto}.blok>h2,.blok>.in{margin-bottom:12px}.blok+.blok:not(.fams){padding-top:0}
 .dagkop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin-bottom:12px}.dagkop>span{display:flex;gap:8px}
@@ -171,6 +175,20 @@ span.spook{position:absolute;translate:0 -50%;padding:6px 8px;border:1.5px dashe
 path.as{stroke:var(--lijn);stroke-width:1}text.as{stroke:none;fill:var(--dim);font:500 12.5px var(--tekst)}
 .leg{padding:16px 0 0 32px;font-size:var(--t-klein);color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 20px}.leg svg{stroke-width:2.4;vertical-align:middle;margin-right:8px}.leg b{color:var(--ink);font-weight:600}
 
+/* omgedraaid: de oudste voorouders links, en de persoon met zijn paneel rechts. De lijnen spiegelen, de tekst niet */
+.podium.om svg{transform:scaleX(-1)}.om .kn{left:auto;right:0;align-items:flex-end;text-align:right}.om .kn em{margin:0 0 0 6px}
+:root[data-om] :is(.kruimvak,.boombalk,.verder,.verder .knop,.kruim ol,.kruim li,.taks){flex-direction:row-reverse}:root[data-om] :is(.verder,.taks) svg{scale:-1 1}
+:root[data-om] .kruim{margin:0 0 0 calc(-1*var(--marge));padding:4px 0 4px var(--marge)}:root[data-om] .kruim ol{margin-left:auto}
+:root[data-om] .verder{margin:0 auto 0 0}:root[data-om] .verder input{direction:rtl}
+:root[data-om] .verder input::-webkit-slider-runnable-track{background:linear-gradient(-90deg,var(--toon) var(--p,0%),var(--rand) var(--p,0%))}:root[data-om] .verder input::-moz-range-track{background:linear-gradient(-90deg,var(--toon) var(--p,0%),var(--rand) var(--p,0%))}
+:root[data-om] .kolommen span:not(.jr){text-align:right}:root[data-om] .sil{transform:scaleX(-1)}
+@media screen and (min-width:901px){:root[data-om] .boomvak{grid-template-columns:minmax(0,1fr) 364px}:root[data-om] .portret{order:2}
+ :root[data-om] .boombalk{margin:-12px 0 0 -16px;padding:12px 32px 0 16px}:root[data-om] .kolommen{margin:0 -32px 0 0}:root[data-om] .leg{padding:16px 32px 0 0}
+ :root[data-om] .op-titel{left:auto;right:var(--marge);text-align:right}:root[data-om] .op-titel p{margin-left:auto}:root[data-om] .op-knop{left:auto;right:var(--marge)}}
+@media screen and (min-width:901px) and (max-width:1180px){:root[data-om] .boomvak{grid-template-columns:minmax(0,1fr) 316px}}
+
+.maker{padding:20px var(--marge) 28px;border-top:1px solid var(--lijn);font-size:var(--t-ui);color:var(--zacht)}
+
 /* ---------- Alles ---------- */
 body[data-w=heel],[data-w=heel] main{overflow:hidden}.p-heel{position:fixed;inset:var(--khoog) 0 0;display:grid;grid-template-columns:auto minmax(0,1fr)}.doek{grid-column:2;grid-row:1;position:relative;min-width:0;min-height:0}.doek canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .paneel{width:calc(256px + var(--marge));padding:16px 24px 16px var(--marge);background:var(--vlak);overflow:auto}
@@ -182,11 +200,20 @@ body[data-w=heel],[data-w=heel] main{overflow:hidden}.p-heel{position:fixed;inse
 .filters[open] summary{position:sticky;top:-16px;z-index:1;margin:-16px 0 0;padding:16px 0 8px;background:var(--vlak);transition:background-color .9s var(--ease-kleur)}.filters .wissel{display:flex}
 .tak-lijst{margin:12px 0 8px}.tak-lijst button{width:calc(100% + 16px);text-align:left;border:0;background:none;padding:6px 8px;margin:0 -8px;border-radius:var(--r-s);display:flex;align-items:center;gap:12px;font-size:var(--t-knop);font-weight:500;transition:background-color .3s var(--ease-hover)}.tak-lijst button:hover{background:var(--waas)}.tak-lijst [aria-pressed=true]{background:var(--ink);color:var(--bg)}.tak-lijst i{width:20px;height:4px;border-radius:2px;background:var(--tak)}
 /* hoe de boom reageert op wat je aanwijst: vier knoppen, twee per rij */
-.aanwijs{margin:12px 0 16px;font-size:var(--t-ui)}.aanwijs .kln{margin-top:8px;min-height:3em}.keuze{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;padding:4px;background:var(--waas);border-radius:var(--r-s)}
+.aanwijs{margin:12px 0 16px;font-size:var(--t-ui)}.aanwijs .kln{margin-top:8px;min-height:3em}.keuze{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px;padding:4px;background:var(--waas);border-radius:var(--r-s)}
 .keuze button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:8px 4px;border:0;border-radius:var(--r-xs);background:none;font-weight:500;font-size:var(--t-ui);color:var(--zacht);transition:color .3s var(--ease-hover),background-color .3s var(--ease-hover)}.keuze button:hover{color:var(--ink)}.keuze svg{width:22px;height:22px}.keuze .vul{fill:currentColor}.keuze [aria-pressed=true]{background:var(--ink);color:var(--bg)!important}
 .jaarkies{display:block;margin-top:12px;font-size:var(--t-ui)}.jaarkies output{font-weight:600}
 /* wat over de boom ligt, is nooit hoger dan de boom zelf: past het niet, dan schuift de inhoud */
 .kaartje{position:absolute;z-index:3;right:var(--marge);top:24px;width:320px;max-height:calc(100% - 48px);overflow:auto;overscroll-behavior:contain;padding:20px 24px 24px;border:1px solid var(--lijn);border-radius:var(--r-m);box-shadow:var(--sch-zweef);animation:komt .32s var(--ease)}.kaartje h2{margin:4px 0 12px;color:var(--tak)}.kaartje p+p{margin-top:8px}.kaartje .knop{margin-top:8px;width:100%}.kaartje [data-dicht]{position:absolute;right:12px;top:12px}.kaartje .band{padding-right:44px}
+.richting{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:var(--t-ui)}
+/* de jaren: een balk zo breed als de boom eronder, met twee jaartallen die je verschuift */
+.jaren{position:absolute;z-index:2;inset:0 0 auto;padding-top:12px}.jaren-kop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:0 var(--marge) 12px 24px;font-size:var(--t-ui)}.jaren-kop p{font-weight:600}.jaren-kop output{margin-left:auto;color:var(--dim);white-space:nowrap}
+/* het kaartje van een persoon staat rechts of links (zie kaartje() in paginas.js), en bij Jaren onder de balk */
+@media(min-width:761px){.kaart-links :is(.kaartje,.mini){grid-area:1/2;right:auto;left:24px}.p-heel:has(.jaren:not([hidden])) .kaartje{top:calc(var(--jh) + 40px);max-height:calc(100% - var(--jh) - 64px)}}
+.jaren-snel{display:flex;gap:8px}.jaren-snel [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lat{position:relative;overflow:hidden;height:44px;background:var(--waas);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}.lat>svg{position:absolute;inset:4px 0 0;width:100%;height:40px;opacity:.55;pointer-events:none}.lat .adel{fill:var(--t8)}.lat .fam_{fill:var(--t0)}
+.keus{position:absolute;top:0;bottom:0;border:solid var(--ink);border-width:0 2px;cursor:grab;box-shadow:0 0 0 100vmax color-mix(in srgb,var(--bg) 62%,transparent);clip-path:inset(0 -100vmax)}.sleept .keus{cursor:grabbing}
+.greep{position:absolute;left:0;top:4px;height:36px;min-width:84px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;border:0;border-radius:var(--r-s);background:var(--ink);color:var(--bg);font-weight:600;font-size:var(--t-knop);font-variant-numeric:tabular-nums;cursor:ew-resize;touch-action:none}.greep::after{content:"";position:absolute;inset:-4px 0}.greep svg{width:16px;height:16px;opacity:.7}.greep:hover svg{opacity:1}
 .zoomers{position:absolute;z-index:2;right:var(--marge);bottom:24px;display:flex;gap:4px;align-items:center;border:1px solid var(--lijn);border-radius:var(--r-m);padding:4px}.zoomers :is(.knop,.ico){border-color:transparent}
 .mini{position:absolute;z-index:2;right:var(--marge);bottom:84px;width:200px;height:120px;border:1px solid var(--lijn);border-radius:var(--r-m);cursor:crosshair;touch-action:none}
 
@@ -274,6 +301,7 @@ dialog{width:min(640px,calc(100vw - 32px));max-height:min(720px,84vh);max-height
 @media(min-width:621px) and (max-width:700px){.kop{padding:0 16px;gap:4px}.rechts{gap:4px}.kop .klein{padding:0 8px}.menu a{padding:8px 4px}}
 
 /* ---------- Half venster en gsm ---------- */
+@media(max-width:1180px){.jaren-kop output{order:1}.jaren-snel{order:2;flex:1 0 100%}}
 @media(max-width:900px){
  .opening{height:auto;min-height:min(820px,calc(100vh - var(--khoog) - 60px));min-height:min(820px,calc(100svh - var(--khoog) - 60px - env(safe-area-inset-bottom)));display:flex;flex-direction:column;padding:24px var(--marge) 20px}.opening canvas{position:relative;order:2;width:calc(100% + 2*var(--marge));margin:12px calc(-1*var(--marge)) 0;height:190px;flex:1 0 190px}.op-titel,.op-knop{position:relative;left:auto;top:auto;bottom:auto}.op-titel h1{font-size:clamp(4.5rem,25.5vw,8rem)}.op-titel p{margin-top:12px;max-width:30ch}.op-knop{order:3;margin-top:16px;flex-wrap:wrap}.op-knop .knop{flex:1 0 auto;padding:0 12px}
  .fams{padding-top:0}}
@@ -289,12 +317,14 @@ dialog{width:min(640px,calc(100vw - 32px));max-height:min(720px,84vh);max-height
  .kaartvak{height:56vh}.kaart-mini{display:none}.kaartzij h1{font-size:2.5rem}}
 /* tot 620 px: een gsm. De vijf weergaven staan dan onderaan, zoals op het cv; een half venster op een pc houdt het menu bovenaan */
 @media(max-width:620px){
+ .jaren-kop{padding:0 var(--marge) 8px}.jaren-snel{gap:4px}.jaren-snel .knop{flex:1 1 auto;padding:0 4px}
+ .werk .om{order:1}
  :root{--marge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--khoog:56px;--t-klein:.81rem;--t-ui:.875rem;--t-koptekst:1.06rem;--bh:calc(60px + env(safe-area-inset-bottom))}body{padding-bottom:var(--bh)}body[data-w=simpel]{padding-bottom:env(safe-area-inset-bottom)!important}
  .menu{position:fixed;inset:auto 0 0;z-index:41;margin:0;gap:0;height:var(--bh);padding:4px 4px env(safe-area-inset-bottom);border-top:1px solid var(--lijn)}.menu::before{content:"";display:block;position:absolute;inset:0;z-index:-1}.lijntje{display:none}
  @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) and (color:color-mix(in srgb,red,blue)){.menu::before,.kop::before{background-color:color-mix(in srgb,var(--bg) 66%,transparent)}}
  .menu a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-size:.6875rem;line-height:1.2}.menu a svg{display:block;width:24px;height:24px}.menu a[aria-current]{color:var(--ink)}.menu a[aria-current] svg{stroke:var(--toon)}.menu a[aria-current] .vul{fill:var(--toon);fill-opacity:.22}
  .rechts{margin-left:auto}.merk{font-size:1.2rem;letter-spacing:.02em}
- .blok{padding:44px var(--marge) 0}.blok:last-child{padding-bottom:44px}.vlak{padding:20px}.luiken{gap:12px}.luik{min-height:0}.luik .beeld{height:104px}.luik b{font-size:1.35rem;padding:12px 12px 2px}.luik b .pijl{display:none}.luik>span:last-child{padding:0 12px 12px;font-size:var(--t-klein);line-height:1.4}.luik .cijfer{font-size:4.6rem;padding:0 12px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px}
+ .blok{padding:44px var(--marge) 0}.blok:last-child,.luiken{padding-bottom:44px}.vlak{padding:20px}.luiken{gap:12px}.luik{min-height:0}.luik .beeld{height:104px}.luik b{font-size:1.35rem;padding:12px 12px 2px}.luik b .pijl{display:none}.luik>span:last-child{padding:0 12px 12px;font-size:var(--t-klein);line-height:1.4}.luik .cijfer{font-size:4.6rem;padding:0 12px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px}
  .fams{padding-top:44px}.fam .fam-as{margin:0 0 4px}.fam a{grid-template-columns:1fr auto;padding:12px 0;gap:8px 12px}.fam-lijn{grid-column:1/-1;height:20px}.fam b{font-size:1.4rem}
  .dag li{grid-template-columns:3.2rem 1fr;gap:12px}.dag li b{font-size:1.5rem}
  .portret h1{font-size:2.75rem}.werk{gap:12px}.werk>.wissel{flex:1}.werk .wissel :is(a,button){min-height:36px;padding:4px 8px}.leg{flex-direction:column}
@@ -310,7 +340,7 @@ dialog{width:min(640px,calc(100vw - 32px));max-height:min(720px,84vh);max-height
 @media(max-width:360px){.tel th{white-space:normal}.tel :is(th,td){padding-right:12px}.s-ouders{grid-template-columns:1fr}.s-tak{display:none}}
 @media(max-height:620px) and (min-width:761px){.opening{min-height:480px}.filters .tak-lijst{display:grid;grid-template-columns:1fr 1fr}.tak-lijst button{gap:8px;padding:6px 4px;font-size:var(--t-ui);white-space:nowrap}.tak-lijst i{width:12px}}
 /* een gsm die dwars ligt: het kaartje wordt breder dan hoog, met de twee knoppen naast elkaar */
-@media(max-height:480px){.kaartje{top:12px;bottom:auto;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);padding:12px 20px 16px}.kaartje h2{margin:0 0 4px;font-size:1.6rem}.kaartje p+p{margin-top:4px}.kaart-doe{display:flex;gap:8px}.kaart-doe .knop{flex:1;padding:0 8px}.mini{display:none}}
+@media(max-height:480px){.jaren{padding-top:8px}.jaren-kop{padding-bottom:8px}.jaren-kop :is(p,output){display:none}.kaartje{top:12px;bottom:auto;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);padding:12px 20px 16px}.kaartje h2{margin:0 0 4px;font-size:1.6rem}.kaartje p+p{margin-top:4px}.kaart-doe{display:flex;gap:8px}.kaart-doe .knop{flex:1;padding:0 8px}.mini{display:none}}
 
 /* ---------- Minder beweging, hoog contrast, afdrukken ---------- */
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}

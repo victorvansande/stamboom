@@ -3,6 +3,8 @@ const [ID,V,NM,GB,GP,OV,OP,J,D,F,M,Z,TK,S,G,K,Y,SRC,NOTA,RUW]=Array(20).keys(), 
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)], main=$('#main');
 const esc=s=>String(s??'').replace(/'/g,'’').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const bewaar=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}, lees=(k,a)=>{try{return localStorage.getItem(k)??a}catch{return a}};
+// de richting van de boom: gewoon staat Roger links, omgedraaid (om) staan de oudste voorouders links
+let om=lees('om','0')=='1';const zetOm=()=>document.documentElement.toggleAttribute('data-om',om);zetOm();
 const stil=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IX=new Map(N.map((p,i)=>[String(p[ID]),i]));
 const KIN=N.map(()=>[]); N.forEach((p,i)=>p[K]>=0&&KIN[p[K]].push(i));
@@ -39,7 +41,8 @@ const partner=i=>{const k=N[i][K];if(k<0)return null;const [f,m]=[N[k][F],N[k][M
 const leeftijd=i=>{const p=N[i];if(!p[D]||!p[GB])return null;const a=p[GB],b=p[OV];
   if(vast(a)&&vast(b)){const [d,m,j]=a.split('-').map(Number),[e,n,k]=b.split('-').map(Number);return [k-j-(n<m||(n==m&&e<d)?1:0),1]}
   const l=p[D]-p[J];return l>=0&&l<110?[l,0]:null};
-const eind=i=>{const p=N[i];return p[D]>p[J]&&p[D]<p[J]+110?p[D]:p[J]+60};
+// zonder sterfdatum schatten we zestig jaar. Rogers lijn loopt gewoon door tot nu
+const eind=i=>{if(!i)return new Date().getFullYear();const p=N[i];return p[D]>p[J]&&p[D]<p[J]+110?p[D]:p[J]+60};
 
 // grote gebeurtenissen uit de streek, om een leven te plaatsen
 const TOEN=[[1302,'de Guldensporenslag bij Kortrijk'],[1384,'Vlaanderen dat bij Bourgondië kwam'],[1482,'de dood van Maria van Bourgondië, na een val van haar paard bij Wijnendale'],[1500,'de geboorte van keizer Karel in Gent'],[1566,'de Beeldenstorm'],[1585,'de val van Antwerpen'],[1604,'het einde van het beleg van Oostende'],[1648,'de Vrede van Münster'],[1709,'de Grote Winter van 1709'],[1713,'de Vrede van Utrecht, waarna onze streken Oostenrijks werden'],[1789,'de Franse Revolutie'],[1795,'de inlijving van onze streken bij Frankrijk'],[1798,'de Boerenkrijg'],[1815,'de slag bij Waterloo'],[1830,'de onafhankelijkheid van België'],[1838,'de eerste trein naar Brugge'],[1845,'de aardappelziekte en de hongerjaren in Vlaanderen'],[1914,'het begin van de Eerste Wereldoorlog'],[1940,'het begin van de Tweede Wereldoorlog']];
@@ -83,6 +86,8 @@ const km=(a,b)=>{const p=PL[a],q=PL[b];return p&&q?Math.hypot(p[1]-q[1],p[2]-q[2
 
 // het gekozen vlak in een .wissel, en het lijntje onder het menu, glijden naar hun plaats
 const glijd=(e=document)=>$$('.wissel',e).forEach(w=>{const a=$('[aria-pressed=true],[aria-current]',w);if(!a)return;w.style.setProperty('--sx',a.offsetLeft+'px');w.style.setProperty('--sb',a.offsetWidth+'px');if(!w.classList.contains('klaar'))requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('klaar')))});
+// iets wisselen zonder dat er veel tegelijk beweegt: het vaagt uit, wisselt en komt terug
+const vaag=(e,doe)=>{if(stil()||document.hidden)return doe();const a=e.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in',fill:'forwards'});a.onfinish=()=>{doe();a.cancel();e.animate([{opacity:0},{opacity:1}],{duration:340,easing:'ease-out'})}};
 const vulLijn=r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');
 // de laatst bekeken mensen, voor het zoekvenster
 const laatst=()=>lees('laatst','').split(',').filter(k=>IX.has(k)), onthoud=i=>bewaar('laatst',[String(N[i][ID]),...laatst().filter(k=>k!=N[i][ID])].slice(0,7).join(','));

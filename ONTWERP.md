@@ -18,7 +18,15 @@ Knoppen zijn 44 px hoog, de kleine 36, met een onzichtbaar raakvlak eromheen. Oo
 
 Op de startpagina is de boom overal aan te wijzen (Victors vraag). De knoppen staan daarom in een eigen strook eronder, nooit erover, en de titel laat de muis door. Komt er iets bij, zet het dan ook buiten de boom.
 
-Niets beweegt uit zichzelf, behalve de opening van een seconde op de startpagina. De rest volgt op een klik.
+Niets beweegt uit zichzelf, behalve de opening van de startpagina. Daar groeit de boom vanaf Roger tot de oudste voorouders, en halverwege verschijnt "Caerels". Dat duurt twee seconden, speelt enkel de eerste keer per bezoek en valt weg voor wie minder beweging vraagt. Langer mag niet (Victors vraag: kort en krachtig). De rest volgt op een klik.
+
+## Namen op de boom
+
+De acht families staan in de titelletter en in de kleur van hun tak, op een recht stuk van die tak dat er plaats voor laat. Een persoon staat in de gewone letter en in de inktkleur. Waar een naam toch over een lijn valt, vervaagt de lijn zacht rond de letters. Een harde omlijning vond Victor lelijk. In de code: eerst alle vervaging, dan pas alle letters, want anders gomt de ene naam de andere weg.
+
+## Wie dit maakte
+
+De stamboom is het werk van Roger. Dat Victor Van Sande, zijn kleinkind, de website maakte, staat op drie plekken en nergens anders: in de voettekst van de startpagina, in de uitleg onder Verhalen en in de mail die iemand doorstuurt. Telkens één gewone zin, zonder link of logo.
 
 Een schakelaar met twee standen wisselt waar je ook klikt. Een keuze uit drie of meer niet.
 
@@ -54,13 +62,16 @@ De persoon staat links in het paneel, zijn voorouders ernaast: één kolom per g
 
 Wie geen bekende ouders heeft, krijgt geen lege pagina. Dan komt de tak in beeld waar die persoon bij hoort, van iemand een paar generaties dichter bij Roger, met de persoon op een vlak en rechts twee gestippelde plaatsen: vader niet gevonden, moeder niet gevonden. Zo zie je dat het een einde is en geen fout.
 
+## Links of rechts
+
+Roger staat gewoon links en de oudste voorouders rechts. Met "Draai om" is het andersom, zodat je van oud naar jong leest en elk kind rechts van zijn ouders staat (Victors vraag). De knop staat bij de stamtafel en bij "Alles", de keuze geldt overal en blijft bewaard. Op een gsm staan de ouders dan boven het kind. De tijdlijn en "Jaren" hebben de knop niet: daar loopt de tijd altijd van links naar rechts. Ook op papier blijft Roger links, onder zijn naam.
+
 ## De hele boom
 
 Op "Alles" zijn 2.294 namen te klein om te lezen. In het paneel staat daarom wat er gebeurt met wie je aanwijst, en die keuze blijft bewaard:
 
 - **Groter** (de standaard) werkt zoals de apps op een Apple Watch: rond de muis rekt de boom op tot de namen leesbaar zijn. Enkel de buurt maakt plaats, de rest blijft staan. Er is niets om te leren, dus dit is ook de duidelijkste keuze voor wie de computer minder kent.
 - **Hele tak** klapt de tak open van wie je aanwijst, als een boompje op een blad boven de rest. Bij "Jaren" krijgt daar iedereen een eigen regel.
-- **Vergrootglas**: een rond glas volgt de muis en blijft bij de dichtste persoon.
 - **Niets**: de boom blijft zoals hij is.
 
 Op een aanraakscherm hou je een vinger even op de boom, en gaat het over de plek erboven. Afspraken voor deze beweging:
@@ -71,9 +82,18 @@ Op een aanraakscherm hou je een vinger even op de boom, en gaat het over de plek
 - er is één naam per persoon. De kleine naam groeit op zijn plaats uit tot de grote en krimpt weer als je verder gaat; twee namen over elkaar gaf een flits.
 - er gaat pas een andere buurt open als de muis tot rust komt, hoogstens één per 0,3 seconde.
 - staat de naam van wie je aanwijst er al leesbaar, dan blijft alles stil. Anders glijdt een naam weg net als je erop mikt.
-- een klik toont het kaartje en laat het overzicht staan. Inzoomen gebeurt met de knop in dat kaartje.
+- een klik toont het kaartje en laat het overzicht staan. Inzoomen gebeurt met de knop in dat kaartje. Het kaartje komt links of rechts, zodat het nooit op die persoon ligt.
 - een naam staat nooit over een andere naam of een stip, en stippen worden kleiner waar ze anders samenklonteren.
 - wie je aanwijst, staat altijd ook voluit onderaan, op dezelfde plek.
+
+Bij "Jaren" staat bovenaan een balk met twee jaartallen, het eerste en het laatste jaar dat je ziet. Afspraken daarvoor:
+
+- het begint met alle jaren. Wie minder wil zien, versleept een jaartal, of kiest een periode in één klik: tot 1400, 1400 tot 1800, 1800 tot nu.
+- een jaartal is een zwarte knop met pijltjes, zodat je ziet dat hij schuift. Het werkt ook met de pijltjes van het toetsenbord. Wat erachter ligt, toont hoeveel mensen er toen leefden.
+- de boom schuift mee terwijl je sleept, en rechts staat hoeveel voorouders er in beeld zijn. Bij weinig mensen verschijnen de namen vanzelf.
+- het wiel, de zoomknoppen en slepen in de boom veranderen dezelfde twee jaartallen. Er is dus maar één manier waarop iets in beeld komt.
+- valt het begin van de acht families buiten beeld, dan staan hun namen aan de rechterrand, op de hoogte van hun lijnen. Ze vagen weg zolang je iemand aanwijst.
+- "Wie leefde er in" staat er niet: daar dient de balk al voor.
 
 Het paneel links klapt in met "Verberg", zodat enkel de boom overblijft. Dan staat er een zwarte knop "Toon opties" linksonder, op de hoogte van de zoomknoppen, waar de boom nooit komt. De keuze blijft bewaard.
 
@@ -99,7 +119,7 @@ Wat over de pagina ligt (het paneel, het kaartje van een persoon, zoeken, mailen
 
 ## Afgewezen
 
-Foto's, een waaier (te speels), "Wie ben jij?" (enkel Roger gebruikt de site), voorlezen in de eenvoudige versie, en alles wat Roger niet gebruikt om te kijken: een deelknop per persoon, "Vraag het rond", een toevallige voorouder, een filter op bevestigde namen, een knop om af te drukken (Ctrl+P werkt wel), trillen op gsm. Ook afgewezen: een gekleurde waas achter de boom op de startpagina (de grond is er effen), em-dashes en koppen in de vorm "van X tot Y". De zinnen zijn gewoon en kort.
+Foto's, een waaier (te speels), een vergrootglas in "Alles" (verwarrend, "Groter" doet hetzelfde beter), een witte of zwarte omlijning rond namen, "Wie ben jij?" (enkel Roger gebruikt de site), voorlezen in de eenvoudige versie, en alles wat Roger niet gebruikt om te kijken: een deelknop per persoon, "Vraag het rond", een toevallige voorouder, een filter op bevestigde namen, een knop om af te drukken (Ctrl+P werkt wel), trillen op gsm. Ook afgewezen: een gekleurde waas achter de boom op de startpagina (de grond is er effen), em-dashes en koppen in de vorm "van X tot Y". De zinnen zijn gewoon en kort.
 
 ## Bouw
 
