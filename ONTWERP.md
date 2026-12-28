@@ -69,6 +69,10 @@ De breedte en de hoogte zoomen apart, want de boom is veel hoger dan breed. De k
 
 Ze opent op de streek tussen Brugge en Tielt. Een kaartje van heel België toont waar dat ligt, met Herentals erop, en een wijzer op de rand geeft de richting en de afstand naar Herentals. Van dichtbij komen de gemeentegrenzen erbij. Een naam verschijnt enkel als er plaats voor is.
 
+De knop onderaan heeft drie standen: de streek, heel België en heel Europa. Europa is er voor de adel, die goud kleurt; van dichtbij staan zijn lijnen zwak, anders verdwijnt de streek eronder. Tot 1500 gaat de schuiver per eeuw, daarna per 25 jaar, en de kaart vliegt vanzelf naar waar de mensen van dat tijdvak zitten.
+
+Elke cirkel is een geboorteplaats, of de plaats van overlijden als de geboorteplaats niet bekend is. Onder "Wat er nog ontbreekt" staat hoeveel mensen een plaats hebben, en dat de kant van Maria Bosmans leeg is. Dat blijft staan: zonder die uitleg lijkt het alsof iedereen uit West-Vlaanderen kwam.
+
 ## Half venster
 
 Boven 620 px blijft het menu bovenaan, ook in een half venster op een pc. Tot 620 px is het een gsm en staan de vijf weergaven onderaan. De andere grenzen zijn 1180, 900 en 760 px.
@@ -88,7 +92,7 @@ Geen framework en geen build. De browser laadt deze bestanden, in deze volgorde:
 | `veld.js` | de hele boom op een canvas, voor de startpagina en "Alles" |
 | `boom.js` | stamtafel en tijdlijn, en alles over één persoon |
 | `paginas.js` | de start, Alles, Namen en de eenvoudige versie |
-| `kaart.js`, `verhalen.js` | de kaart en de verhalen; `gemeenten.svg` laadt pas bij het inzoomen op de kaart |
+| `kaart.js`, `verhalen.js` | de kaart en de verhalen; `gemeenten.svg` en `europa.svg` laden pas als de kaart ze nodig heeft |
 | `app.js` | adressen, zoeken, licht en donker, afdrukken, meenemen |
 
 Verhoog `?v=` in `index.html` bij elke wijziging. Jekyll sluit alles uit dat begint met een naam in `exclude` van `_config.yml`: geef een bestand van de site dus nooit zo'n naam.

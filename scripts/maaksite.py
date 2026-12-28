@@ -26,7 +26,7 @@ def tak(n):
     while n<16: n*=2
     while n>=32: n//=2
     return n-16
-U=[]; WP={}
+U=[]; WP={}; WD=json.load(open('wd/plek.json'))  # waar de adel geboren en gestorven is, volgens Wikidata
 for i,x in enumerate(N):
     q=P[x['k']] if not x['a'] else {}; r=(R.get(x['k']) or [None])[0] if not x['a'] else None
     if r: f,m=ix.get(r['f']),ix.get(r['m'])
@@ -37,8 +37,9 @@ for i,x in enumerate(N):
     gb,ov=(q.get('g') or ('' if q.get('nota') else x['gb'])),(q.get('o') or ('' if q.get('nota') else x['ov']))
     src=list(dict.fromkeys((q.get('src') or [])+((r or {}).get('src') or [] if x['nr']!=759 else [])+(x.get('osrc') or [])))
     if x.get('q'): WP[i]=[x['q']]+(x['wp'] or [])
+    pl=WD['mens'].get(x.get('q'),{}) if x['a'] else {'g':q.get('gp'),'o':q.get('op')}
     ruwe=ruw(q.get('ruw')) if not x['a'] else (x['raw'] if x['raw'] and x['raw']!=x['n'] else '')
-    U.append([x['nr'] or x['cel'],x['v'].split(' (')[0],x['n'],gb,q.get('gp') or '',ov,q.get('op') or '',x['j'],(x['d'] or 0) if ov or x['a'] else 0,-1 if f is None else f,-1 if m is None else m,z,8 if x['a'] else tak(x['nr']),x['s'],x['g'],-1 if x['kind'] is None else x['kind'],Y[i],src,nota,ruwe])
+    U.append([x['nr'] or x['cel'],x['v'].split(' (')[0],x['n'],gb,pl.get('g') or '',ov,pl.get('o') or '',x['j'],(x['d'] or 0) if ov or x['a'] else 0,-1 if f is None else f,-1 if m is None else m,z,8 if x['a'] else tak(x['nr']),x['s'],x['g'],-1 if x['kind'] is None else x['kind'],Y[i],src,nota,ruwe])
 ids=[u[0] for u in U]; assert len(set(ids))==len(ids)
 huw={}
 for k,v in D['X'].items():
@@ -48,7 +49,10 @@ gez={}
 for g in json.load(open('zijtakken.json')):
     if g['kind'] in ix: gez[ix[g['kind']]]=[[k['v'],k['d'],k['pl'],1 if k['lijn'] else 0] for k in g['kinderen']]
 C=json.load(open('kaart/plaatsen.json'))  # gemeenten uit GeoNames
-C.update({'Lapscheure':(3.3528,51.2747),'Zande':(2.9233,51.1197),'Knokke':C.get('Knokke-Heist') or C.get('Knokke')})
+C.update({'Lapscheure':(3.3528,51.2747),'Zande':(2.9233,51.1197),'Knokke':C.get('Knokke-Heist') or C.get('Knokke'),'Chemy (Fr.)':(2.9883,50.5306)})
+for n,(a,b) in WD['punt'].items():
+    if n in C: assert abs(C[n][0]-a)+abs(C[n][1]-b)<.12,(n,C[n],a,b)
+    else: C[n]=(a,b)
 land=json.load(open('kaart/land.json')); al={'Brugge Sint-Anna':'Brugge','Brugge OLV 1':'Brugge','Zandvoorde/Oostende':'Zandvoorde','Sint-Kruis of Ruddervoorde':'Sint-Kruis'}
 PL={}; mis=set()
 for p in sorted({u[k] for u in U for k in(4,6)}|{h[1] for h in huw.values()}):

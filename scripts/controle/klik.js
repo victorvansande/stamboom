@@ -103,6 +103,16 @@ async function alles(b) {
   const jaar = () => p.evaluate(() => $('.tijdvak input').value), voor = await jaar();
   await p.click('[data-speel]'); await wacht(2600);
   ok('de kaart speelt af', voor != await jaar());
+  // drie standen: de streek, heel België en heel Europa; een vroege eeuw brengt je vanzelf naar Europa
+  await naar('#/namen'); await naar('#/kaart');
+  const stand = () => p.evaluate(() => $('.kaart').classList.contains('europa') ? 'europa' : $('.kaart').classList.contains('ver') ? 'belgie' : 'streek');
+  const standen = [await stand()];
+  for (let n = 0; n < 3; n++) { await p.click('[data-kz="0"]'); await wacht(1300); standen.push(await stand()); }
+  ok('de kaart gaat van de streek naar België, naar Europa en terug', standen.join() == 'streek,belgie,europa,streek', standen.join());
+  await p.evaluate(() => { const r = $('.tijdvak input'); r.value = 5; r.dispatchEvent(new Event('input')); }); await wacht(1400);
+  ok('een vroege eeuw toont Europa met de adel', await stand() == 'europa' && await p.evaluate(() => $$('.plaatsen circle.adel').length > 9), await p.textContent('.tijdvak output'));
+  await p.click('.gaten summary');
+  ok('de kaart zegt wat er ontbreekt', /van de 759 familieleden.*Maria Bosmans/s.test(await p.textContent('.gaten')));
   await naar('#/kaart/Brugge');
   ok('de kaart opent op een plaats', /Brugge/.test(await p.textContent('.pl-kop')));
   await p.click('.pl-kop button'); await wacht(200);

@@ -1,4 +1,4 @@
-"""Maakt gegevens/kaart/land.json en gemeenten.svg: de kaart van België voor de site, in de eenheden van de site.
+"""Maakt gegevens/kaart/land.json, gemeenten.svg en europa.svg: de kaart voor de site, in de eenheden van de site.
 
 x = (lengte - 2,62) * 1000 en y = (51,40 - breedte) * k, dus één eenheid is zo'n 70 meter.
 Bronnen: gegevens/kaart/belgium-topojson.json (gemeenten, B. Mesuere, CC0) en buren.json (Natural Earth,
@@ -31,8 +31,8 @@ def pad(p,dicht=False):
 
 # ---------- buren, Schelde en Maas uit Natural Earth ----------
 if len(sys.argv)>1:
-    def knip(r):
-        for as_,g,kant in ((0,VAK[0],1),(0,VAK[1],-1),(1,VAK[2],1),(1,VAK[3],-1)):
+    def knip(r,vak=VAK):
+        for as_,g,kant in ((0,vak[0],1),(0,vak[1],-1),(1,vak[2],1),(1,vak[3],-1)):
             uit=[]; bin_=lambda p:(p[as_]-g)*kant>=0
             for i,b in enumerate(r):
                 a=r[i-1]
@@ -56,6 +56,15 @@ if len(sys.argv)>1:
                 l=[[round(a,4) for a in p[:2]] for p in l if VAK[0]<=p[0]<=VAK[1] and VAK[2]<=p[1]<=VAK[3]]
                 if len(l)>1: uit['rivieren'].setdefault(n,[]).append(l)
     json.dump(uit,open('buren.json','w'),separators=(',',':'))
+    # Europa, voor de adel: grof, want het dient enkel als je ver uitzoomt. Eilandjes van minder dan 30 km vallen weg
+    e=''
+    for f in laad('ne_10m_admin_0_countries'):
+        g=f['geometry']; vl=g['coordinates'] if g['type']=='MultiPolygon' else [g['coordinates']]
+        for r in vl:
+            h=[(X(a),Y(b)) for a,b in knip([list(p[:2]) for p in r[0]],(-14,62,29,66))]
+            if len(h)>6 and max(max(q[k] for q in h)-min(q[k] for q in h) for k in(0,1))>430:
+                m=len(h)//2; e+=pad(dun(h[:m],28)+dun(h[m:],28),True)
+    open('../../europa.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg"><path id="e" vector-effect="non-scaling-stroke" d="{e}"/></svg>\n'); print('europa.svg',len(e))
 
 # ---------- België: elke boog hoort bij één of twee gemeenten ----------
 T=json.load(open('belgium-topojson.json')); (sx,sy),(tx,ty)=T['transform']['scale'],T['transform']['translate']; B=[]

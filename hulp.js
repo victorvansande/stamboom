@@ -69,12 +69,18 @@ const SX=i=>4+GX[N[i][G]]*190, SY=i=>6+(({0:.5,1:.47,2:.6})[i]??N[i][Y])*88, tak
 {const p={};for(const i of N.keys())if(i)p[N[i][TK]]=(p[N[i][TK]]||'')+tak1(N[i][K],i);
  document.body.insertAdjacentHTML('afterbegin',`<svg class="defs" aria-hidden="true"><defs><g id="g-sil">${Object.entries(p).map(([t,d])=>`<path style="stroke:var(--t${t<0?'x':t})" d="${d}"/>`).join('')}</g><path id="g-be" vector-effect="non-scaling-stroke" d="${LAND.be}"/><path id="g-buur" d="${LAND.buur}"/><path id="g-prov" vector-effect="non-scaling-stroke" d="${LAND.prov}"/></defs></svg>`)}
 const silhouet=i=>{const r=i==null?[]:pad(i);return `<svg class="sil" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use class="gewoon" href="#g-sil"/>${r.length?`<path class="weg" d="${r.slice(0,-1).map((q,n)=>tak1(r[n+1],q)).join('')}"/>`:''}</svg>`};
-const land=vb=>`viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use class="buur" href="#g-buur"/><use class="land" href="#g-be"/><use class="prov" href="#g-prov"/>`;
-// waar iemand geboren is (of stierf), op de kaart van de streek
-const plaats=i=>{const p=N[i],q=PL[p[GP]]||PL[p[OP]];return q&&{n:q[0],x:q[1],y:q[2],geb:!!PL[p[GP]]}};
+// Europa ligt eronder als grove kaart, met een gat waar de fijne kaart van België en de buren komt
+const EU='<use class="eu" href="europa.svg?v=1#e"/><rect class="zeevak" x="-918" y="-1272" width="5596" height="4934"/>';
+const land=(vb,eu='')=>`viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${eu}<use class="buur" href="#g-buur"/><use class="land" href="#g-be"/><use class="prov" href="#g-prov"/>`;
+// waar iemand op de kaart staat: waar hij geboren is, of anders waar hij stierf
+const plaatsVan=i=>PL[N[i][GP]]||PL[N[i][OP]];
+const plaats=i=>{const q=plaatsVan(i);return q&&{n:q[0],x:q[1],y:q[2],geb:!!PL[N[i][GP]]}};
 // steden om je te oriënteren, ook als er niemand uit de boom vandaan komt
 const steden=(weg,rand,links)=>`<g class="steden">${LAND.steden.filter(([n,x,y])=>x>links&&!weg.some(q=>Math.abs(q[1]-x)<rand&&Math.abs(q[2]-y)<rand*.5)).map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="6"/><text x="${x+(x>900?-16:16)}" y="${y+10}" text-anchor="${x>900?'end':'start'}">${n}</text>`).join('')}</g>`;
-const lokaal=(q,vb,naast)=>`<svg ${land(vb)}${naast?steden([['',q.x,q.y]],170,+vb.split(' ')[0]+20):''}<g class="lok"><circle cx="${q.x}" cy="${q.y}" r="17"/>${naast?`<text x="${q.x+(q.x>760?-30:30)}" y="${q.y+11}" text-anchor="${q.x>760?'end':'start'}">${q.n}</text>`:''}</g></svg>`;
+// ligt de plaats buiten de streek, dan past het beeld zich aan: de plaats en de streek staan er allebei op
+const lokaal=(q,vb,naast)=>{let [a,b,w,h]=vb.split(' ').map(Number),k=1;const ver=q.x<a||q.x>a+w||q.y<b||q.y>b+h,l=q.x>(ver?540:760);
+  if(ver){k=Math.max(2.6,Math.abs(q.x-540)*1.7/w,Math.abs(q.y-500)*1.7/h);a=(q.x+540-w*k)/2;b=(q.y+500-h*k)/2;w*=k;h*=k}
+  return `<svg ${land([a,b,w,h].map(Math.round).join(' '),ver?EU:'')}${naast&&!ver?steden([['',q.x,q.y]],170,a+20):''}<g class="lok" transform="translate(${q.x} ${q.y}) scale(${k.toFixed(2)})"><circle r="17"/>${naast?`<text x="${l?-30:30}" y="11" text-anchor="${l?'end':'start'}">${q.n}</text>`:''}</g></svg>`};
 const km=(a,b)=>{const p=PL[a],q=PL[b];return p&&q?Math.hypot(p[1]-q[1],p[2]-q[2])*Math.cos(51.1*Math.PI/180)*.11132:null};
 
 // het gekozen vlak in een .wissel, en het lijntje onder het menu, glijden naar hun plaats

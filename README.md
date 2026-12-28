@@ -74,7 +74,7 @@ Daarna maakt één commando alles opnieuw, in een halve minuut:
 
 De scripts in `zoekwerk/` lezen pagina's die eerst opgehaald moeten worden. Die staan hier niet, want ze zijn van de sites zelf. Van Wikidata (CC0) staat het deel dat nodig is in `gegevens/wd/`.
 
-Voor de kaart staan de gemeenten uit [GeoNames](https://www.geonames.org/) (CC BY 4.0) in `gegevens/kaart/`, samen met de grenzen: gemeenten en provincies uit [belgium-topojson](https://github.com/bmesuere/belgium-topojson) van B. Mesuere (CC0), en de buurlanden, de Schelde en de Maas uit [Natural Earth](https://www.naturalearthdata.com/) (publiek domein). `python3 scripts/kaart.py` maakt daaruit `gegevens/kaart/land.json` en `gemeenten.svg`; daarna zet `scripts/maaksite.py` de landen in `personen.js`.
+Voor de kaart staan de gemeenten uit [GeoNames](https://www.geonames.org/) (CC BY 4.0) in `gegevens/kaart/`, samen met de grenzen: gemeenten en provincies uit [belgium-topojson](https://github.com/bmesuere/belgium-topojson) van B. Mesuere (CC0), en de buurlanden, de Schelde en de Maas uit [Natural Earth](https://www.naturalearthdata.com/) (publiek domein). `python3 scripts/kaart.py` maakt daaruit `gegevens/kaart/land.json`, `gemeenten.svg` en `europa.svg`; daarna zet `scripts/maaksite.py` de landen in `personen.js`. Waar de adel geboren en gestorven is, komt van Wikidata: `scripts/zoekwerk/wd/plek.py` haalt het op en schrijft `gegevens/wd/plek.json`. Een streek of een graafschap telt niet als plaats.
 
 ## Bronnen
 
