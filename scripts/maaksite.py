@@ -58,6 +58,6 @@ for p in sorted({u[k] for u in U for k in(4,6)}|{h[1] for h in huw.values()}):
     else: mis.add(p)
 print('zonder plaats op de kaart',mis)
 J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
-open('personen.js','w').write(f"// gemaakt met scripts/maaksite.py, niet met de hand aanpassen\nconst N={J(U)};\nconst BR={J(D['BR'])};\nconst HUW={J(huw)};\nconst GEZ={J(gez)};\nconst PL={J(PL)};\nconst WP={J(WP)};\nconst ADEL_TEL={J(AW['TEL'])};\nconst LAND={J({k:land[k] for k in('be','nl','fr')})};\n")
+open('personen.js','w').write(f"// gemaakt met scripts/maaksite.py, niet met de hand aanpassen\nconst N={J(U)};\nconst BR={J(D['BR'])};\nconst HUW={J(huw)};\nconst GEZ={J(gez)};\nconst PL={J(PL)};\nconst WP={J(WP)};\nconst ADEL_TEL={J(AW['TEL'])};\nconst LAND={J({k:land[k] for k in('be','prov','buur','lux','water','steden')})};\n")
 from collections import Counter
 print(len(U),len(huw),len(gez),Counter(u[12] for u in U))

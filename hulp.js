@@ -31,11 +31,8 @@ const vrouw=i=>N[i][S]=='m', hij=i=>vrouw(i)?'zij':'hij', Hij=i=>vrouw(i)?'Zij':
 const n1=(n,e,m)=>n+' '+(n==1?e:m), dui=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 
 // Wie kijkt er? 0 = Roger zelf, 1 = kind, 2 = kleinkind, 3 = achterkleinkind: elke verwantschap schuift mee op
-let kijk=+lees('kijk',0);
-const KIJK=['Vanuit Roger','Ik ben een kind van Roger','Ik ben een kleinkind van Roger','Ik ben een achterkleinkind van Roger'];
-const band=i=>{const n=N[i][G]-1+kijk,w=vrouw(i)?'moeder':'vader',v=['zelf','','groot','overgroot','betovergroot'];return n<5?v[n]+(n?w:''):`voor${w}, ${n} generaties terug`};
-const relatie=i=>{const n=N[i][G]-1+kijk,b=band(i);if(!i)return kijk?'Jouw '+b:'Hier begint de stamboom';if(kijk)return 'Jouw '+b;return n<5?b[0].toUpperCase()+b.slice(1)+' van Roger':b[0].toUpperCase()+b.slice(1)};
-const kijkKeuze=()=>`<label class="kijk"><span class="vh">Verwantschap</span><select data-kijk>${KIJK.map((t,n)=>`<option value="${n}"${n==kijk?' selected':''}>${t}</option>`).join('')}</select></label>`;
+const band=i=>{const n=N[i][G]-1,w=vrouw(i)?'moeder':'vader',v=['zelf','','groot','overgroot','betovergroot'];return n<5?v[n]+(n?w:''):`voor${w}, ${n} generaties terug`};
+const relatie=i=>{const n=N[i][G]-1,b=band(i);if(!i)return 'Hier begint de stamboom';return n<5?b[0].toUpperCase()+b.slice(1)+' van Roger':b[0].toUpperCase()+b.slice(1)};
 
 const partner=i=>{const k=N[i][K];if(k<0)return null;const [f,m]=[N[k][F],N[k][M]],p=f==i?m:f;return {p:p>=0?p:null,h:HUW[f+'+'+m]||null}};
 const leeftijd=i=>{const p=N[i];if(!p[D]||!p[GB])return null;const a=p[GB],b=p[OV];
@@ -64,17 +61,20 @@ const tip=(h,x,y)=>{const t=$('#tip');if(!h){t.hidden=true;return}t.innerHTML=h;
 const tipPersoon=i=>`<b>${esc(naam(i))}</b><span>${esc(jaren(i,1))}</span><span>${esc(relatie(i))}</span>`;
 
 // de boom als silhouet, met de weg naar één persoon erop. De vormen staan één keer in de pagina (<defs>).
-const SX=i=>4+(N[i][G]-1)/19*190, SY=i=>6+(({0:.5,1:.47,2:.6})[i]??N[i][Y])*88, tak1=(a,b)=>{const m=(SX(a)+SX(b))/2;return `M${SX(a).toFixed(1)} ${SY(a).toFixed(1)}C${m.toFixed(1)} ${SY(a).toFixed(1)} ${m.toFixed(1)} ${SY(b).toFixed(1)} ${SX(b).toFixed(1)} ${SY(b).toFixed(1)}`};
-{const p={};for(const i of FAM)if(i)p[N[i][TK]]=(p[N[i][TK]]||'')+tak1(N[i][K],i);
- document.body.insertAdjacentHTML('afterbegin',`<svg class="defs" aria-hidden="true"><defs><g id="g-sil">${Object.entries(p).map(([t,d])=>`<path style="stroke:var(--t${t<0?'x':t})" d="${d}"/>`).join('')}</g><path id="g-be" d="${LAND.be}"/><g id="g-buur"><path d="${LAND.nl}"/><path d="${LAND.fr}"/></g></defs></svg>`)}
-const silhouet=i=>{const r=i==null?[]:pad(i).filter(q=>N[q][TK]!=ADEL);return `<svg class="sil" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use class="gewoon" href="#g-sil"/>${r.length?`<path class="weg" d="${r.slice(0,-1).map((q,n)=>tak1(r[n+1],q)).join('')}"/>`:''}</svg>`};
-const land=vb=>`viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use class="buur" href="#g-buur"/><use class="land" href="#g-be"/>`;
+// hoe ver elke generatie van Roger staat (0 tot 1): voorbij de familie dichter op elkaar, en breder waar een tak ver opzij springt
+const GENS=Math.max(...N.map(p=>p[G])), GX=[0,0];
+{const sprong=Array(GENS+1).fill(0);N.forEach((p,i)=>{if(i)sprong[p[G]]=Math.max(sprong[p[G]],Math.abs(p[Y]-N[p[K]][Y]))});
+ for(let g=2;g<=GENS;g++)GX[g]=GX[g-1]+(g<=20?1:.55)+(g>13?Math.max(0,sprong[g]-.09)*7:0);for(let g=2,t=GX[GENS];g<=GENS;g++)GX[g]/=t}
+const SX=i=>4+GX[N[i][G]]*190, SY=i=>6+(({0:.5,1:.47,2:.6})[i]??N[i][Y])*88, tak1=(a,b)=>{const m=(SX(a)+SX(b))/2;return `M${SX(a).toFixed(1)} ${SY(a).toFixed(1)}C${m.toFixed(1)} ${SY(a).toFixed(1)} ${m.toFixed(1)} ${SY(b).toFixed(1)} ${SX(b).toFixed(1)} ${SY(b).toFixed(1)}`};
+{const p={};for(const i of N.keys())if(i)p[N[i][TK]]=(p[N[i][TK]]||'')+tak1(N[i][K],i);
+ document.body.insertAdjacentHTML('afterbegin',`<svg class="defs" aria-hidden="true"><defs><g id="g-sil">${Object.entries(p).map(([t,d])=>`<path style="stroke:var(--t${t<0?'x':t})" d="${d}"/>`).join('')}</g><path id="g-be" vector-effect="non-scaling-stroke" d="${LAND.be}"/><path id="g-buur" d="${LAND.buur}"/><path id="g-prov" vector-effect="non-scaling-stroke" d="${LAND.prov}"/></defs></svg>`)}
+const silhouet=i=>{const r=i==null?[]:pad(i);return `<svg class="sil" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><use class="gewoon" href="#g-sil"/>${r.length?`<path class="weg" d="${r.slice(0,-1).map((q,n)=>tak1(r[n+1],q)).join('')}"/>`:''}</svg>`};
+const land=vb=>`viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use class="buur" href="#g-buur"/><use class="land" href="#g-be"/><use class="prov" href="#g-prov"/>`;
 // waar iemand geboren is (of stierf), op de kaart van de streek
 const plaats=i=>{const p=N[i],q=PL[p[GP]]||PL[p[OP]];return q&&{n:q[0],x:q[1],y:q[2],geb:!!PL[p[GP]]}};
 // steden om je te oriënteren, ook als er niemand uit de boom vandaan komt
-const STEDEN=[['Oostende',300,294],['Brugge',605,304],['Gent',1097,550],['Kortrijk',645,911],['Ieper',266,874]];
-const steden=(weg,rand)=>`<g class="steden">${STEDEN.filter(([n,x,y])=>!weg.some(q=>Math.abs(q[1]-x)<rand&&Math.abs(q[2]-y)<rand*.5)).map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="6"/><text x="${x+(x>900?-16:16)}" y="${y+10}" text-anchor="${x>900?'end':'start'}">${n}</text>`).join('')}</g>`;
-const lokaal=(q,vb,naast)=>`<svg ${land(vb)}${naast?steden([['',q.x,q.y]],170):''}<g class="lok"><circle cx="${q.x}" cy="${q.y}" r="17"/>${naast?`<text x="${q.x+(q.x>760?-30:30)}" y="${q.y+11}" text-anchor="${q.x>760?'end':'start'}">${q.n}</text>`:''}</g></svg>`;
+const steden=(weg,rand,links)=>`<g class="steden">${LAND.steden.filter(([n,x,y])=>x>links&&!weg.some(q=>Math.abs(q[1]-x)<rand&&Math.abs(q[2]-y)<rand*.5)).map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="6"/><text x="${x+(x>900?-16:16)}" y="${y+10}" text-anchor="${x>900?'end':'start'}">${n}</text>`).join('')}</g>`;
+const lokaal=(q,vb,naast)=>`<svg ${land(vb)}${naast?steden([['',q.x,q.y]],170,+vb.split(' ')[0]+20):''}<g class="lok"><circle cx="${q.x}" cy="${q.y}" r="17"/>${naast?`<text x="${q.x+(q.x>760?-30:30)}" y="${q.y+11}" text-anchor="${q.x>760?'end':'start'}">${q.n}</text>`:''}</g></svg>`;
 const km=(a,b)=>{const p=PL[a],q=PL[b];return p&&q?Math.hypot(p[1]-q[1],p[2]-q[2])*Math.cos(51.1*Math.PI/180)*.11132:null};
 
 // het gekozen vlak in een .wissel, en het lijntje onder het menu, glijden naar hun plaats

@@ -26,15 +26,33 @@ Na een klik staat de focus in de nieuwe inhoud. Op de kaart zijn de cirkels er e
 
 ## Onzekerheid
 
-Die blijft altijd zichtbaar. Een streepjeslijn is nog niet bevestigd, en bij elke persoon staat waar zijn ouders vandaan komen. De adel volgt dezelfde labels als de familie.
+Die blijft altijd zichtbaar. Een streepjeslijn is nog niet bevestigd, en bij elke persoon staat waar zijn ouders vandaan komen. De adel volgt dezelfde labels als de familie en staat altijd in de boom: er is geen knop om hem aan of uit te zetten.
 
 ## Eenvoudige versie
 
-Volle zinnen, grote letters, twee keuzes en geen menu. "Vertel verder" gaat vanzelf naar de volgende voorouder. Nieuwe functies horen daar niet in.
+Grote letters, volle zinnen en geen menu, voor wie de familie goed kent en de computer minder. Per persoon staat er wie het is, met de ouders en grootouders, de kinderen, de broers en zussen, wat hij of zij meemaakte, hoe zeker het is en hoe Roger het zelf noteerde. Elke naam in de lijn is een link. Er wordt niets voorgelezen.
+
+## De hele boom
+
+Op "Alles" zijn 2.294 namen te klein om te lezen. Daarom drie manieren om dichter te komen:
+
+- een vergrootglas volgt de muis en klikt vast op de dichtste persoon. Op een aanraakscherm komt het na even ingedrukt houden, boven de vinger. Het is uit te zetten in het paneel.
+- "Zoom in op deze tak" vult het scherm met één persoon en al zijn voorouders, de rest vervaagt.
+- het wiel, knijpen, slepen en het kaartje rechtsonder.
+
+De breedte en de hoogte zoomen apart, want de boom is veel hoger dan breed. De kolommen worden smaller na twintig generaties: daar staat enkel nog de adel.
+
+## Kaart
+
+Ze opent op de streek tussen Brugge en Tielt. Een kaartje van heel België toont waar dat ligt, met Herentals erop, en een wijzer op de rand geeft de richting en de afstand naar Herentals. Van dichtbij komen de gemeentegrenzen erbij. Een naam verschijnt enkel als er plaats voor is.
+
+## Half venster
+
+Boven 620 px blijft het menu bovenaan, ook in een half venster op een pc. Tot 620 px is het een gsm en staan de vijf weergaven onderaan. De andere grenzen zijn 1180, 900 en 760 px.
 
 ## Afgewezen
 
-Foto's, een waaier (te speels), em-dashes en koppen in de vorm "van X tot Y". De zinnen zijn gewoon en kort.
+Foto's, een waaier (te speels), "Wie ben jij?" (enkel Roger gebruikt de site), voorlezen in de eenvoudige versie, em-dashes en koppen in de vorm "van X tot Y". De zinnen zijn gewoon en kort.
 
 ## Bouw
 
@@ -46,7 +64,8 @@ Geen framework en geen build. De browser laadt deze bestanden, in deze volgorde:
 | `hulp.js` | de velden van `personen.js` en hulpjes voor elke weergave |
 | `veld.js` | de hele boom op een canvas, voor de startpagina en "Alles" |
 | `boom.js` | stamtafel en tijdlijn, en alles over één persoon |
-| `paginas.js`, `verhalen.js` | de andere pagina's en de eenvoudige versie |
+| `paginas.js` | de start, Alles, Namen en de eenvoudige versie |
+| `kaart.js`, `verhalen.js` | de kaart en de verhalen; `gemeenten.svg` laadt pas bij het inzoomen op de kaart |
 | `app.js` | adressen, zoeken, licht en donker, afdrukken, meenemen |
 
 Verhoog `?v=` in `index.html` bij elke wijziging. Jekyll sluit alles uit dat begint met een naam in `exclude` van `_config.yml`: geef een bestand van de site dus nooit zo'n naam.

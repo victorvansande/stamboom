@@ -15,6 +15,6 @@ lees('style.css').replace(/\/\*[\s\S]*?\*\//g, c => c.replace(/[^\n]/g, ' ')).sp
     if (naam.trim() == 'box-shadow' && !/none|var\(|inset/.test(w)) meld(i + 1, `losse schaduw: ${waar}`);
   }
 });
-for (const f of ['index.html', 'app.js', 'boom.js', 'hulp.js', 'paginas.js', 'verhalen.js', 'veld.js']) lees(f).split('\n').forEach((r, i) => { if (/—|&mdash;/.test(r)) { fout++; console.log(`${f}:${i + 1}  em-dash`); } });
+for (const f of ['index.html', 'app.js', 'boom.js', 'hulp.js', 'paginas.js', 'kaart.js', 'verhalen.js', 'veld.js']) lees(f).split('\n').forEach((r, i) => { if (/—|&mdash;/.test(r)) { fout++; console.log(`${f}:${i + 1}  em-dash`); } });
 console.log(fout ? `\n${fout} afwijking(en).` : 'Alles volgt de vaste maten.');
 process.exit(fout ? 1 : 0);

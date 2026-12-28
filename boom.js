@@ -2,7 +2,7 @@
 let vorm=lees('vorm','tafel'), diep=+lees('diep',0), podium=null;
 
 function planBoom(i,W){
-  const sm=W<560,tijd=vorm=='tijd',std=sm?3:tijd?3:W>=740?4:3,max=sm?4:tijd?5:W>=1000?6:5,d=Math.max(2,Math.min(max,diep||std)),it=[],as=[];
+  const sm=W<500,tijd=vorm=='tijd',std=sm?3:tijd?3:W>=740?4:3,max=sm?4:tijd?5:W>=1000?6:5,d=Math.max(2,Math.min(max,diep||std)),it=[],as=[];
   // wie langs twee kanten voorouder is, staat er twee keer: s is dan de sleutel van die plek, ks die van het kind eronder
   const al=new Set,loop=(p,k,kind,ks)=>{const s=al.has(p)?p+':'+ks:p;al.add(p);return {p,s,k,kind,ks,o:(k<d?ouders(p):[]).map(q=>loop(q,k+1,p,s))}},w=loop(i,0,-1,-1);let H;
   if(tijd){
@@ -66,7 +66,7 @@ function portret(i){
 const kruim=i=>`<nav class="kruim" aria-label="Weg vanaf Roger"><ol>${pad(i).reverse().map((q,n,a)=>`<li style="--tak:${kleur(q)}">${n<a.length-1?`<a href="#/boom/${N[q][ID]}" title="${esc(naam(q))}">${esc(n&&N[q][TK]!=ADEL?N[q][V].split(' ')[0]:kortNaam(q))}</a>`:`<b aria-current="page">${esc(kortNaam(q))}</b>`}</li>`).join('')}</ol></nav>`;
 function boom(i){
   if(!podium||!podium.el.isConnected){
-    main.className='p-boom';main.innerHTML=`<div class="kruimvak"></div><div class="boomvak"><aside class="portret" aria-live="polite"></aside><section class="rechtervak" aria-label="Voorouders"><div class="werk"><div class="wissel" role="group" aria-label="Vorm"><button data-v="tafel">Stamtafel</button><button data-v="tijd">Tijdlijn</button></div><div class="diep" role="group" aria-label="Aantal generaties"><button data-d="-1" aria-label="Een generatie minder">−</button><output></output><button data-d="1" aria-label="Een generatie meer">+</button></div>${kijkKeuze()}</div><p class="wie" data-leeg=""></p><div class="podium"></div><p class="leg"><span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32"/></svg>gevonden in een akte of andere stamboom</span><span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32" stroke-dasharray="4 5"/></svg>nog niet bevestigd</span><span><b>+ 12</b> zoveel voorouders nog verder terug</span></p></section></div>`;
+    main.className='p-boom';main.innerHTML=`<div class="kruimvak"></div><div class="boomvak"><aside class="portret" aria-live="polite"></aside><section class="rechtervak" aria-label="Voorouders"><div class="werk"><div class="wissel" role="group" aria-label="Vorm"><button data-v="tafel">Stamtafel</button><button data-v="tijd">Tijdlijn</button></div><div class="diep" role="group" aria-label="Aantal generaties"><button data-d="-1" aria-label="Een generatie minder">−</button><output></output><button data-d="1" aria-label="Een generatie meer">+</button></div></div><p class="wie" data-leeg=""></p><div class="podium"></div><p class="leg"><span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32"/></svg>gevonden in een akte of andere stamboom</span><span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32" stroke-dasharray="4 5"/></svg>nog niet bevestigd</span><span><b>+ 12</b> zoveel voorouders nog verder terug</span></p></section></div>`;
     podium=maakPodium($('.podium'))}
   const p=planBoom(i,podium.el.clientWidth);$('.kruimvak').innerHTML=kruim(i);const kr=$('.kruim');kr.scrollLeft=kr.scrollWidth;
   $('.portret').innerHTML=portret(i);const w=$('.wie'),n=AANTAL(i);w.dataset.leeg=n?`<b>${dui(n)}</b> ${n==1?'voorouder':'voorouders'} van ${esc(kortNaam(i))}. Kies een naam om verder terug te gaan.`:`De ouders van ${esc(kortNaam(i))} zijn nog niet gevonden.`;w.innerHTML=w.dataset.leeg;

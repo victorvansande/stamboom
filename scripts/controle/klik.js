@@ -39,8 +39,7 @@ async function boom(b) {
   ok('Weet jij meer', /We zoeken dit/.test(await klembord()));
   await p.click('.daden [data-deel]'); await wacht(200);
   ok('Deel', (await klembord()).endsWith('#/boom/16'));
-  await p.selectOption('.kijk select', { index: 2 }); await wacht(300);
-  ok('verwantschap schuift mee', /^Jouw/.test(await p.textContent('.portret .band')), await p.textContent('.portret .band'));
+  ok('verwantschap met Roger', /van Roger$/.test(await p.textContent('.portret .band')), await p.textContent('.portret .band'));
   await p.click('.gezin a, .feiten a'); await wacht(300);
   ok('na een klik staat de focus in de inhoud', await p.evaluate(() => document.activeElement != document.body));
   await p.click('#modus'); await wacht(1500);
@@ -53,20 +52,31 @@ async function alles(b) {
   await naar('#/heel');
   await p.click('.filters .wissel', { position: { x: 5, y: 5 } }); await wacht(300);
   ok('ordenen per jaar', await p.evaluate(() => V1.s.tijd));
-  await p.check('[data-adel]');
+  ok('de adel staat er altijd bij', await p.evaluate(() => /Adel en oudheid/.test($('.tak-lijst').innerText) && !$('[data-adel]')));
   await p.evaluate(() => { const e = $('.jaarkies input'); e.value = 1650; e.dispatchEvent(new Event('input', { bubbles: true })); });
   ok('wie leefde er in 1650', /1650: ongeveer \d+/.test(await p.textContent('.jaarkies output')), await p.textContent('.jaarkies output'));
   await p.keyboard.press('/'); await wacht(200);
   ok('/ opent het zoeken ook na een klik op een vinkje', await p.evaluate(() => $('#zoek').open)); await p.keyboard.press('Escape');
   await p.evaluate(() => { location.hash = '#/boom/16'; }); await wacht(300);
   await p.goBack(); await wacht(400);
-  ok('Terug: de keuzes staan er nog', await p.evaluate(() => V1.s.tijd && V1.s.adel && V1.s.jaar == 1650 && $('[data-adel]').checked && $('[data-h=tijd]').ariaPressed == 'true' && /1650/.test($('.jaarkies output').textContent)));
+  ok('Terug: de keuzes staan er nog', await p.evaluate(() => V1.s.tijd && V1.s.jaar == 1650 && $('[data-h=tijd]').ariaPressed == 'true' && /1650/.test($('.jaarkies output').textContent)));
 
   await p.evaluate(() => { location.hash = '#/boom/3'; }); await wacht(200);
   await p.evaluate(() => { location.hash = '#/heel/16'; }); await wacht(600);
   ok('wie op een persoon aankomt, ziet die ook met een ander jaar gekozen', await p.evaluate(() => V1.s.tijd && !V1.s.jaar && /Augustinus/.test($('main').textContent)));
 
+  await naar('#/heel'); await p.mouse.move(700, 300); await p.mouse.move(720, 320, { steps: 4 }); await wacht(500);
+  ok('het vergrootglas volgt de muis', await p.evaluate(() => V1.glas.aan && V1.glas.k > 4));
+  await p.evaluate(() => $('[data-glas]').click()); await p.mouse.move(740, 330, { steps: 4 }); await wacht(300);
+  ok('het vergrootglas kan uit', await p.evaluate(() => !V1.glas.aan)); await p.evaluate(() => $('[data-glas]').click());
+  await naar('#/heel/16'); await wacht(500); await p.click('[data-inzoom]'); await wacht(1200);
+  ok('inzoomen op een tak', await p.evaluate(() => V1.zk() > 2), await p.evaluate(() => V1.zk().toFixed(1)));
+  await p.click('.zoomers [data-z="0"]'); await wacht(900);
+  ok('Alles toont weer de hele boom', await p.evaluate(() => V1.zk() == 1));
   await naar('#/kaart');
+  ok('de kaart wijst naar Herentals', /Herentals, \d+ km/.test(await p.textContent('.wijzer')));
+  await p.click('.wijzer'); await wacht(1100);
+  ok('en brengt je erheen', await p.evaluate(() => $('.wijzer').hidden));
   const jaar = () => p.evaluate(() => $('.tijdvak input').value), voor = await jaar();
   await p.click('[data-speel]'); await wacht(2600);
   ok('de kaart speelt af', voor != await jaar());
@@ -131,10 +141,13 @@ async function eenvoudig(b) {
   const maat = () => p.evaluate(() => getComputedStyle($('.s-kern p')).fontSize), voor = await maat();
   await p.tap('[data-letter=".15"]'); await p.tap('[data-letter=".15"]');
   ok('grotere letters zonder overloop', voor != await maat() && await p.evaluate(() => document.documentElement.scrollWidth) <= p.viewportSize().width);
-  await p.tap('[data-verder]'); await wacht(5200);
-  ok('Vertel verder gaat naar de vader', adres() == '/simpel/2', adres());
-  await p.tap('[data-verder]'); const hier = p.url(); await wacht(8000);
-  ok('Stop houdt het tegen', p.url() == hier);
+  ok('niets leest nog voor', await p.evaluate(() => !$('[data-voor],[data-verder]')));
+  await p.tap('.s-ouder'); await wacht(700);
+  ok('de vader opent zijn blad', adres() == '/simpel/2', adres());
+  await naar('#/simpel/16');
+  ok('gezin, tijd en zekerheid staan erop', await p.evaluate(() => $$('.s-blok').length == 4 && $$('.s-blok li').length > 8 && $$('.s-groot a').length == 4));
+  await p.tap('[data-zoeken]'); await wacht(300);
+  ok('Zoek een naam opent het zoekvenster', await p.evaluate(() => $('#zoek').open));
   await klaar('eenvoudige versie');
 }
 

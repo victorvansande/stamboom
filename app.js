@@ -17,14 +17,14 @@ const lijntje=()=>{const a=$('.menu [aria-current]'),l=$('.lijntje');l.style.wid
 function toon(){
   let [,w='start',id]=adres();if(!w)w='start';if(w=='stap')w='boom';if(w=='uitleg')w='verhalen';
   const i=IX.get(id)??(w=='boom'||w=='simpel'?0:vorigI),zelfde=vorig==w;
-  if('speechSynthesis' in window)speechSynthesis.cancel();tip();kleurGrond(w=='boom'||w=='simpel'?i:-1);clearInterval(kaartT);kaartT=0;
+  tip();kleurGrond(w=='boom'||w=='simpel'?i:-1);clearInterval(kaartT);kaartT=0;
   if(!(w=='boom'&&zelfde)){main.onclick=null;V1=null;if(w!='boom')podium=null}
   document.body.dataset.w=w;
-  if(w!='simpel'&&vertel)stopVertel();if(w=='heel')heelPagina(id);else if(w=='kaart')kaartPagina(id);else if(w=='verhalen')verhalenPagina();else if(w=='namen')namenPagina(id);
+  if(w=='heel')heelPagina(id);else if(w=='kaart')kaartPagina(id);else if(w=='verhalen')verhalenPagina();else if(w=='namen')namenPagina(id);
   else if(w=='simpel')simpelPagina(i,zelfde&&N[i][G]<N[vorigI][G]?'terug':'');else if(w=='boom')boom(i);else{w='start';startPagina()}
   if(w=='boom'||w=='simpel'||(w=='heel'&&id))vorigI=i;
   $$('[data-w]:not(body)').forEach(a=>{const q=a.dataset.w;a.href='#/'+q+(q=='boom'||q=='simpel'?'/'+N[vorigI][ID]:'');q==w?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  const ev=$('.eenvoudig');ev.textContent=w=='simpel'?(innerWidth<=760?'Volledig':'Volledige versie'):'Eenvoudig';if(w=='simpel')ev.href='#/boom/'+N[vorigI][ID];
+  const ev=$('.eenvoudig');ev.textContent=w=='simpel'?(innerWidth<=620?'Volledig':'Volledige versie'):'Eenvoudig';if(w=='simpel')ev.href='#/boom/'+N[vorigI][ID];
   const y=history.state?.y;getoond=location.hash;
   if(y!=null||!zelfde||w!='boom')scrollTo(0,y||0);else if(innerWidth<=900)scrollTo({top:0,behavior:stil()?'auto':'smooth'});
   if(!zelfde&&!stil())main.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});
@@ -44,9 +44,7 @@ document.addEventListener('click',e=>{
   else if(d.vraag)vraag(+d.vraag);
   else if(d.letter){letter=Math.max(.85,Math.min(1.45,+(letter+ +d.letter).toFixed(2)));bewaar('letter',letter);zetLetter()}
   else if(d.dag){dagOf+= +d.dag;toonDag()}
-  else if(d.kiesKijk){kijk=+d.kiesKijk;bewaar('kijk',kijk);vb();toonDag()}
   else if(d.mee)meenemen(d.mee)});
-document.addEventListener('change',e=>{if(e.target.matches('[data-kijk]')){kijk=+e.target.value;bewaar('kijk',kijk);boom(podium.i)}});
 
 /* ---------- Zoeken ---------- */
 const dl=$('#zoek'),q=$('#q');
@@ -89,8 +87,8 @@ function meenemen(soort){
       const eigen=p[F]+'+'+p[M];if(fm.has(eigen))r.push('1 FAMC '+fid(eigen));for(const k of als.get(i)||[])r.push('1 FAMS '+fid(k));noot(zekerheid(i)[1]+(p[NOTA]?' '+p[NOTA]:'')+(p[SRC].length?' Bron: '+p[SRC].map(s=>BR[s]?.[0]).filter(Boolean).join(', '):''))}
     for(const [k,[a,b,c]] of fm){r.push(`0 ${fid(k)} FAM`);if(a>=0)r.push(`1 HUSB @I${N[a][ID]}@`);if(b>=0)r.push(`1 WIFE @I${N[b][ID]}@`);for(const q of c)r.push(`1 CHIL @I${N[q][ID]}@`);const h=HUW[k];if(h){r.push('1 MARR');if(dt(h[0]))r.push('2 DATE '+dt(h[0]));if(h[1])r.push('2 PLAC '+h[1])}}
     r.push('0 TRLR');t=r.join('\r\n');n='stamboom-caerels.ged'}
-  else{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';t='\ufeff'+[['Nummer','Voornaam','Familienaam','Geboren','Plaats','Overleden','Plaats','Verwantschap met Roger','Vader','Moeder','Zekerheid van de ouders','Bronnen'],...N.map((p,i)=>i).map(i=>[N[i][ID],N[i][V],N[i][NM],N[i][GB],N[i][GP],N[i][OV],N[i][OP],(k=>{const o=kijk;kijk=0;const b=band(i);kijk=o;return b})(),N[i][F]>=0?naam(N[i][F]):'',N[i][M]>=0?naam(N[i][M]):'',ZEKER[zeker(i)][0],N[i][SRC].map(s=>BR[s]?.[0]).filter(Boolean).join(', ')])].map(r=>r.map(c).join(';')).join('\r\n');n='stamboom-caerels.csv'}
+  else{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';t='\ufeff'+[['Nummer','Voornaam','Familienaam','Geboren','Plaats','Overleden','Plaats','Verwantschap met Roger','Vader','Moeder','Zekerheid van de ouders','Bronnen'],...N.map((p,i)=>i).map(i=>[N[i][ID],N[i][V],N[i][NM],N[i][GB],N[i][GP],N[i][OV],N[i][OP],band(i),N[i][F]>=0?naam(N[i][F]):'',N[i][M]>=0?naam(N[i][M]):'',ZEKER[zeker(i)][0],N[i][SRC].map(s=>BR[s]?.[0]).filter(Boolean).join(', ')])].map(r=>r.map(c).join(';')).join('\r\n');n='stamboom-caerels.csv'}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);meld(n+' is opgeslagen')}
 
 let rt,rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(document.body.classList.contains('druk'))return;const b=innerWidth!=rw;if(V1&&(b||Math.abs(innerHeight-rh)>120))V1.maat();if(b&&podium?.el.isConnected)boom(podium.i);glijd();lijntje();rw=innerWidth;rh=innerHeight},120)});
-addEventListener('hashchange',toon);toon();zetModus();document.fonts.ready.then(()=>{glijd();lijntje()});window.speechSynthesis?.getVoices();
+addEventListener('hashchange',toon);toon();zetModus();document.fonts.ready.then(()=>{glijd();lijntje()});
