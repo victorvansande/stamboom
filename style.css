@@ -100,7 +100,6 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 /* ---------- Start ---------- */
 .nacht{background-color:var(--bg);color:var(--ink)}
 .opening{position:relative;height:min(860px,calc(100vh - var(--khoog)));height:min(860px,calc(100svh - var(--khoog)));min-height:560px;overflow:hidden}
-.opening::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 0% 68%,color-mix(in oklab,var(--t0) 24%,transparent),transparent 70%),radial-gradient(50% 70% at 100% 100%,color-mix(in oklab,var(--t5) 16%,transparent),transparent 70%)}
 .opening canvas{position:absolute;inset:0;width:100%;height:100%}
 .op-titel,.op-knop{position:absolute;left:var(--marge);pointer-events:none}.op-titel{top:clamp(24px,5vh,56px)}
 .op-titel h1{font-size:clamp(4.6rem,min(10.4vw,24vh),11rem);line-height:.8}.op-titel p{margin-top:20px;font-size:var(--t-koptekst);color:var(--zacht);max-width:30ch;text-wrap:balance}

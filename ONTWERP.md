@@ -52,7 +52,7 @@ Boven 620 px blijft het menu bovenaan, ook in een half venster op een pc. Tot 62
 
 ## Afgewezen
 
-Foto's, een waaier (te speels), "Wie ben jij?" (enkel Roger gebruikt de site), voorlezen in de eenvoudige versie, em-dashes en koppen in de vorm "van X tot Y". De zinnen zijn gewoon en kort.
+Foto's, een waaier (te speels), "Wie ben jij?" (enkel Roger gebruikt de site), voorlezen in de eenvoudige versie, een gekleurde waas achter de boom op de startpagina (de grond is er effen), em-dashes en koppen in de vorm "van X tot Y". De zinnen zijn gewoon en kort.
 
 ## Bouw
 
