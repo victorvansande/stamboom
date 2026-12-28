@@ -16,6 +16,8 @@ Knoppen zijn 44 px hoog, de kleine 36, met een onzichtbaar raakvlak eromheen. Oo
 
 ## Beweging en bediening
 
+Op de startpagina is de boom overal aan te wijzen (Victors vraag). De knoppen staan daarom in een eigen strook eronder, nooit erover, en de titel laat de muis door. Komt er iets bij, zet het dan ook buiten de boom.
+
 Niets beweegt uit zichzelf, behalve de opening van een seconde op de startpagina. De rest volgt op een klik.
 
 Een schakelaar met twee standen wisselt waar je ook klikt. Een keuze uit drie of meer niet.

@@ -267,6 +267,18 @@ async function gsm(b) {
     if (await p.evaluate(balk => { $('.kop').style.right = balk + 'px'; return $('.rechts').getBoundingClientRect().right > innerWidth - balk - 4 || $('#terug').hidden; }, width > 620 ? 15 : 0)) breed.push(width);
   }
   ok('de menubalk past op elke breedte, ook met Terug', !breed.length, breed.join(' '));
+  // de boom op de startpagina is overal aan te wijzen: geen knop ligt erover, en de titel laat de muis door
+  const dek = [];
+  await naar('#/');
+  for (const [width, height] of [[393, 671], [683, 620], [920, 700], [1024, 768], [1280, 600], [1366, 641], [1440, 900], [1920, 960]]) {
+    await p.setViewportSize({ width, height }); await wacht(120);
+    if (await p.evaluate(() => {
+      const c = $('.opening canvas').getBoundingClientRect(), t = $('.op-titel').getBoundingClientRect();
+      const over = [...document.querySelectorAll('.op-knop .knop')].some(k => { const r = k.getBoundingClientRect(); return r.top < c.bottom && r.bottom > c.top; });
+      return over || innerWidth > 900 && document.elementFromPoint(t.left + 40, t.top + 40).localName != 'canvas';
+    })) dek.push(width + 'x' + height);
+  }
+  ok('start: niets ligt over de boom', !dek.length, dek.join(' '));
   await klaar('gsm');
 }
 
