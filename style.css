@@ -158,7 +158,7 @@ path.as{stroke:var(--lijn);stroke-width:1}text.as{stroke:none;fill:var(--dim);fo
 .leg{padding:16px 0 0 32px;font-size:var(--t-klein);color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 20px}.leg svg{stroke-width:2.4;vertical-align:middle;margin-right:8px}.leg b{color:var(--ink);font-weight:600}
 
 /* ---------- Alles ---------- */
-[data-w=heel],[data-w=heel] main{overflow:hidden}.p-heel{position:fixed;inset:var(--khoog) 0 0;display:grid;grid-template-columns:auto minmax(0,1fr)}.doek{order:2;position:relative;min-width:0;min-height:0}.doek canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+body[data-w=heel],[data-w=heel] main{overflow:hidden}.p-heel{position:fixed;inset:var(--khoog) 0 0;display:grid;grid-template-columns:auto minmax(0,1fr)}.doek{order:2;position:relative;min-width:0;min-height:0}.doek canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .paneel{width:calc(256px + var(--marge));padding:16px 24px 16px var(--marge);background:var(--vlak);overflow:auto}.paneel:not([open]){width:calc(112px + var(--marge))}
 .filters summary{font-weight:600;min-height:44px;display:flex;align-items:center}.filters .wissel{display:flex}
 .tak-lijst{margin:12px 0 8px}.tak-lijst button{width:calc(100% + 16px);text-align:left;border:0;background:none;padding:6px 8px;margin:0 -8px;border-radius:var(--r-s);display:flex;align-items:center;gap:12px;font-size:var(--t-knop);font-weight:500;transition:background-color .3s var(--ease-hover)}.tak-lijst button:hover{background:var(--waas)}.tak-lijst [aria-pressed=true]{background:var(--ink);color:var(--bg)}.tak-lijst i{width:20px;height:4px;border-radius:2px;background:var(--tak)}
@@ -258,7 +258,7 @@ dialog{width:min(640px,calc(100vw - 32px));max-height:min(720px,84vh);margin:9vh
  .kaartvak{height:56vh}.kaart-mini{display:none}.kaartzij h1{font-size:2.5rem}}
 /* tot 620 px: een gsm. De vijf weergaven staan dan onderaan, zoals op het cv; een half venster op een pc houdt het menu bovenaan */
 @media(max-width:620px){
- :root{--marge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--khoog:56px;--t-klein:.81rem;--t-ui:.875rem;--t-koptekst:1.06rem;--bh:calc(60px + env(safe-area-inset-bottom))}body{padding-bottom:var(--bh)}[data-w=simpel]{padding-bottom:env(safe-area-inset-bottom)!important}
+ :root{--marge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--khoog:56px;--t-klein:.81rem;--t-ui:.875rem;--t-koptekst:1.06rem;--bh:calc(60px + env(safe-area-inset-bottom))}body{padding-bottom:var(--bh)}body[data-w=simpel]{padding-bottom:env(safe-area-inset-bottom)!important}
  .menu{position:fixed;inset:auto 0 0;z-index:41;margin:0;gap:0;height:var(--bh);padding:4px 4px env(safe-area-inset-bottom);border-top:1px solid var(--lijn)}.menu::before{content:"";display:block;position:absolute;inset:0;z-index:-1}.lijntje{display:none}
  @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) and (color:color-mix(in srgb,red,blue)){.menu::before,.kop::before{background-color:color-mix(in srgb,var(--bg) 66%,transparent)}}
  .menu a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-size:.6875rem;line-height:1.2}.menu a svg{display:block;width:24px;height:24px}.menu a[aria-current]{color:var(--ink)}.menu a[aria-current] svg{stroke:var(--toon)}.menu a[aria-current] .vul{fill:var(--toon);fill-opacity:.22}

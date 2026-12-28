@@ -156,8 +156,12 @@ async function gsm(b) {
   ok('gsm: een andere persoon begint bovenaan', adres() == '/boom/2' && await p.evaluate(() => scrollY < 5));
   await p.goBack(); await wacht(900);
   ok('gsm: Terug in de boom brengt je naar waar je was', adres() == '/boom/1' && Math.abs(await p.evaluate(() => scrollY) - y) < 5, y);
+  // een iPhone houdt onderaan 34 px vrij voor het streepje: dat mag enkel de balk onderaan raken
+  const cd = await p.context().newCDPSession(p);
+  await cd.send('Emulation.setSafeAreaInsetsOverride', { insets: { bottom: 34 } }); await wacht(200);
+  ok('de knoppen bovenaan zijn even hoog, ook met het streepje van de iPhone', await p.evaluate(() => new Set([...document.querySelectorAll('.rechts .knop, .rechts .ico')].filter(e => e.offsetWidth).map(e => e.offsetHeight)).size == 1));
   await naar('#/heel'); await wacht(300);
-  const cd = await p.context().newCDPSession(p), vinger = (type, ...q) => cd.send('Input.dispatchTouchEvent', { type, touchPoints: q.length ? [{ x: q[0], y: q[1] }] : [] });
+  const vinger = (type, ...q) => cd.send('Input.dispatchTouchEvent', { type, touchPoints: q.length ? [{ x: q[0], y: q[1] }] : [] });
   await vinger('touchStart', 150, 360); await wacht(500); await vinger('touchMove', 156, 366); await wacht(900);
   ok('ingedrukt houden maakt de boom groter rond je vinger', await p.evaluate(() => V1.uit.hov >= 0 && !!V1.uit.X)); await vinger('touchEnd'); await wacht(500);
   ok('en loslaten toont wie het is', await p.evaluate(() => !$('.kaartje').hidden));
