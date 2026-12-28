@@ -30,13 +30,16 @@ function startPagina(){
   <div class="fam vlak"><div class="fam-as" aria-hidden="true">${[500,1000,1400,1500,1600,1700,1800].map(j=>`<i style="left:${X(j)}%">${j}</i>`).join('')}</div>${TAKKEN.map(i=>{const [n,o]=oud(i),a=[i,...voorouders(i)];return `<a href="#/boom/${N[i][ID]}" style="--tak:${kleur(i)}"><b>${esc(N[i][NM])}</b><span class="fam-n">${dui(n)} voorouders</span><svg class="fam-lijn" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true"><path d="${a.map(q=>`M${(X(N[q][J])*10).toFixed(0)} 4v20`).join('')}M${(X(N[o][J])*10).toFixed(0)} 14H${(X(N[i][J])*10).toFixed(0)}"/></svg><span class="fam-o">${esc(naam(o))}, ${N[o][GB]?esc(jaren(o)):'± '+N[o][J]}</span></a>`}).join('')}</div></section>
   <section class="blok luiken"><a class="luik" href="#/heel"><span class="beeld">${silhouet()}</span><b>Alles ${pijl}</b><span>De hele boom in één beeld</span></a><a class="luik" href="#/kaart"><span class="beeld zee"><svg ${land('190 90 860 620')}<g class="plaatsen">${stippen()}</g></svg></span><b>Kaart ${pijl}</b><span>Waar ze woonden, met de adel erbij</span></a><a class="luik" href="#/verhalen" style="--tak:var(--t0)"><span class="beeld cijfer">${leeftijd(IX.get('16'))[0]}<small>jaar werd Augustinus Caerels</small></span><b>Verhalen ${pijl}</b><span>${VERHALEN.length} mensen over wie meer bekend is</span></a><a class="luik" href="#/namen/zoek" style="--tak:var(--t1)"><span class="beeld cijfer">${FAM.filter(i=>!ouders(i).length).length}<small>mensen zonder gekende ouders</small></span><b>Nog te vinden ${pijl}</b><span>Misschien weet jij wie ze waren</span></a></section>
   <footer class="maker">De stamboom is het werk van Roger Caerels. Zijn kleinkind, Victor Van Sande, maakte de website.</footer>`;
-  V1=veld($('canvas'),{start:true,opening,kies:i=>{tip();ga('#/boom/'+N[i][ID])}});toonDag()}
+  V1=veld($('canvas'),{start:true,opening,kies:i=>{tip();/* met een vinger is hier niemand te kiezen: dan gaat de hele boom open */ga(matchMedia('(hover:none)').matches?'#/heel':'#/boom/'+N[i][ID])}});toonDag()}
 
 const stippen=()=>{const t=new Map;for(const i of FAM){const q=plaatsVan(i);if(q)t.set(q[0],[q[1],q[2],(t.get(q[0])?.[2]||0)+1])}return [...t.values()].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="${(6+Math.sqrt(n)*4.6).toFixed(1)}"/>`).join('')};
 
 /* ---------- Alles ---------- */
 let heelStand={};
 // hoe de hele boom reageert op wat je aanwijst: sleutel, naam, uitleg, icoon
+// op een aanraakscherm: de drie gebaren. Dit blijft staan tot je geschoven en ingezoomd hebt, of het zelf sluit; een tik haalt het niet weg
+const GEBAAR=[['Duw en schuif','om namen te zien','<circle class="vul" cx="12" cy="12" r="3"/><path d="M7 12H2M5 9l-3 3 3 3M17 12h5M19 9l3 3-3 3"/>'],['Twee vingers','om in te zoomen','<circle class="vul" cx="9" cy="15" r="2.500"/><circle class="vul" cx="15" cy="9" r="2.500"/><path d="M3 15v6h6M21 9V3h-6"/>'],['Tik','om te openen','<circle class="vul" cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/>']];
+const uitlegGsm=()=>matchMedia('(hover:none)').matches&&!+lees('gebaren',0)?`  <section class="veeg glas" aria-label="Zo werkt het"><ul>${GEBAAR.map(([a,b,i])=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><b>${a}</b> ${b}</li>`).join('')}</ul><button class="knop klein">Begrepen</button></section>`:'';
 const LOEP=[['groot','Groter','Wie je aanwijst wordt groter. De buurt maakt plaats, de rest blijft staan.','<circle class="vul" cx="12" cy="12" r="5"/><circle cx="3.500" cy="12" r="1.500"/><circle cx="20.500" cy="12" r="1.500"/><circle cx="7.500" cy="4.500" r="1.500"/><circle cx="16.500" cy="4.500" r="1.500"/><circle cx="7.500" cy="19.500" r="1.500"/><circle cx="16.500" cy="19.500" r="1.500"/>'],
  ['tak','Hele tak','De tak van wie je aanwijst klapt open, met alle namen.','<path d="M2 12h5M7 12V6h5M7 12v6h5M12 6V3h9M12 6v3h9M12 18v-3h9M12 18v3h9"/>'],
  ['','Niets','De boom blijft zoals hij is.','<path d="M5 12h14"/>']];
@@ -79,16 +82,17 @@ function heelPagina(id){
    <label class="jaarkies"><span>Wie leefde er in <output></output></span><input type="range" min="250" max="1930" step="5" value="${was.jaar||1930}" aria-label="Jaar"></label></details>
   <div class="kaartje glas" aria-live="polite" hidden></div>
   <canvas class="mini glas" hidden aria-hidden="true"></canvas>
-  ${matchMedia('(hover:none)').matches&&id==null&&!was.z?'<p class="veeg glas">Schuif je vinger over de boom om de namen te zien. Met twee vingers zoom je in.</p>':''}
+${uitlegGsm()}
   <div class="zoomers glas"><button class="ico" data-z="-" aria-label="Uitzoomen"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="knop klein" data-z="0">Hele boom</button><button class="ico" data-z="+" aria-label="Inzoomen"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>`;
   const kr=$('.kaartje');
   // het kaartje van wie je koos. Het staat naast wie je aanwees, nooit erop, en bij één tak aan de kant van de oudste.
   // Sta je al in zijn tak, dan gaat de knop één vertakking terug: naar de tak van zijn kind
   const kaartje=i=>{main.classList.toggle('kaart-links',i>=0&&V1.focus<0?V1.plaats(i)>.5:V1.s.tijd||om);kr.hidden=i<0;if(i<0)return;const l=leeftijd(i),k=N[i][K],in_=V1.focus==i;kr.style.setProperty('--tak',kleur(i));
     kr.innerHTML=`<button class="ico" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="band">${esc(relatie(i))}</p><h2>${esc(naam(i))}\u00a0${mv(i)}</h2><p>${[N[i][GB]&&begin(i)+' '+esc(datum(N[i][GB]))+(N[i][GP]?', '+esc(N[i][GP]):''),N[i][OV]&&'† '+esc(datum(N[i][OV]))+(l?`, ${l[1]?'':'ongeveer '}${l[0]}\u00a0jaar`:'')].filter(Boolean).join('<br>')||'Geen data bekend'}</p><p class="kln">${zekerheid(i)[1]}</p><p class="kaart-doe">${in_&&k>0?`<button class="knop" data-inzoom="${k}">${links_}Naar de tak van ${esc(voorNaam(k))}</button>`:in_||!i?`<button class="knop" data-z="0">${links_}Hele boom</button>`:`<button class="knop" data-inzoom="${i}">Zoom in op deze tak</button>`}<a class="knop" href="#/boom/${N[i][ID]}">Open in de boom ${pijl}</a></p>`};
+  const gedaan=new Set;
   const kies=i=>{V1.kies(i);kaartje(i)}, inTak=i=>{V1.tak(i);V1.kies(V1.focus);kaartje(V1.focus)};
   const toonJaren=jarenBalk();
-  V1=veld($('canvas'),{kies:i=>{if(i!=V1.stand.v)stap();kies(i)},stap,onder:()=>innerWidth<=760&&innerHeight>480?150:70,boven:()=>$('.jaren').offsetHeight,jaren:()=>toonJaren(),rechts:()=>innerWidth<=760?null:$('.zoomers').getBoundingClientRect().left-$('.doek').getBoundingClientRect().left});V1.mini($('.mini'));const zetVorm=()=>{const t=V1.s.tijd;$('.jaarkies').hidden=t;$('.richting').hidden=t;kaartje(V1.stand.v);$('.richting span').textContent=om?'Roger staat rechts':'Roger staat links'};$('.jaren').hidden=!was.tijd;V1.zet(was);zetVorm();if(was.tijd)toonJaren();heelStand=V1.s;
+  V1=veld($('canvas'),{kies:i=>{if(i!=V1.stand.v)stap();kies(i)},stap,gebaar:g=>{gedaan.add(g);if(gedaan.size>1&&$('.veeg')){bewaar('gebaren','1');$('.veeg').remove()}},onder:()=>innerWidth<=760&&innerHeight>480?150:70,boven:()=>$('.jaren').offsetHeight,jaren:()=>toonJaren(),rechts:()=>innerWidth<=760?null:$('.zoomers').getBoundingClientRect().left-$('.doek').getBoundingClientRect().left});V1.mini($('.mini'));const zetVorm=()=>{const t=V1.s.tijd;$('.jaarkies').hidden=t;$('.richting').hidden=t;kaartje(V1.stand.v);$('.richting span').textContent=om?'Roger staat rechts':'Roger staat links'};$('.jaren').hidden=!was.tijd;V1.zet(was);zetVorm();if(was.tijd)toonJaren();heelStand=V1.s;
   const v=V1,herstel=(q,ms)=>{q??={z:0,f:-1,v:-1};v.herstel(q,ms);kaartje(q.v)},oud=history.state?.stand,i=id!=null?IX.get(id):null;
   hier={get stand(){return v.stand},herstel};
   if(oud)herstel(oud,0);else if(i!=null)kies(i);
@@ -99,7 +103,9 @@ function heelPagina(id){
   // op een gsm is het paneel een lade: een tik op de boom erboven sluit ze, zonder iemand te kiezen
   $('.doek').addEventListener('pointerdown',e=>{const f=$('.filters');if(innerWidth<=760&&f.open){f.open=false;e.stopPropagation();e.preventDefault()}},true);
   const jr=$('.jaarkies input'),toonJaar=()=>{const t=jaarTekst(V1.s.jaar);vulLijn(jr);$('.jaarkies output').textContent=t;jr.setAttribute('aria-valuetext',t)};toonJaar();
-  $('.doek canvas').addEventListener('pointerdown',()=>$('.veeg')?.remove(),{once:true});
+  // zolang je vinger op de boom ligt, wijkt de uitleg: ze ligt over de namen
+  for(const t of ['pointerdown','pointerup','pointercancel'])$('.doek canvas').addEventListener(t,()=>$('.doek').classList.toggle('raakt',t=='pointerdown'));
+  $('.veeg button')?.addEventListener('click',()=>{bewaar('gebaren','1');$('.veeg').remove()});
   const toonLoep=()=>{const k=V1.s.loep;$$('[data-loep]').forEach(q=>q.setAttribute('aria-pressed',q.dataset.loep==k));$('.aanwijs .kln').textContent=(matchMedia('(hover:none)').matches&&k?'Schuif je vinger over de boom. Ben je ingezoomd, hou hem dan eerst even stil. ':'')+LOEP.find(q=>q[0]==k)[2]};toonLoep();
   jr.oninput=()=>{V1.zet({jaar:+jr.value>=1930?0:+jr.value});toonJaar()};
   main.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('om' in b.dataset)vaag($('.doek canvas'),()=>{draaiOm();v.draai();zetVorm()});else if('loep' in b.dataset){V1.zet({loep:b.dataset.loep});bewaar('loep',b.dataset.loep);toonLoep()}
@@ -183,7 +189,7 @@ function simpelPagina(i,vorige){
    ${pk?`<div class="s-kaart">${lokaal(pk,`130 ${Math.min(560,Math.max(100,pk.y-310))} 1040 450`,1)}<a class="dek" href="#/kaart/${encodeURIComponent(pk.n)}" aria-label="${esc(pk.n)} op de kaart"></a></div>`:''}</div>
    <div class="s-blokken">${i?blok(kinderen.length>1?`Kinderen <small>${kinderen.length}</small>`:'Kind',`<ul>${kind(kinderen,k)}</ul>`)+blok(broers.length>1?`Broers en zussen <small>${broers.length}</small>`:'Broer of zus',broers.length&&`<ul>${kind(broers,-2)}</ul>`)
      +blok(`${Hij(i)} maakte mee`,bel.length&&`<ul>${bel.map(b=>`<li>${esc(b[1][0].toUpperCase()+b[1].slice(1))}${/\d{4}/.test(b[1])?'':` (${b[0]})`} <span>${b[3]?'':'± '}${b[2]} jaar</span></li>`).join('')}</ul>`)
-     +blok('Hoe zeker is dit?',`<p>${zekerheid(i)[1]}</p>${p[NOTA]?`<p>${esc(p[NOTA])}.</p>`:''}${br.length?`<p>Bron: ${br.join(', ')}.</p>`:''}${p[RUW]?`<p>Zo schreef Roger het op: <q>${esc(p[RUW])}</q></p>`:''}`)
+     +blok('Hoe zeker is dit?',`<p>${zekerheid(i)[1]}</p>${p[NOTA]?`<p>${esc(p[NOTA])}.</p>`:''}${br.length?`<p>Bron: ${br.join(', ')}.</p>`:''}${p[RUW]?`<p>Bij Roger ook: ${esc(p[RUW].split(' / ').join(', '))}.</p>`:''}`)
     :blok('De negen families',`<ul>${TAKKEN.map(q=>`<li style="--tak:${kleur(q)}">${lk(q)} <span>${jaar(N[q][GB])}</span></li>`).join('')}</ul>`)+blok('Bekende namen',`<ul>${bijz.map(q=>`<li>${lk(q)} <span>${esc(jaren(q))}</span></li>`).join('')}</ul>`)}</div>
    <nav class="s-weg" aria-label="De weg vanaf Roger"><ol>${lijn.map(q=>`<li${q==i?' class="hier"':''} style="--tak:${kleur(q)}"><a href="#/simpel/${N[q][ID]}"${q==i?' aria-current="page"':''}><b>${esc(N[q][TK]==ADEL?naam(q):N[q][V].split(' ')[0])}</b><span>${jaar(N[q][GB])||(q<3?'':'± '+N[q][J])}</span></a></li>`).join('')}</ol></nav></div>`;
   const w=$('.s-weg');w.scrollLeft=w.scrollWidth;zetLetter();onthoud(i);$('[data-zoeken]').onclick=()=>$('#zoekknop').click()}

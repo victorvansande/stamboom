@@ -48,6 +48,10 @@ Die blijft altijd zichtbaar. Een streepjeslijn is nog niet bevestigd, en bij elk
 
 De adel had zelden een familienaam en staat bij Familienamen en Voornamen dus in één rij, "Adel en oudheid". Het zoekveld kijkt eerst naar de naam van de rij en daarna naar de volledige naam van iedereen, ook van de adel. Zijn er hoogstens veertig mensen gevonden, dan staan de rijen meteen open.
 
+## Wat er over Rogers bestand bij staat
+
+Een gewone fout wordt rechtgezet en niet vermeld (Victors regel): een tikfout, een andere spelling, of een jaartal dat intussen in een akte of een andere stamboom gevonden is. Wat iets vertelt, blijft staan: een echt andere naam ("Bij Roger ook: ..."), bronnen die elkaar tegenspreken, of iets dat enkel Roger heeft. De regels staan in `scripts/vermelding.py`, ook de tikfouten in namen. Het werkbestand in `documenten/` houdt alles bij zoals Roger het schreef.
+
 ## Eenvoudige versie
 
 Grote letters, volle zinnen en geen menu, voor wie de familie goed kent en de computer minder. Per persoon staat er wie het is, met de ouders en grootouders, de kinderen, de broers en zussen, wat hij of zij meemaakte, hoe zeker het is en hoe Roger het zelf noteerde. Elke naam in de lijn is een link. Er wordt niets voorgelezen.
@@ -76,13 +80,13 @@ Roger staat gewoon links en de oudste voorouders rechts. Met "Draai om" is het a
 
 ## De hele boom
 
-Op "Alles" zijn 2.347 namen te klein om te lezen. In het paneel staat daarom wat er gebeurt met wie je aanwijst, en die keuze blijft bewaard:
+Op "Alles" zijn ruim 2.300 namen te klein om te lezen. In het paneel staat daarom wat er gebeurt met wie je aanwijst, en die keuze blijft bewaard:
 
 - **Groter** (de standaard) werkt zoals de apps op een Apple Watch: rond de muis rekt de boom op tot de namen leesbaar zijn. Enkel de buurt maakt plaats, de rest blijft staan. Er is niets om te leren, dus dit is ook de duidelijkste keuze voor wie de computer minder kent.
 - **Hele tak** klapt de tak open van wie je aanwijst, als een boompje op een blad boven de rest. Bij "Jaren" krijgt daar iedereen een eigen regel.
 - **Niets**: de boom blijft zoals hij is.
 
-Op een aanraakscherm schuif je met één vinger over de boom (Victors vraag: op gsm moet je er even makkelijk door). Past de hele boom in beeld, dan wijst je vinger meteen aan, over de plek erboven; laat je los, dan opent die persoon. Ingezoomd schuift één vinger de boom, die zacht uitglijdt, en wijs je aan door je vinger eerst even stil te houden. Inzoomen met twee vingers trekt naar de dichtste persoon, zodat je niet in een leeg stuk belandt. Een korte zin zegt hoe het werkt, tot je de boom aanraakt. Afspraken voor deze beweging:
+Op een aanraakscherm schuif je met één vinger over de boom (Victors vraag: op gsm moet je er even makkelijk door). Past de hele boom in beeld, dan wijst je vinger meteen aan, over de plek erboven; laat je los, dan opent die persoon. Ingezoomd schuift één vinger de boom, die zacht uitglijdt, en wijs je aan door je vinger eerst even stil te houden. Inzoomen met twee vingers trekt naar de dichtste persoon, zodat je niet in een leeg stuk belandt. Een tik op de hele boom zoomt eerst in op die plek, want de namen zijn dan nog te klein om er één te kiezen; pas daarna opent een tik een naam. Onderaan staan de drie gebaren met een icoon, tot je ze gebruikt hebt of op "Begrepen" tikt (Victors vraag: anders ontdek je ze enkel per ongeluk). Afspraken voor deze beweging:
 
 - zo weinig mogelijk beweging. De eerste versie liet bij elke stap van de muis alle 2.295 mensen opschuiven, en daar werd Victor misselijk van. Wie je aanwijst blijft nu op zijn plaats, en verder dan een halve breedte daarvan beweegt er niets.
 - niet te weinig ook: de tweede versie bewoog zo weinig dat ze van naam naar naam versprong. De buurt schuift nu mee met de muis, en ook aan de randen is er plaats om te vergroten.

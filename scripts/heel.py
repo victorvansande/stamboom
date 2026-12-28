@@ -1,5 +1,5 @@
 # schrijft heel.json: de hele boom (familie en adel), elke persoon één keer, met het kind waaraan hij hangt
-import json,re
+import json
 D=json.load(open('kern.json')); AW=json.load(open('adelwd.json')); AK,AO,AR=AW['K'],AW['OU'],AW['OUD']
 P,R,G=D['P'],D['R'],D['GEN']; nr={G[i][0][1]:i for i in G}
 N=[]; ix={}
@@ -21,6 +21,7 @@ for w in WORTEL:
     if f or m: N[j]['z']=z
 # elke persoon hangt aan het kind waarlangs de weg naar Roger het sterkst is
 import heapq
+from vermelding import net
 PRIJS={'A':.2,'B':1,'C':4,'D':8,'-':8}; prijs={}
 for j,x in enumerate(N): prijs[j]=0 if x['kind'] is None else prijs[x['kind']]+PRIJS[(z:=N[x['kind']]['z'])[-1 if x['s']=='m' else 0]]
 hoop=[]; t=0
@@ -28,12 +29,6 @@ def duw(k,j,p):
     global t
     for s,v in ouders(k).items():
         if v[0] and v[0] not in ix: heapq.heappush(hoop,(p+(1.2-.8*min(1,AK[v[0]]['w']/20) if v[1]=='B' else PRIJS[v[1]]),N[j]['g'],t,v[0],j,'v' if s=='f' else 'm')); t+=1
-# tikfouten en kleine letters in namen van de adel; hoe Roger het schreef, blijft er op de site bij staan
-NET=[(r'\bdochte\b','dochter'),(r'\bWest falen\b','Westfalen'),(r'\bdee bourbourg\b','de Bourbourg'),(r'\ben teisterbant\b','en Teisterbant'),(r'\bvander (?=[A-Z])','Vander ')]
-KLEIN=re.compile(r'\b(artois|losschaert|teisterbant|aldegonde|elichgau|friuli|winoch|saint|verica|clodius|apolinares|selifon|gilbert|ingelram|lothaire|hugues)\b')
-def net(n):
-    for a,b in NET: n=re.sub(a,b,n)
-    return KLEIN.sub(lambda m:m[0].capitalize(),n)
 for w in WORTEL: duw(w,ix[w],prijs[ix[w]])
 while hoop:
     p0,_,_,x,j,s=heapq.heappop(hoop)

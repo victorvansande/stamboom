@@ -334,8 +334,8 @@ function veld(c,o={}){
   const vinger=(mx,my)=>wijs(mx,Math.max(20,my-56));
   c.addEventListener('pointermove',e=>{const n=[e.offsetX,e.offsetY],v=P.get(e.pointerId);
     if(druk){e.preventDefault();P.set(e.pointerId,n);vinger(...n);return}
-    if(v&&!start&&e.pointerType!='mouse'&&P.size==1&&!knijp&&heel()&&kanWijs()&&Math.hypot(n[0]-eerst[0],n[1]-eerst[1])>5){clearTimeout(lang);druk=true;P.set(e.pointerId,n);vinger(...n);return}
-    if(v&&!start){if(Math.hypot(n[0]-v[0],n[1]-v[1])>3||weg>8){clearTimeout(lang);klapDicht()}P.set(e.pointerId,n);if(P.size==2){o.stap?.(1);const a=[...P].find(q=>q[0]!=e.pointerId)[1],r=q=>Math.hypot(q[0]-a[0],q[1]-a[1])||1;const f=r(n)/r(v),m=[(n[0]+a[0])/2,(n[1]+a[1])/2];trek(...m,f);zoom(f,...m);weg=99;knijp=true}else{hov=-1;weg+=Math.abs(n[0]-v[0])+Math.abs(n[1]-v[1]);
+    if(v&&!start&&e.pointerType!='mouse'&&P.size==1&&!knijp&&heel()&&kanWijs()&&Math.hypot(n[0]-eerst[0],n[1]-eerst[1])>5){clearTimeout(lang);druk=true;o.gebaar?.('schuif');P.set(e.pointerId,n);vinger(...n);return}
+    if(v&&!start){if(Math.hypot(n[0]-v[0],n[1]-v[1])>3||weg>8){clearTimeout(lang);klapDicht()}P.set(e.pointerId,n);if(P.size==2){o.stap?.(1);const a=[...P].find(q=>q[0]!=e.pointerId)[1],r=q=>Math.hypot(q[0]-a[0],q[1]-a[1])||1;const f=r(n)/r(v),m=[(n[0]+a[0])/2,(n[1]+a[1])/2];trek(...m,f);zoom(f,...m);weg=99;if(!knijp){knijp=true;o.gebaar?.('zoom')}}else{hov=-1;weg+=Math.abs(n[0]-v[0])+Math.abs(n[1]-v[1]);
       const t=performance.now(),d=Math.max(1,t-snel_[2]),q=d>90?1:.45;snel_=[snel_[0]*(1-q)+(n[0]-v[0])/d*q,snel_[1]*(1-q)+(n[1]-v[1])/d*q,t];schuif(n[0]-v[0],n[1]-v[1])}tip();return}
     if(e.pointerType!='mouse')return;if(kanWijs()){wijs(...n,1);return}klapDicht();const i=raak(...n);if(i!=hov){hov=i;c.style.cursor=i>=0?'pointer':start?'default':'grab';nu()}tip(i>=0?tipPersoon(i):'',e.clientX,e.clientY)});
   c.addEventListener('pointerleave',()=>{klapDicht();if(hov>=0){hov=-1;nu()}tip()});
@@ -344,6 +344,8 @@ function veld(c,o={}){
     clearTimeout(lang);if(e.pointerType!='mouse'&&P.size==1&&kanWijs())lang=setTimeout(()=>{if(P.size==1&&weg<8){druk=true;vinger(...P.get(e.pointerId))}},320)});
   c.addEventListener('pointercancel',e=>{P.delete(e.pointerId);clearTimeout(lang);druk=false;klapDicht();hov=-1});
   c.addEventListener('pointerup',e=>{const was=P.delete(e.pointerId);c.style.cursor='';clearTimeout(lang);if(druk){druk=false;const i=hov;hov=-1;klapDicht();if(i>=0)o.kies?.(i);return}if(was&&e.pointerType!='mouse'&&!start&&!P.size&&weg>8&&!knijp)glijUit(snel_);if(!was||weg>8||P.size)return;const vingers=e.pointerType!='mouse',i=VX&&muis?hov:raak(e.offsetX,e.offsetY,vingers?zk()>1.5?64:34:24);tip();
+    // op een aanraakscherm zijn de namen in de hele boom te klein om er één te kiezen: een tik brengt je er eerst dichterbij
+    if(vingers&&!start&&heel()){o.stap?.(1);if(s.tijd||i<0)zoom(4,e.offsetX,e.offsetY);else vlieg({k:4,ky:4,x:W/2-PX[i]*4,y:H*.42-PY[i]*4});return}
     // in het overzicht blijft de boom staan na een klik; wie tikt of zonder hulp kijkt, vliegt erheen
     if(i>=0)o.kies?.(i,!(e.pointerType=='mouse'&&kanWijs()));else if(!start){if(vastP>=0)o.kies?.(-1);else{o.stap?.(1);zoom(2,e.offsetX,e.offsetY)}}});
   if(!start)c.addEventListener('wheel',e=>{e.preventDefault();o.stap?.(1);hov=-1;klapDicht();cancelAnimationFrame(doel);zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*(e.ctrlKey?.01:.0028)),e.offsetX,e.offsetY)},{passive:false});

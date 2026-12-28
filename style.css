@@ -153,13 +153,12 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .portret details p{font-size:var(--t-knop);color:var(--zacht);margin-bottom:8px;overflow-wrap:anywhere}.portret details>:last-child{margin-bottom:16px}
 .gezin li{padding:4px 0;font-size:var(--t-knop)}.gezin span{color:var(--dim)}.gezin b{font-weight:600;display:inline-block;min-width:2.6em}
 .zk::before{content:"";width:28px;height:0;border-top:3px solid var(--tak)}.zk:is(.zk-C,.zk-D)::before{border-top-style:dashed}.zk-n::before{width:10px;height:10px;border:2px solid var(--tak);border-radius:50%}
-.ruw q{font-style:italic}
 .rechtervak{min-width:0;position:relative}
 .werk{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;padding-left:32px}
 .diep{display:inline-flex;align-items:center;font-size:var(--t-ui);font-weight:500}.diep button{width:36px;height:36px;border:0;background:none;font-size:1.25rem;border-radius:var(--r-s);line-height:1}.diep button:hover:not(:disabled){background:var(--waas)}.diep button:disabled{opacity:.3;cursor:default}.diep output{min-width:6.6em;text-align:center}
 .wie{color:var(--zacht);font-size:var(--t-knop)}
 /* de balk boven de boom loopt mee naar beneden: een kolom kan heel lang zijn */
-.boombalk{position:sticky;top:calc(var(--khoog) - var(--op,0px));z-index:5;margin:-12px -16px 0 0;padding-top:12px;padding-right:16px;gap:8px 16px;background:var(--bg);transition:background-color .9s var(--ease-kleur)}.boombalk .wie{flex:1 0 100%;min-height:24px}
+.boombalk{position:sticky;top:calc(var(--khoog) - var(--op,0px));z-index:5;margin:-12px -16px 0 -4px;padding:12px 16px 0 4px;gap:8px 16px;background:var(--bg);transition:background-color .9s var(--ease-kleur)}.boombalk .wie{flex:1 0 100%;min-height:24px}
 .verder{display:flex;align-items:center;gap:8px;margin-left:auto}.verder input{width:132px}.verder button:disabled{opacity:.35;pointer-events:none}.verder .pijl{width:16px;height:16px}
 .kolommen{flex:none;position:relative;width:calc(100% + 32px);height:44px;margin-left:-32px;border-bottom:1px solid var(--lijn)}.kolommen span{position:absolute;bottom:4px;font-size:var(--t-klein);line-height:18px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kolommen b{display:block;font-weight:600;color:var(--zacht)}
 .kolommen .jr{translate:-50% 0;overflow:visible;font-weight:500}.kolommen:has(.jr){height:28px}
@@ -219,7 +218,8 @@ body[data-w=heel],[data-w=heel] main{overflow:hidden}.p-heel{position:fixed;inse
 .keus{position:absolute;top:0;bottom:0;border:solid var(--ink);border-width:0 2px;cursor:grab;box-shadow:0 0 0 100vmax color-mix(in srgb,var(--bg) 62%,transparent);clip-path:inset(0 -100vmax)}.sleept .keus{cursor:grabbing}
 .greep{position:absolute;left:0;top:4px;height:36px;min-width:84px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;border:0;border-radius:var(--r-s);background:var(--ink);color:var(--bg);font-weight:600;font-size:var(--t-knop);font-variant-numeric:tabular-nums;cursor:ew-resize;touch-action:none}.greep::after{content:"";position:absolute;inset:-4px 0}.greep svg{width:16px;height:16px;opacity:.7}.greep:hover svg{opacity:1}
 .zoomers{position:absolute;z-index:2;right:var(--marge);bottom:24px;display:flex;gap:4px;align-items:center;border:1px solid var(--lijn);border-radius:var(--r-m);padding:4px}.zoomers :is(.knop,.ico){border-color:transparent}
-.veeg{position:absolute;z-index:2;left:var(--marge);right:var(--marge);bottom:84px;margin:0 auto;max-width:360px;padding:12px 16px;border:1px solid var(--lijn);border-radius:var(--r-m);font-size:var(--t-ui);text-align:center;pointer-events:none}
+.veeg{position:absolute;z-index:2;left:var(--marge);right:var(--marge);bottom:84px;margin:0 auto;max-width:420px;padding:12px 8px;border:1px solid var(--lijn);border-radius:var(--r-m);text-align:center}.veeg{pointer-events:none;transition:opacity .2s}.veeg button{pointer-events:auto}.raakt .veeg{opacity:0;transition-delay:.12s}.veeg ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px;padding:0;list-style:none;font-size:var(--t-klein);line-height:1.35}.veeg svg{display:block;width:28px;height:28px;margin:0 auto}.veeg b{display:block}.kaartje:not([hidden])~.veeg,.mini:not([hidden])~.veeg,.filters[open]~.veeg{display:none}
+@media(max-width:350px){.filters:not([open]) summary svg{display:none}.zoomers .knop{padding-inline:4px}}
 .mini{position:absolute;z-index:2;right:var(--marge);bottom:84px;width:200px;height:120px;border:1px solid var(--lijn);border-radius:var(--r-m);cursor:crosshair;touch-action:none}
 
 /* ---------- Kaart ---------- */
@@ -309,7 +309,7 @@ dialog{width:min(640px,calc(100vw - 32px));max-height:min(720px,84vh);max-height
 
 /* ---------- Kleinere schermen ---------- */
 @media(max-width:1180px){.boomvak{grid-template-columns:316px minmax(0,1fr)}.portret{padding:20px 20px 4px}.fam{--fk:12rem 7rem 1fr}.fam-o{display:none}.fam .fam-as{margin:0 0 4px calc(19rem + 48px)}.menu a{padding:8px}.kop{gap:16px}.luiken{grid-template-columns:1fr 1fr}.luik .cijfer{font-size:6.4rem}.cijfers{grid-template-columns:1fr 1fr}.s-kern{padding:28px}}
-@media(max-width:900px){.boomvak{grid-template-columns:1fr;gap:20px}.portret{position:static;max-height:none}.werk,.leg{padding-left:0}.kolommen{width:100%;margin-left:0}.verder{order:3;flex:1 0 100%;margin:0}.verder input{flex:1;width:0}.p-kaart{grid-template-columns:1fr;height:auto}.kaartvak{height:56vh}.kaartzij{padding:24px var(--marge) 48px}.simpel{grid-template-columns:minmax(0,1fr)}.verhalen{gap:20px}.kop{gap:8px}.menu a{padding:8px 6px}}
+@media(max-width:900px){.boomvak{grid-template-columns:1fr;gap:20px}.portret{position:static;max-height:none}.werk,.leg{padding-left:0}.boombalk{padding-left:4px}.kolommen{width:100%;margin-left:0}.verder{order:3;flex:1 0 100%;margin:0}.verder input{flex:1;width:0}.p-kaart{grid-template-columns:1fr;height:auto}.kaartvak{height:56vh}.kaartzij{padding:24px var(--marge) 48px}.simpel{grid-template-columns:minmax(0,1fr)}.verhalen{gap:20px}.kop{gap:8px}.menu a{padding:8px 6px}}
 /* met "Terug" erbij is de balk het volst: tot 820 px wijkt het woord Stamboom */
 @media(max-width:820px){.merk .weg-gsm{display:none}}
 @media(min-width:621px) and (max-width:700px){.kop{padding:0 16px;gap:4px}.rechts{gap:4px}.kop .klein{padding:0 8px}.menu a{padding:8px 4px}}

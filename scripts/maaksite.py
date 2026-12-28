@@ -1,5 +1,6 @@
 # maakt personen.js voor de site uit de nagekeken gegevens (kern.json, heel.json, zijtakken.json)
 import json,sys,re
+from vermelding import andere_namen,net,nota_adel,nota_site
 sys.setrecursionlimit(9000)
 from heel import *
 OU={}
@@ -21,7 +22,6 @@ Y.update({k:v for k,v in orde([p for w in WORTEL for p in ad(ix[w])],ad).items()
 def R_(s):  # wie is 'opa' op de site: Roger
     for a,b in((r"\bopa's\b","Rogers"),(r'\b[Oo]pa (schreef|noteerde)\b','Roger noteerde'),(r'\bopa\b','Roger'),(r'\bOpa\b','Roger')): s=re.sub(a,b,s)
     return s[:1].upper()+s[1:] if s else ''
-def ruw(s): return re.sub(r'\s+',' ',re.sub('-{2,}','',s or '')).strip()
 def tak(n):
     # de hele kant van Rogers moeder is één familie: 9 is Bosmans (8 is de adel)
     if moeders(n): return 9
@@ -40,7 +40,9 @@ for i,x in enumerate(N):
     src=list(dict.fromkeys((q.get('src') or [])+((r or {}).get('src') or [] if x['nr']!=759 else [])+(x.get('osrc') or [])))
     if x.get('q'): WP[i]=[x['q']]+(x['wp'] or [])
     pl=WD['mens'].get(x.get('q'),{}) if x['a'] else {'g':q.get('gp'),'o':q.get('op')}
-    ruwe=ruw(q.get('ruw')) if not x['a'] else (x['raw'] if x['raw'] and x['raw']!=x['n'] else '')
+    # een gewone fout van Roger wordt rechtgezet en niet vermeld, een echt andere naam of een open vraag wel (vermelding.py)
+    ruwe=' / '.join(andere_namen(x['n'],x['raw'] or '',net)) if x['a'] else ''
+    nota=nota_adel(nota) if x['a'] else nota_site(nota,gb,ov)
     U.append([x['nr'] or x['cel'],x['v'].split(' (')[0],x['n'],gb,pl.get('g') or '',ov,pl.get('o') or '',x['j'],(x['d'] or 0) if ov or x['a'] else 0,-1 if f is None else f,-1 if m is None else m,z,8 if x['a'] else tak(x['nr']),x['s'],x['g'],-1 if x['kind'] is None else x['kind'],Y[i],src,nota,ruwe])
 ids=[u[0] for u in U]; assert len(set(ids))==len(ids)
 # bij wie de datum een doopdatum is (dopen.txt); verandert een datum later, dan geldt de regel niet meer en meldt dit het

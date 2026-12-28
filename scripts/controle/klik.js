@@ -322,13 +322,16 @@ async function gsm(b) {
     const c = await b.newContext({ ...devices['iPhone 13'], locale: 'nl-BE' }), p = await c.newPage(), cd = await c.newCDPSession(p), wacht = ms => p.waitForTimeout(ms);
     const raak = (type, ...q) => cd.send('Input.dispatchTouchEvent', { type, touchPoints: q.map(([x, y], id) => ({ x, y, id })) });
     await p.goto(U + '#/heel'); await wacht(1200);
-    const zin = await p.evaluate(() => !!$('.veeg'));
+    await p.touchscreen.tap(200, 300); await wacht(900);
+    ok('gsm: een tik op de hele boom zoomt eerst in, en de uitleg blijft', await p.evaluate(() => V1.stand.z[0] > 3 && $('.kaartje').hidden && !!$('.veeg')));
+    await p.evaluate(() => { $('[data-z="0"]').click() }); await wacht(900);
+    const zin = await p.evaluate(() => $('.veeg').checkVisibility());
     await raak('touchStart', [90, 250]);
     for (let i = 1; i < 25; i++) { await raak('touchMove', [90 + i * 2, 250 + i * 4]); await wacht(16) }
     await wacht(400);
     const wie = await p.evaluate(() => V1.uit.hov);
     await raak('touchEnd'); await wacht(500);
-    ok('gsm: in Alles schuif je met een vinger over de namen', zin && wie >= 0 && await p.evaluate(i => V1.stand.v == i && !$('.kaartje').hidden && !$('.veeg'), wie), wie);
+    ok('gsm: in Alles schuif je met een vinger over de namen', zin && wie >= 0 && await p.evaluate(i => V1.stand.v == i && !$('.kaartje').hidden, wie), wie);
     await p.evaluate(() => { $('[data-z="0"]').click() }); await wacht(900);
     await raak('touchStart', [150, 250], [240, 350]);
     for (let i = 1; i < 20; i++) { await raak('touchMove', [150 - i * 5, 250 - i * 8], [240 + i * 5, 350 + i * 8]); await wacht(16) }
@@ -337,7 +340,7 @@ async function gsm(b) {
     for (let i = 1; i < 10; i++) { await raak('touchMove', [300 - i * 9, 400 - i * 3]); await wacht(16) }
     await raak('touchEnd');
     const x = await p.evaluate(() => V1.stand.z[2]); await wacht(900);
-    ok('gsm: na een veeg glijdt de boom zacht uit', await p.evaluate(x => V1.stand.z[0] > 2 && V1.stand.z[2] < x - .05, x), x);
+    ok('gsm: na een veeg glijdt de boom zacht uit', await p.evaluate(x => V1.stand.z[0] > 2 && V1.stand.z[2] < x - .05 && !$('.veeg'), x), x);
     await c.close();
   }
   // met de knop Terug erbij is de menubalk het volst

@@ -154,3 +154,25 @@ V281 | f | B | RM |
 V281 | m | B | RM |
 W290 | f | B | RM |
 W290 | m | B | RM |
+# dubbels binnen Rogers eigen lijst: zelfde persoon met een andere spelling, te herkennen aan dezelfde partner of dezelfde ouders (28 dec 2026)
+= AH1911 | AF532
+= AH1910 | AF531
+= AG524 | AG521
+= AJ406 | AI832
+= AJ407 | AH1411
+= AE267 | AG1037
+= AS355 | AY1444
+= AP786 | AO1569
+= AJ2729 | AJ928
+= BC331 | BM391
+= BC332 | BM392
+= BB808 | BA961
+= AO3138 | AH781
+= AJ1808 | AH523
+= AP1817 | AO315
+= AP1818 | AO316
+# Gaspar de Nedonchel was de vader van zijn vrouw
+AH523 | f | D | | | = AZ2032
+# Angilbert en Bertha waren de ouders van zijn vrouw, niet van hemzelf
+AP721 | f | x | |
+AP721 | m | x | |
