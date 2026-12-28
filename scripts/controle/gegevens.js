@@ -46,6 +46,20 @@ const loop = i => { if (staat[i] == 1) fout('kring', wie(i)); if (staat[i]) retu
 loop(0);
 N.forEach((p, i) => staat[i] || fout('niet te bereiken', wie(i)));
 
+// het GEDCOM-bestand: van deze gegevens, en volgens de norm
+const vers = path.join(require('os').tmpdir(), `stamboom-${process.pid}.ged`), oud = path.join(__dirname, '../../documenten/stamboom-caerels.ged');
+require('child_process').execFileSync('node', [path.join(__dirname, '../gedcom.js'), vers]);
+const tekst = fs.readFileSync(vers, 'utf8'), ged = tekst.trimEnd().split('\r\n'); fs.unlinkSync(vers);
+if (tekst != fs.readFileSync(oud, 'utf8')) fout('GEDCOM', 'het bestand loopt achter: node scripts/gedcom.js');
+if (ged.filter(r => / INDI$/.test(r)).length != N.length) fout('GEDCOM', 'niet iedereen staat erin');
+if (ged[0] != '0 HEAD' || ged.at(-1) != '0 TRLR') fout('GEDCOM', 'begin of einde klopt niet');
+const bekend = new Set(ged.filter(r => /^0 @/.test(r)).map(r => r.split(' ')[1])), GD = /^((ABT|BEF|AFT) )?((\d{1,2} )?[A-Z]{3} )?\d{3,4}$|^BET \d{4} AND \d{4}$/;
+for (const r of ged) {
+  if (r.length > 255 || !/^\d /.test(r)) fout('GEDCOM', 'regel te lang of zonder niveau: ' + r.slice(0, 60));
+  if (/^1 (HUSB|WIFE|CHIL|FAMC|FAMS|SUBM) /.test(r) && !bekend.has(r.split(' ')[2])) fout('GEDCOM', 'verwijst naar niemand: ' + r);
+  if (r.startsWith('2 DATE ') && !GD.test(r.slice(7))) fout('GEDCOM', 'vreemde datum: ' + r);
+}
+
 const toon = o => Object.entries(o).forEach(([k, l]) => console.log(`\n${k}: ${l.length}\n  ` + [...new Set(l)].slice(0, 40).join('\n  ')));
 toon(fouten);
 if (process.argv[2] == 'alles') toon(waarschuwing);

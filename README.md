@@ -8,7 +8,7 @@ De voorouders van Roger Caerels, die er zelf meer dan vijftien jaar aan werkte i
 |---|---|
 | `index.html`, `style.css`, `*.js`, `fonts/` | de website, zonder framework of build; uitleg en ontwerpregels in [ONTWERP.md](ONTWERP.md) |
 | `personen.js` | de gegevens voor de website, gemaakt door `scripts/maaksite.py` (nooit met de hand aanpassen) |
-| `documenten/` | de poster op A0, het nagekeken werkbestand (Excel) en het rapport (pdf) |
+| `documenten/` | de poster op A0, het nagekeken werkbestand (Excel), het rapport (pdf) en een GEDCOM-bestand voor stamboomprogramma's |
 | `opa/` | de originele Excel-bestanden van Roger, ongewijzigd |
 | `gegevens/` | de nagekeken gegevens waaruit al de rest gemaakt wordt |
 | `scripts/` | waarmee alles gemaakt is, met in `scripts/zoekwerk/` wat enkel diende om te zoeken en te vergelijken, en in `scripts/controle/` de tests |
@@ -59,7 +59,7 @@ cel | f of m | x, B, C of D | bron | nota        cel van het kind; x schrapt de 
 
 Daarna maakt één commando alles opnieuw, in een halve minuut:
 
-1. `python3 scripts/maak.py site` leest het Excel-bestand van Roger, past de correcties toe en schrijft `personen.js`. Met `alles` in plaats van `site` komen ook het werkbestand, het rapport en de poster erbij. De formules in het werkbestand rekent Excel uit bij het openen. Nodig: Python met `lxml` en `openpyxl`, en voor de pdf's Node met Playwright.
+1. `python3 scripts/maak.py site` leest het Excel-bestand van Roger, past de correcties toe en schrijft `personen.js` en het GEDCOM-bestand (`scripts/gedcom.js`, met Node). Met `alles` in plaats van `site` komen ook het werkbestand, het rapport en de poster erbij. De formules in het werkbestand rekent Excel uit bij het openen. Nodig: Python met `lxml` en `openpyxl`, en voor de pdf's Node met Playwright.
 2. `node scripts/controle/gegevens.js` kijkt na of de boom op zichzelf klopt. De andere controles staan in [ONTWERP.md](ONTWERP.md).
 3. Verhoog `?v=` bij `personen.js` in `index.html` en push naar `main`. De site volgt na een minuut of twee.
 

@@ -1,31 +1,48 @@
-// Adressen, zoeken, licht en donker, afdrukken, meenemen. De weergaven staan in veld.js, boom.js en paginas.js.
+// Adressen, terug, zoeken, licht en donker, afdrukken. De weergaven staan in veld.js, boom.js en paginas.js.
 let vorig='',vorigI=0;
 // Terug, Vooruit en herladen brengen je naar waar je was: dezelfde plaats, dezelfde filter en dezelfde open rijen in een lijst
 history.scrollRestoration='manual';
 let getoond,wacht;
+/* Elke stap krijgt een nummer (n). Ook wat je binnen een pagina doet is een stap: iemand aanwijzen, inzoomen op een tak, een plaats
+   kiezen op de kaart. 'hier' is de pagina die dat kan: stand zegt waar je staat, en herstel zet je daar terug. Zo gaan de knop
+   Terug op de site en die van de browser altijd één stap terug. */
+let nr=history.state?.n??0,hier=null,vrij=false,naarY=null;const standen=[];
 const bewaarPlek=()=>{clearTimeout(wacht);
   // na Terug staat het nieuwe adres er al voor de pagina getekend is: dan is wat er staat nog van de vorige
-  if(location.hash==getoond)history.replaceState({y:scrollY,f:$('.p-namen input')?.value,s:$('.p-namen select')?.value,o:$('.p-namen [data-o][aria-pressed=true]')?.dataset.o,open:$$('.lijst details[open]>summary b').map(b=>b.textContent)},'')};
+  if(location.hash!=getoond)return;const stand=hier?.stand;standen[nr]=JSON.stringify([getoond,stand]);
+  history.replaceState({n:nr,y:scrollY,f:$('.p-namen input')?.value,s:$('.p-namen select')?.value,o:$('.p-namen [data-o][aria-pressed=true]')?.dataset.o,open:$$('.lijst details[open]>summary b').map(b=>b.textContent),stand},'')};
 const straks=()=>{clearTimeout(wacht);wacht=setTimeout(bewaarPlek,200)};
 for(const t of ['click','pagehide'])addEventListener(t,bewaarPlek,true);
-for(const t of ['scroll','input','change','toggle'])addEventListener(t,straks,{capture:true,passive:true});
+for(const t of ['scroll','input','change','toggle','wheel','pointerup'])addEventListener(t,straks,{capture:true,passive:true});
+// vlak voor een stap binnen dezelfde pagina. Wat je in één adem doet (los=1: zoomen, schuiven) telt als één stap
+function stap(los,h){if(!(los&&vrij)){bewaarPlek();history.pushState({n:++nr},'',h);standen.length=nr}else if(h)history.replaceState(history.state,'',h);vrij=!!los;getoond=location.hash;zetTerug();straks()}
+const terugKnop=$('#terug'),zetTerug=()=>{terugKnop.hidden=!nr&&document.body.dataset.w=='start'};
+// één stap terug. Een stap die niets zou veranderen, telt niet mee
+function terug(){bewaarPlek();if(!nr){ga('#/');return}let d=1;while(nr-d>0&&standen[nr-d]==standen[nr])d++;history.go(-d)}
+terugKnop.onclick=terug;
+addEventListener('popstate',()=>{if(location.hash!=getoond)return;
+  // een link naar de pagina waar je al bent: die begint opnieuw
+  if(!history.state){history.replaceState({n:nr},'');toon();return}
+  nr=history.state.n??nr;vrij=false;hier?.herstel(history.state?.stand);zetTerug()});
 const adres=()=>{try{return decodeURIComponent(location.hash).split('/')}catch{return []}};
 // de grond neemt de kleur van de tak aan waar je zit
 const kleurGrond=i=>{const b=document.body;i<0?delete b.dataset.tak:b.dataset.tak=N[i][TK];requestAnimationFrame(zetThema)};
 const zetThema=()=>{const e=document.createElement('i');e.style.color='var(--bg)';document.body.append(e);$('meta[name=theme-color]').content=getComputedStyle(e).color;e.remove()};
 const lijntje=()=>{const a=$('.menu [aria-current]'),l=$('.lijntje');l.style.width=(a?a.offsetWidth-24:0)+'px';if(a)l.style.transform=`translateX(${a.offsetLeft+12}px)`};
 function toon(){
+  // een nieuw adres is een nieuwe stap, na Terug of Vooruit staat het nummer er al
+  if(history.state?.n!=null)nr=history.state.n;else if(getoond!=null){nr++;standen.length=nr}hier=null;vrij=false;naarY=history.state?.y??null;
   let [,w='start',id,plek]=adres();if(!w)w='start';if(w=='stap')w='boom';if(w=='uitleg')w='verhalen';
   const i=IX.get(id)??(w=='boom'||w=='simpel'?0:vorigI),zelfde=vorig==w;
   tip();kleurGrond(w=='boom'||w=='simpel'?i:-1);clearInterval(kaartT);kaartT=0;
   if(!(w=='boom'&&zelfde)){main.onclick=null;V1=null;if(w!='boom')podium=null}
-  document.body.dataset.w=w;const zelfdeI=w=='boom'&&zelfde&&podium?.i===i;if(w=='boom')vanaf=plek>0?plek-1:0;
+  document.body.dataset.w=w;zetTerug();const zelfdeI=w=='boom'&&zelfde&&podium?.i===i;if(w=='boom')vanaf=plek>0?plek-1:0;
   if(w=='heel')heelPagina(id);else if(w=='kaart')kaartPagina(id);else if(w=='verhalen')verhalenPagina();else if(w=='namen')namenPagina(id);
   else if(w=='simpel')simpelPagina(i,zelfde&&N[i][G]<N[vorigI][G]?'terug':'');else if(w=='boom')boom(i);else{w='start';startPagina()}
   if(w=='boom'||w=='simpel'||(w=='heel'&&id))vorigI=i;
   $$('[data-w]:not(body)').forEach(a=>{const q=a.dataset.w;a.href='#/'+q+(q=='boom'||q=='simpel'?'/'+N[vorigI][ID]:'');q==w?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   const ev=$('.eenvoudig');ev.textContent=w=='simpel'?(innerWidth<=620?'Volledig':'Volledige versie'):'Eenvoudig';if(w=='simpel')ev.href='#/boom/'+N[vorigI][ID];
-  const y=history.state?.y;getoond=location.hash;
+  const y=naarY;naarY=null;getoond=location.hash;if(history.state?.n==null)history.replaceState({...history.state,n:nr},'');straks();
   if(y!=null||!zelfde||w!='boom')scrollTo(0,y||0);else if(innerWidth<=900||zelfdeI)scrollTo({top:0,behavior:stil()?'auto':'smooth'});
   if(!zelfde&&!stil())main.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});
   glijd(main);lijntje();
@@ -38,14 +55,11 @@ document.addEventListener('click',e=>{
   // een schakelaar met twee standen wisselt waar je ook klikt
   if(e.target.closest('.wissel')?.matches('.werk [aria-label=Vorm]')){vorm=vorm=='tafel'?'tijd':'tafel';bewaar('vorm',vorm);boom(podium.i);return}
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('mail' in d)return mailOpen();
   if(d.d){diep=podium.d+ +d.d;bewaar('diep',diep);boom(podium.i)}
   else if(d.verder)schuif(+d.verder*Math.max(1,podium.p.d-1));
-  else if(d.deel){deel(document.title,d.deel)}
-  else if('druk' in d)print();
-  else if(d.vraag)vraag(+d.vraag);
   else if(d.letter){letter=Math.max(.85,Math.min(1.45,+(letter+ +d.letter).toFixed(2)));bewaar('letter',letter);zetLetter()}
-  else if(d.dag){dagOf+= +d.dag;toonDag()}
-  else if(d.mee)meenemen(d.mee)});
+  else if(d.dag){dagOf=d.dag=='0'?0:dagOf+ +d.dag;toonDag()}});
 
 /* ---------- Zoeken ---------- */
 const dl=$('#zoek'),q=$('#q');
@@ -58,10 +72,22 @@ function zoek(){const w=plat(q.value).split(/\s+/).filter(Boolean),r=w.join('').
 $('#zoekknop').onclick=zoekOpen;q.oninput=zoek;
 dl.addEventListener('keydown',e=>{const a=$$('#res a'),n=a.indexOf(document.activeElement);if(e.key=='Enter'&&document.activeElement==q){e.preventDefault();a[0]?.click()}if(e.key=='ArrowDown'){e.preventDefault();a[Math.min(a.length-1,n+1)]?.focus()}if(e.key=='ArrowUp'){e.preventDefault();n>0?a[n-1].focus():q.focus()}});
 dl.addEventListener('click',e=>{if(e.target==dl||e.target.closest('#res a'))dl.close()});
-$('#toeval').onclick=()=>{dl.close();const l=FAM.filter(i=>N[i][GB]&&N[i][G]>3);ga((document.body.dataset.w=='simpel'?'#/simpel/':'#/boom/')+N[l[Math.random()*l.length|0]][ID])};
-addEventListener('keydown',e=>{if(e.key=='/'&&!dl.open&&!document.activeElement.matches('[type=search]')){e.preventDefault();zoekOpen()}
+addEventListener('keydown',e=>{if(e.key=='/'&&!dl.open&&!ml.open&&!document.activeElement.matches('[type=search]')){e.preventDefault();zoekOpen()}
+  // Escape sluit wat open staat op de hele boom of de kaart
+  if(e.key=='Escape'&&!dl.open&&!ml.open&&hier&&nr>0&&JSON.parse(standen[nr-1]||'[0]')[0]==location.hash)terug();
   // pijltjes in de boom: links naar het kind, rechts naar de vader (of naar de moeder als hij niet bekend is)
-  if(document.body.dataset.w=='boom'&&!dl.open&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&podium){const p=N[podium.i],n={ArrowLeft:p[K],ArrowRight:ouders(podium.i)[0]}[e.key];if(n>=0){e.preventDefault();ga('#/boom/'+N[n][ID])}}});
+  if(document.body.dataset.w=='boom'&&!dl.open&&!ml.open&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&podium){const p=N[podium.i],n={ArrowLeft:p[K],ArrowRight:ouders(podium.i)[0]}[e.key];if(n>=0){e.preventDefault();ga('#/boom/'+N[n][ID])}}});
+
+/* ---------- De stamboom doormailen ---------- */
+const ml=$('#mail'),site=location.origin+location.pathname;
+{const kop=encodeURIComponent('De stamboom van de familie Caerels'),brief_=encodeURIComponent(`Dag,\n\nOp deze pagina kan je de stamboom van de familie Caerels bekijken:\n${site}\n\nKlik op de link om hem te openen.\n\nGroeten`);
+  $('[data-mail-app]').href=`mailto:?subject=${kop}&body=${brief_}`;$('[data-mail-web]').href=`https://outlook.live.com/mail/0/deeplink/compose?subject=${kop}&body=${brief_}`}
+const mailOpen=()=>{$('[role=status]',ml).textContent='';ml.showModal()};
+ml.addEventListener('click',e=>{if(e.target==ml)ml.close()});
+$('[data-kopie]').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(site)}catch{
+    // oudere browsers kopiëren enkel wat geselecteerd is
+    const v=Object.assign(document.createElement('textarea'),{value:site});ml.append(v);v.select();ok=document.execCommand('copy');v.remove()}
+  $('[role=status]',ml).textContent=ok?'De link is gekopieerd.':'Dat lukt hier niet. De link is '+site};
 
 /* ---------- Licht en donker: een kleine eclips vanuit de knop ---------- */
 const md=$('#modus'),donker=()=>document.documentElement.dataset.modus=='donker';
@@ -76,20 +102,6 @@ let bezig=false;md.onclick=()=>{const W=document.documentElement,w=()=>{donker()
 /* ---------- Afdrukken: de stamtafel op één liggend blad ---------- */
 addEventListener('beforeprint',()=>{$$('.gen details').forEach(d=>{d._o=d.open;d.open=true});if(!podium?.el.isConnected)return;document.body.classList.add('druk');const v=vorm,d=diep,b=vanaf;vorm='tafel';diep=4;vanaf=0;podium.el.style.width='1040px';podium.zet(podium.i,true);const h=podium.el.offsetHeight;podium.el.style.zoom=Math.min(1,560/h);podium.el._v=[v,d,b]});
 addEventListener('afterprint',()=>{$$('.gen details').forEach(d=>{d.open=d._o});if(!podium?.el._v)return;[vorm,diep,vanaf]=podium.el._v;document.body.classList.remove('druk');podium.el.style.width=podium.el.style.zoom='';podium.zet(podium.i,true)});
-
-/* ---------- Meenemen: GEDCOM voor elk stamboomprogramma, of een lijst voor Excel ---------- */
-function meenemen(soort){
-  const M_=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],dt=s=>{const b=s.match(/^tussen (\d+) en (\d+)$/);if(b)return `BET ${b[1]} AND ${b[2]}`;const m=s.match(/(?:(\d\d)-)?(\d\d)-(\d{4})/),q=m?(m[1]?+m[1]+' ':'')+M_[m[2]-1]+' '+m[3]:jaar(s);return !q?'':(s.startsWith('±')?'ABT ':/^v[oó]+r/.test(s)?'BEF ':s.startsWith('na ')?'AFT ':'')+q};let t,n;
-  // een regel mag hoogstens 255 tekens tellen, en de volgende gaat midden in een woord verder
-  if(soort=='ged'){const noot=t=>t.match(/\S(?:.{0,198}\S)?(?=\S|$)/g).forEach((d,n)=>r.push((n?'2 CONC ':'1 NOTE ')+d)),al=N.map((p,i)=>i),r=['0 HEAD','1 SOUR StamboomCaerels','1 SUBM @U1@','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8','1 LANG Dutch','0 @U1@ SUBM','1 NAME Stamboom Caerels'],fm=new Map;
-    for(const i of al){const a=N[i][F],b=N[i][M],k=a+'+'+b;if(a>=0||b>=0)fm.has(k)?fm.get(k)[2].push(i):fm.set(k,[a,b,[i]])}
-    const als=new Map;for(const [k,[a,b]] of fm)for(const q of [a,b])if(q>=0)als.set(q,(als.get(q)||[]).concat(k));const nr=new Map([...fm.keys()].map((k,n)=>[k,n+1])),fid=k=>'@F'+nr.get(k)+'@';
-    for(const i of al){const p=N[i];r.push(`0 @I${p[ID]}@ INDI`,`1 NAME ${p[V]} /${p[NM]}/`,`1 SEX ${vrouw(i)?'F':'M'}`);for(const [k,d,pl] of [['BIRT',p[GB],p[GP]],['DEAT',p[OV],p[OP]]])if(d||pl){r.push('1 '+k);if(dt(d))r.push('2 DATE '+dt(d));if(pl)r.push('2 PLAC '+pl)}
-      const eigen=p[F]+'+'+p[M];if(fm.has(eigen))r.push('1 FAMC '+fid(eigen));for(const k of als.get(i)||[])r.push('1 FAMS '+fid(k));noot(zekerheid(i)[1]+(p[NOTA]?' '+p[NOTA]:'')+(p[SRC].length?' Bron: '+p[SRC].map(s=>BR[s]?.[0]).filter(Boolean).join(', '):''))}
-    for(const [k,[a,b,c]] of fm){r.push(`0 ${fid(k)} FAM`);if(a>=0)r.push(`1 HUSB @I${N[a][ID]}@`);if(b>=0)r.push(`1 WIFE @I${N[b][ID]}@`);for(const q of c)r.push(`1 CHIL @I${N[q][ID]}@`);const h=HUW[k];if(h){r.push('1 MARR');if(dt(h[0]))r.push('2 DATE '+dt(h[0]));if(h[1])r.push('2 PLAC '+h[1])}}
-    r.push('0 TRLR');t=r.join('\r\n');n='stamboom-caerels.ged'}
-  else{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';t='\ufeff'+[['Nummer','Voornaam','Familienaam','Geboren','Plaats','Overleden','Plaats','Verwantschap met Roger','Vader','Moeder','Zekerheid van de ouders','Bronnen'],...N.map((p,i)=>i).map(i=>[N[i][ID],N[i][V],N[i][NM],N[i][GB],N[i][GP],N[i][OV],N[i][OP],band(i),N[i][F]>=0?naam(N[i][F]):'',N[i][M]>=0?naam(N[i][M]):'',ZEKER[zeker(i)][0],N[i][SRC].map(s=>BR[s]?.[0]).filter(Boolean).join(', ')])].map(r=>r.map(c).join(';')).join('\r\n');n='stamboom-caerels.csv'}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);meld(n+' is opgeslagen')}
 
 let rt,rw=innerWidth,rh=innerHeight;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(document.body.classList.contains('druk'))return;const b=innerWidth!=rw;if(V1&&(b||Math.abs(innerHeight-rh)>120))V1.maat();if(b&&podium?.el.isConnected)boom(podium.i);glijd();lijntje();rw=innerWidth;rh=innerHeight},120)});
 addEventListener('hashchange',toon);toon();zetModus();document.fonts.ready.then(()=>{glijd();lijntje()});

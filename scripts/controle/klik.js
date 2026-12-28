@@ -1,9 +1,11 @@
 // Klikt door de site zoals een bezoeker en kijkt of elke functie doet wat ze moet doen. Eerst: python3 -m http.server 4399
-//   NODE_PATH=$(npm root -g) node scripts/controle/klik.js
-const { chromium, devices } = require('playwright'), fs = require('fs'), os = require('os'), path = require('path');
+//   NODE_PATH=$(npm root -g) node scripts/controle/klik.js [groep,groep]     (zonder groepen: alles)
+const { chromium, devices } = require('playwright');
 const U = 'http://localhost:4399/', uit = [];
 let fouten = 0;
 const ok = (wat, goed, extra = '') => { if (!goed) fouten++; uit.push(`${goed ? 'ok  ' : 'FOUT'}  ${wat}${extra === '' ? '' : `  [${extra}]`}`); };
+// een animatie duurt langer als alles tegelijk loopt: wacht tot het zover is, hoogstens 4 seconden
+const tot = (p, f) => p.waitForFunction(f, null, { timeout: 4000 }).then(() => true, () => false);
 const streek = { locale: 'nl-BE', timezoneId: 'Europe/Brussels' };
 
 async function open(b, opties) {
@@ -15,7 +17,7 @@ async function open(b, opties) {
   const klaar = async naam => { ok('geen fouten in de console: ' + naam, !stuk.length, stuk.join(' | ')); await ctx.close(); };
   return { p, naar, adres, klaar, wacht: ms => p.waitForTimeout(ms) };
 }
-const PC = { viewport: { width: 1280, height: 800 }, acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] };
+const PC = { viewport: { width: 1280, height: 800 }, permissions: ['clipboard-read', 'clipboard-write'] };
 
 async function boom(b) {
   const { p, naar, adres, klaar, wacht } = await open(b, PC);
@@ -34,11 +36,6 @@ async function boom(b) {
   ok('zoeken meldt hoeveel er zijn', /gevonden/.test(await p.textContent('#telling')), await p.textContent('#telling'));
   await p.click('#res a'); await wacht(400);
   ok('zoekresultaat opent en het venster sluit', adres() == '/boom/16' && await p.evaluate(() => !$('#zoek').open));
-  const klembord = () => p.evaluate(() => navigator.clipboard.readText());
-  await p.click('[data-vraag]'); await wacht(200);
-  ok('Weet jij meer', /We zoeken dit/.test(await klembord()));
-  await p.click('.daden [data-deel]'); await wacht(200);
-  ok('Deel', (await klembord()).endsWith('#/boom/16'));
   ok('verwantschap met Roger', /van Roger$/.test(await p.textContent('.portret .band')), await p.textContent('.portret .band'));
   await p.click('.gezin a, .feiten a'); await wacht(300);
   ok('na een klik staat de focus in de inhoud', await p.evaluate(() => document.activeElement != document.body));
@@ -95,7 +92,7 @@ async function alles(b) {
   await naar('#/heel/16'); await wacht(500); await p.click('[data-inzoom]'); await wacht(1200);
   ok('inzoomen op een tak', await p.evaluate(() => V1.zk() > 2), await p.evaluate(() => V1.zk().toFixed(1)));
   await p.click('.zoomers [data-z="0"]'); await wacht(900);
-  ok('Alles toont weer de hele boom', await p.evaluate(() => V1.zk() == 1));
+  ok('Hele boom toont weer alles', await p.evaluate(() => V1.zk() == 1));
   await naar('#/kaart');
   ok('de kaart wijst naar Herentals', /Herentals, \d+ km/.test(await p.textContent('.wijzer')));
   await p.click('.wijzer'); await wacht(1100);
@@ -147,12 +144,12 @@ async function aanwijzen(b) {
   await naar('#/heel'); await wijs(560, 330);
   ok('Groter: wie je aanwijst springt eruit', await p.evaluate(() => V1.uit.hov >= 0 && V1.uit.E[V1.uit.hov] > .8));
   ok('Groter: de hele boom blijft in beeld', await inBeeld());
-  ok('Groter: het beeld komt tot rust', await p.evaluate(() => V1.uit.rust));
+  ok('Groter: het beeld komt tot rust', await tot(p, () => V1.uit.rust));
   const wie = await p.evaluate(() => { const u = V1.uit, r = $('.doek canvas').getBoundingClientRect(); return [N[u.hov][NM], r.left + u.X[u.hov], r.top + u.Y[u.hov]]; });
   await p.mouse.click(wie[1], wie[2]); await wacht(300);
   ok('Groter: een klik opent wie je aanwijst', (await p.textContent('.kaartje h2')).includes(wie[0]), wie[0]);
-  await p.click('.kaartje [data-dicht]'); await p.hover('.kop'); await wacht(1000);
-  ok('Groter: weg van de boom is alles weer gewoon', await p.evaluate(() => !V1.uit.X));
+  await p.click('.kaartje [data-dicht]'); await p.hover('.kop');
+  ok('Groter: weg van de boom is alles weer gewoon', await tot(p, () => !V1.uit.X));
   await p.click('[data-loep=tak]'); await wijs(620, 330);
   ok('Hele tak: de tak klapt open', await p.evaluate(() => V1.uit.open?.wie.size >= 6 && V1.uit.open.wie.has(V1.uit.hov)), await p.evaluate(() => V1.uit.open?.wie.size));
   ok('Hele tak: de hele boom blijft in beeld', await inBeeld());
@@ -167,21 +164,57 @@ async function aanwijzen(b) {
   await klaar('aanwijzen');
 }
 
-async function meenemen(b) {
-  const { p, naar, klaar } = await open(b, PC), map = fs.mkdtempSync(path.join(os.tmpdir(), 'stamboom-'));
-  await naar('#/verhalen');
-  const haal = async soort => { const [d] = await Promise.all([p.waitForEvent('download'), p.click(`[data-mee=${soort}]`)]), f = path.join(map, d.suggestedFilename()); await d.saveAs(f); return fs.readFileSync(f, 'utf8'); };
-  const n = await p.evaluate(() => N.length), ged = (await haal('ged')).split('\r\n'), csv = (await haal('csv')).split('\r\n');
-  ok('GEDCOM bevat iedereen', ged.filter(r => / INDI$/.test(r)).length == n, n);
-  ok('GEDCOM: geen regel langer dan 255 tekens', ged.every(r => r.length <= 255), Math.max(...ged.map(r => r.length)));
-  ok('GEDCOM: elke regel heeft een niveau, en begin en einde kloppen', ged.every(r => /^\d /.test(r)) && ged[0] == '0 HEAD' && ged.at(-1) == '0 TRLR');
-  const bekend = new Set(ged.filter(r => /^0 @/.test(r)).map(r => r.split(' ')[1]));
-  ok('GEDCOM: elke verwijzing bestaat', ged.filter(r => /^1 (HUSB|WIFE|CHIL|FAMC|FAMS|SUBM) /.test(r)).every(r => bekend.has(r.split(' ')[2])));
-  const DATUM = /^((ABT|BEF|AFT) )?((\d{1,2} )?[A-Z]{3} )?\d{3,4}$|^BET \d{4} AND \d{4}$/;
-  const vreemd = ged.filter(r => r.startsWith('2 DATE ') && !DATUM.test(r.slice(7)));
-  ok('GEDCOM: datums volgen de norm', !vreemd.length, vreemd.slice(0, 3).join(' | '));
-  ok('lijst voor Excel bevat iedereen', csv.length == n + 1);
-  await klaar('meenemen');
+// Terug gaat overal één stap terug, ook binnen een pagina
+async function terug(b) {
+  const { p, naar, adres, klaar, wacht } = await open(b, PC);
+  const stand = () => p.evaluate(() => JSON.stringify(hier.stand)), knop = async () => { await p.click('#terug'); await wacht(1000); };
+  await p.goto(U); await wacht(1200);
+  ok('Terug: op de startpagina is er nog niets om naar terug te gaan', await p.isHidden('#terug'));
+  await p.click('.menu a[href="#/heel"]'); await wacht(700); const s = [await stand()];
+  await p.mouse.move(700, 300); await p.mouse.move(712, 304, { steps: 4 }); await wacht(700); await p.mouse.down(); await p.mouse.up(); await wacht(400); s.push(await stand());
+  await p.click('.kaartje [data-inzoom]'); await wacht(1100); s.push(await stand());
+  const tak = await p.evaluate(() => V1.focus);
+  await p.click('.kaartje [data-inzoom]'); await wacht(1100);
+  ok('de tak van het kind is één vertakking terug', await p.evaluate(t => V1.focus == N[t][K], tak));
+  await p.mouse.move(700, 400); for (let i = 0; i < 5; i++) { await p.mouse.wheel(0, -200); await wacht(50); } await wacht(500);
+  await knop(); ok('Terug: een reeks keer zoomen is één stap', await p.evaluate(t => V1.focus == N[t][K] && V1.stand.z == 0, tak));
+  const na = []; for (let i = 0; i < 3; i++) { await knop(); na.push(await stand()); }
+  ok('Terug: van tak naar persoon naar de hele boom, stap voor stap', na.join() == s.reverse().join(), na.join(' '));
+  await p.click('.zoomers [data-z="+"]'); await wacht(500); await p.keyboard.press('Escape'); await wacht(1000);
+  ok('Escape zoomt weer uit', await stand() == s[2]);
+  await naar('#/kaart'); await wacht(700); const k = await stand();
+  await p.click('.pl-lijst [data-n]'); await wacht(900); ok('kaart: een plaats kiezen', await stand() != k);
+  await knop(); ok('Terug: de kaart staat weer zoals voordien', await stand() == k);
+  await knop(); ok('Terug: van de kaart naar de hele boom', adres() == '/heel');
+  await naar('#/boom/16'); await wacht(500); await p.click('.taks'); await wacht(700);
+  ok('in de boom staat vooraan een knop naar het kind', adres() == '/boom/8');
+  const q = await p.context().newPage(); await q.goto(U + '#/boom/16'); await q.waitForTimeout(700); await q.click('#terug'); await q.waitForTimeout(500);
+  ok('wie met een link binnenkomt, gaat met Terug naar de startpagina', q.url().endsWith('#/')); await q.close();
+  await klaar('Terug');
+}
+
+// wie geen ouders heeft, het paneel naast de hele boom, de mail en de dag op de startpagina
+async function rest(b) {
+  const { p, naar, klaar, wacht } = await open(b, PC);
+  await naar('#/boom/16'); const eind = await p.evaluate(() => N.map((q, i) => i).filter(i => i && !ouders(i).length).map(i => N[i][ID])); let goed = 0;
+  const kies = [0, 1, 2, 3].map(k => eind[Math.floor(k * (eind.length - 1) / 3)]);
+  for (const id of kies) { await p.evaluate(h => { location.hash = h; }, '#/boom/' + id); await wacht(500); goed += await p.evaluate(() => $$('span.spook').length == 2 && $$('.kn.hier').length == 1 && /Hier stopt deze tak/.test($('.werk').parentNode.textContent) && document.documentElement.scrollWidth <= innerWidth); }
+  ok('het einde van een tak toont de tak, en twee lege plaatsen', goed == 4, kies.join(', '));
+  await naar('#/heel'); const breed = () => p.evaluate(() => $('.doek').offsetWidth), voor = await breed();
+  await p.click('.filters summary');
+  ok('het paneel klapt in en de boom krijgt het hele scherm', await tot(p, () => V1.uit.rust) && await breed() > voor + 200 && /Toon opties/.test(await p.innerText('.filters summary')));
+  await p.reload(); await wacht(700); ok('en blijft ingeklapt', await breed() > voor + 200);
+  await p.click('.filters summary'); await wacht(800); ok('en klapt weer uit', await breed() == voor);
+  await p.goto(U + '#/'); await wacht(1500); await p.click('[data-mail]'); await wacht(300);
+  const link = await p.getAttribute('[data-mail-app]', 'href');
+  ok('de mail heeft een onderwerp en de link', /^mailto:\?subject=De%20stamboom.*localhost/.test(link) && /outlook\.live\.com.*localhost/.test(await p.getAttribute('[data-mail-web]', 'href')));
+  await p.click('[data-kopie]'); await wacht(200);
+  ok('de link kopiëren', await p.evaluate(() => navigator.clipboard.readText()) == U && /gekopieerd/.test(await p.textContent('#mail [role=status]')));
+  await p.keyboard.press('Escape'); await wacht(200);
+  const kop = () => p.textContent('.dag h2'), vandaag = await kop();
+  await p.click('[data-dag="1"]'); const morgen = await kop(); await p.click('[data-dag="0"]');
+  ok('volgende dag, en terug naar vandaag', morgen != vandaag && await kop() == vandaag, morgen);
+  await klaar('einde van een tak, paneel, mail en dag');
 }
 
 async function gsm(b) {
@@ -225,7 +258,8 @@ async function eenvoudig(b) {
 
 (async () => {
   const b = await chromium.launch();
-  await Promise.all([boom, verder, alles, aanwijzen, meenemen, gsm, eenvoudig].map(t => t(b).catch(e => ok(t.name + ' is gestopt', false, e.message.slice(0, 300)))));
+  const enkel = process.argv[2]?.split(',');
+  await Promise.all([boom, verder, alles, aanwijzen, terug, rest, gsm, eenvoudig].filter(t => !enkel || enkel.includes(t.name)).map(t => t(b).catch(e => ok(t.name + ' is gestopt', false, e.message.slice(0, 300)))));
   await b.close();
   console.log(uit.join('\n'));
   process.exit(fouten ? 1 : 0);

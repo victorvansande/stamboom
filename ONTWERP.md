@@ -20,7 +20,11 @@ Niets beweegt uit zichzelf, behalve de opening van een seconde op de startpagina
 
 Een schakelaar met twee standen wisselt waar je ook klikt. Een keuze uit drie of meer niet.
 
-De knop Terug en herladen brengen je naar waar je was: dezelfde plaats op de pagina, dezelfde filter en dezelfde open rijen. In "Alles" blijven de keuzes staan. Een nieuwe lijst of filter doet daaraan mee (zie bovenaan `app.js`).
+Terug gaat altijd één stap terug, nooit naar het begin (Victors vraag). De knop staat op elke pagina links in de kop, op dezelfde plek, en doet hetzelfde als die van de browser. Ook wat je binnen een pagina doet, is een stap: iemand aanwijzen, inzoomen op een tak, een plaats kiezen op de kaart, een blad oudere generaties. Een reeks keer zoomen telt als één stap. Een pagina die zulke stappen heeft, roept `stap()` op voor ze verandert en zet `hier` (zie bovenaan `app.js`).
+
+Terug en herladen brengen je naar waar je was: dezelfde plaats op de pagina, dezelfde filter en dezelfde open rijen. In "Alles" blijven de keuzes staan. Een nieuwe lijst of filter doet daaraan mee.
+
+Daarnaast is er één tak terug: in de boom staat links boven de persoon een knop naar zijn kind, en in "Alles" wordt "Zoom in op deze tak" de knop naar de tak van het kind.
 
 Na een klik staat de focus in de nieuwe inhoud. Op de kaart zijn de cirkels er enkel voor de muis: de lijst ernaast doet hetzelfde voor het toetsenbord en de schermlezer.
 
@@ -32,15 +36,21 @@ Die blijft altijd zichtbaar. Een streepjeslijn is nog niet bevestigd, en bij elk
 
 Grote letters, volle zinnen en geen menu, voor wie de familie goed kent en de computer minder. Per persoon staat er wie het is, met de ouders en grootouders, de kinderen, de broers en zussen, wat hij of zij meemaakte, hoe zeker het is en hoe Roger het zelf noteerde. Elke naam in de lijn is een link. Er wordt niets voorgelezen.
 
+## Doormailen
+
+De enige knop om te delen is "Mail de stamboom door", op de startpagina en op het blad van Roger in de eenvoudige versie. Roger gebruikt Outlook: het venster opent een mail waar de link al in staat, en legt in vier stappen uit hoe je de link zelf kopieert en plakt als dat niet lukt. Het venster blijft open terwijl de mail opengaat, zodat die uitleg er nog staat.
+
 ## Stamtafel
 
 De persoon staat links in het paneel, zijn voorouders ernaast: één kolom per generatie. Er staan er hoogstens zeven naast elkaar, op een smaller scherm minder. Een kolom mag heel lang zijn, een rij niet (Victors vraag).
 
-- "Verder terug" schuift een blad op, tot de oudste voorouder. De laatste kolom wordt de eerste, zodat je ziet waar je was. Kan ook met de schuiver, door opzij te vegen, of op een touchpad.
+- "Oudere generaties" schuift een blad op, tot de oudste voorouder. De laatste kolom wordt de eerste, zodat je ziet waar je was. Kan ook met de schuiver, door opzij te vegen, of op een touchpad.
 - wie midden op het scherm staat, blijft na het schuiven op dezelfde hoogte. Zo raak je de tak die je las niet kwijt.
 - links staan enkel de takken die verder teruggaan. Wie langs twee kanten voorouder is, staat maar één keer met zijn ouders en elders met "ook elders": anders stonden dezelfde mensen er duizenden keren.
 - de knoppen en de koppen van de kolommen lopen mee naar beneden, op gsm enkel de knoppen.
-- het adres volgt (`#/boom/1/7` begint bij de zevende generatie), dus Terug, herladen en delen werken.
+- het adres volgt (`#/boom/1/7` begint bij de zevende generatie), dus Terug, herladen en een bewaarde link werken.
+
+Wie geen bekende ouders heeft, krijgt geen lege pagina. Dan komt de tak in beeld waar die persoon bij hoort, van iemand een paar generaties dichter bij Roger, met de persoon op een vlak en rechts twee gestippelde plaatsen: vader niet gevonden, moeder niet gevonden. Zo zie je dat het een einde is en geen fout.
 
 ## De hele boom
 
@@ -54,12 +64,16 @@ Op "Alles" zijn 2.294 namen te klein om te lezen. In het paneel staat daarom wat
 Op een aanraakscherm hou je een vinger even op de boom, en gaat het over de plek erboven. Afspraken voor deze beweging:
 
 - zo weinig mogelijk beweging. De eerste versie liet bij elke stap van de muis alle 2.295 mensen opschuiven, en daar werd Victor misselijk van. Wie je aanwijst blijft nu op zijn plaats, en verder dan een halve breedte daarvan beweegt er niets.
-- alles vertrekt en stopt zacht, op één veer zonder terugslag. Namen vloeien pas in als ze (bijna) op hun plaats staan, en een kop wisselt onderweg niet van kant.
+- niet te weinig ook: de tweede versie bewoog zo weinig dat ze van naam naar naam versprong. De buurt schuift nu mee met de muis, en ook aan de randen is er plaats om te vergroten.
+- alles vertrekt en stopt zacht, op één veer zonder terugslag. Een kop wisselt onderweg niet van kant.
+- er is één naam per persoon. De kleine naam groeit op zijn plaats uit tot de grote en krimpt weer als je verder gaat; twee namen over elkaar gaf een flits.
 - er gaat pas een andere buurt open als de muis tot rust komt, hoogstens één per 0,3 seconde.
 - staat de naam van wie je aanwijst er al leesbaar, dan blijft alles stil. Anders glijdt een naam weg net als je erop mikt.
 - een klik toont het kaartje en laat het overzicht staan. Inzoomen gebeurt met de knop in dat kaartje.
 - een naam staat nooit over een andere naam of een stip, en stippen worden kleiner waar ze anders samenklonteren.
 - wie je aanwijst, staat altijd ook voluit onderaan, op dezelfde plek.
+
+Het paneel links klapt in met "Verberg", zodat enkel de boom overblijft. Dan staat er een zwarte knop "Toon opties" linksonder, op de hoogte van de zoomknoppen, waar de boom nooit komt. De keuze blijft bewaard.
 
 "Zoom in op deze tak" vult het scherm met één persoon en al zijn voorouders, de rest vervaagt. Verder zijn er het wiel, knijpen, slepen en het kaartje rechtsonder.
 
@@ -79,7 +93,7 @@ Boven 620 px blijft het menu bovenaan, ook in een half venster op een pc. Tot 62
 
 ## Afgewezen
 
-Foto's, een waaier (te speels), "Wie ben jij?" (enkel Roger gebruikt de site), voorlezen in de eenvoudige versie, een gekleurde waas achter de boom op de startpagina (de grond is er effen), em-dashes en koppen in de vorm "van X tot Y". De zinnen zijn gewoon en kort.
+Foto's, een waaier (te speels), "Wie ben jij?" (enkel Roger gebruikt de site), voorlezen in de eenvoudige versie, en alles wat Roger niet gebruikt om te kijken: een deelknop per persoon, "Vraag het rond", een toevallige voorouder, een filter op bevestigde namen, een knop om af te drukken (Ctrl+P werkt wel), trillen op gsm. Ook afgewezen: een gekleurde waas achter de boom op de startpagina (de grond is er effen), em-dashes en koppen in de vorm "van X tot Y". De zinnen zijn gewoon en kort.
 
 ## Bouw
 
@@ -93,7 +107,7 @@ Geen framework en geen build. De browser laadt deze bestanden, in deze volgorde:
 | `boom.js` | stamtafel en tijdlijn, en alles over één persoon |
 | `paginas.js` | de start, Alles, Namen en de eenvoudige versie |
 | `kaart.js`, `verhalen.js` | de kaart en de verhalen; `gemeenten.svg` en `europa.svg` laden pas als de kaart ze nodig heeft |
-| `app.js` | adressen, zoeken, licht en donker, afdrukken, meenemen |
+| `app.js` | adressen, zoeken, terug, licht en donker, doormailen, afdrukken |
 
 Verhoog `?v=` in `index.html` bij elke wijziging. Jekyll sluit alles uit dat begint met een naam in `exclude` van `_config.yml`: geef een bestand van de site dus nooit zo'n naam.
 
@@ -103,10 +117,10 @@ Verhoog `?v=` in `index.html` bij elke wijziging. Jekyll sluit alles uit dat beg
 
 | Script in `scripts/controle/` | Wat het nakijkt |
 |---|---|
-| `klik.js` | elke functie, zoals een bezoeker ze gebruikt, op pc en iPhone |
+| `klik.js` | elke functie, zoals een bezoeker ze gebruikt, op pc en iPhone; met een groep erachter (`klik.js terug,rest`) enkel die |
 | `beelden.js` | schermbeelden van elke weergave, met een melding bij overloop of een fout |
 | `axe.js` | toegankelijkheid op vier schermen, in licht en donker |
-| `gegevens.js` | of de boom op zichzelf klopt: jaartallen, kringen, verwijzingen (zonder server) |
+| `gegevens.js` | of de boom op zichzelf klopt: jaartallen, kringen, verwijzingen, en het GEDCOM-bestand (zonder server) |
 | `ontwerp.js` | de vaste maten (zonder server) |
 
 Ze gebruiken Playwright met Chromium. Een iPhone draait op WebKit, dus opmaak voor de gsm hoort ook op een echt toestel bekeken te worden.

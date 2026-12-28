@@ -18,13 +18,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <script>try{if(localStorage.getItem('modus')=='donker')document.documentElement.dataset.modus='donker'}catch{}</script>
 </head>
 <body>
 <a class="spring" href="#main">Naar de inhoud</a>
 <header class="kop">
   <a class="merk" href="#/"><span class="weg-gsm">Stamboom </span><b>Caerels</b></a>
+  <button class="knop klein" id="terug" title="Eén stap terug" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><span>Terug</span></button>
   <nav class="menu" aria-label="Weergave"><i class="lijntje" aria-hidden="true"></i>
     <a data-w="boom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h5M8 12V6h5M8 12v6h5M13 6V3.5h8M13 6v2.5h8M13 18v-2.500h8M13 18v2.500h8"/></svg><span>Boom</span></a>
     <a data-w="heel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M8 12h8M12 8v8"/></svg><span>Alles</span></a>
@@ -44,18 +45,25 @@
   <form method="dialog"><input type="search" id="q" placeholder="Naam, jaar of plaats" aria-label="Naam, jaar of plaats" autocomplete="off" spellcheck="false"><button class="knop">Sluiten</button></form>
   <p class="vh" role="status" id="telling"></p>
   <ul id="res"></ul>
-  <p class="zoekvoet"><button class="tekst" id="toeval">Toon een toevallige voorouder</button></p>
 </dialog>
 <div id="tip" class="glas" aria-hidden="true" hidden></div>
-<div id="melding" role="status"></div>
+<dialog id="mail" aria-labelledby="mail-t">
+  <h2 id="mail-t" tabindex="-1" autofocus>Mail de stamboom door</h2>
+  <p>De link staat al in de mail. Je vult enkel nog in voor wie hij is.</p>
+  <a class="knop mail-weg" data-mail-app><b>Open een nieuwe mail</b><span>in Outlook, of een ander mailprogramma op dit toestel</span></a>
+  <a class="knop mail-weg" data-mail-web target="_blank" rel="noopener"><b>Open Outlook op het internet</b><span>als je je mails leest op outlook.com</span></a>
+  <h3>Lukt dat niet?</h3>
+  <ol><li><button class="knop" data-kopie>Kopieer de link</button> <span role="status"></span></li><li>Open Outlook, en begin een nieuwe mail.</li><li><span class="met-muis">Klik in de mail met de rechtermuisknop, en kies Plakken.</span><span class="met-vinger">Hou je vinger even op de mail, en kies Plak.</span></li><li>Vul in voor wie de mail is, en verstuur hem.</li></ol>
+  <form method="dialog"><button class="knop">Sluiten</button></form>
+</dialog>
 <noscript>Deze stamboom heeft JavaScript nodig.</noscript>
 <script src="personen.js?v=10"></script>
-<script src="hulp.js?v=6"></script>
-<script src="veld.js?v=7"></script>
-<script src="boom.js?v=7"></script>
-<script src="paginas.js?v=9"></script>
-<script src="kaart.js?v=2"></script>
-<script src="verhalen.js?v=6"></script>
-<script src="app.js?v=12"></script>
+<script src="hulp.js?v=7"></script>
+<script src="veld.js?v=8"></script>
+<script src="boom.js?v=8"></script>
+<script src="paginas.js?v=10"></script>
+<script src="kaart.js?v=3"></script>
+<script src="verhalen.js?v=7"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

@@ -12,27 +12,32 @@ function ontvouw(i){if(vouw.i==i)return vouw;const bij=voorouders(i).add(i),kind
   const f=(p,k,par)=>{const dub=!!par&&kind(p)!=par.p,t={p,k,par,dub,s:dub?p+':'+par.p:''+p,o:[]};(gen[k]??=[]).push(t);op.set(t.s,t);if(!dub)t.o=ouders(p).map(q=>f(q,k+1,t));return t};
   f(i,0,null);return Object.assign(vouw,{i,gen,op,D:gen.length-1})}
 
+/* Van wie geen ouders bekend zijn, valt er rechts niets te tonen. Dan komt de tak waar hij bij hoort in beeld, van iemand twee of
+   drie generaties dichter bij Roger, met op het einde twee lege plaatsen: de vader en de moeder die nog niet gevonden zijn. */
+const eindigt=i=>i>0&&!ouders(i).length, vanWie=(i,W)=>{const w=pad(i);return w[Math.min(w.length-1,W<500?1:W<900?2:3)]};
 function planBoom(i,W){
-  const sm=W<500,tijd=vorm=='tijd',std=sm?3:tijd?3:W>=1150?5:W>=740?4:3,max=sm?4:tijd?5:W>=1150?7:W>=1000?6:5,d=Math.max(2,Math.min(max,diep||std)),it=[],as=[],kop=[];
-  const {gen,D}=ontvouw(i),eindeb=Math.max(0,D-d),b=Math.min(vanaf,eindeb),mid=l=>l.sort((x,y)=>x-y)[l.length>>1];
+  const einde=eindigt(i),e=einde&&(vorm!='tijd')?1:0,wortel=einde?vanWie(i,W):i,spook=[];
+  const sm=W<500,tijd=vorm=='tijd',std=sm?3:tijd?3:W>=1150?5:W>=740?4:3,max=sm?4:tijd?5:W>=1150?7:W>=1000?6:5,d=einde?N[i][G]-N[wortel][G]:Math.max(2,Math.min(max,diep||std)),it=[],as=[],kop=[];
+  const {gen,D}=ontvouw(wortel),eindeb=Math.max(0,D-d),b=Math.min(vanaf,eindeb),mid=l=>l.sort((x,y)=>x-y)[l.length>>1];
   // links beginnen de takken die verder teruggaan. Hun kind staat er zonder naam voor, als lijn die van links komt
   const begin=b?gen[b].filter(t=>t.o.some(q=>q.o.length)):gen[0],op=t=>t.k-b<d?t.o:[];
-  const zet=(t,q)=>{it.push({i:t.p,s:t.s,ks:t.par?t.par.s:'',k:t.k-b,kind:t.par?t.par.p:-1,dub:t.dub,rest:!t.dub&&t.k-b==d&&AANTAL(t.p),los:0,...q})};let H,c=0,n=0;
+  const weg=einde?pad(i):[],zet=(t,q)=>{it.push({i:t.p,s:t.s,ks:t.par?t.par.s:'',k:t.k-b+e,hier:einde&&t.p==i,naast:einde&&!weg.includes(t.p),kind:t.par?t.par.p:-1,dub:t.dub,rest:!t.dub&&t.k-b==d&&AANTAL(t.p),los:0,...q})};let H,c=0,n=0;
   if(tijd){
     const rij=[],f=t=>{const o=op(t);o[0]&&f(o[0]);rij.push([t,n++]);o[1]&&f(o[1])};begin.forEach(t=>{f(t);n+=.4});
     const a=Math.min(...rij.map(([t])=>N[t.p][J]))-4,e_=Math.max(...rij.map(([t])=>eind(t.p)))+4,l=4,X=j=>l+(j-a)/(e_-a)*(W-2*l),h=sm?50:40;
     const st=[10,20,25,50,100,200].find(s=>s/(e_-a)*W>(sm?52:64))||500;for(let j=Math.ceil(a/st)*st;j<=e_;j+=st){as.push(X(j));kop.push([X(j),j])}
     rij.forEach(([t,m])=>{const x=X(N[t.p][J]),e=X(eind(t.p)),br=(sm?7.2:7.6)*(kortNaam(t.p).length+12);zet(t,{x,y:32+m*h,w:e-x,tx:x+br>W?Math.min(0,W-x-br):0,r:x+br>W,o:1})});H=32+n*h}
   else if(sm){
-    const f=t=>{const k=t.k-b;zet(t,{x:k?(k-1)*26+22:1,y:k?n++*58+30:n*58-8,w:0,tx:6,o:k?1:0,los:!ouders(t.p).length});op(t).forEach(f)};begin.forEach(t=>{f(t);n+=.3});H=n*58+20}
+    const f=t=>{const k=t.k-b+e;zet(t,{x:k?(k-1)*26+22:1,y:k?n++*58+30:n*58-8,w:0,tx:6,o:k?1:0,los:!ouders(t.p).length&&t.p!=i});if(einde&&t.p==i)for(const q of [0,1])spook.push([k*26+22,n++*58+30-(q?14:4),(k-1)*26+22,(n-1-q)*58-28]);op(t).forEach(f)};begin.forEach(t=>{f(t);n+=.3});H=n*58+20}
   else{
-    c=(W-26)/d;const h=d>4?45:50,f=t=>{const k=t.k-b,ys=op(t).map(f),y=ys.length?(ys[0]+ys.at(-1))/2:n++*h+34;zet(t,{x:k?26+(k-1)*c:0,y,w:k?c:26,tx:14,o:k?1:0,los:!ouders(t.p).length,c});return y};
-    begin.forEach(t=>{f(t);n+=.35});H=n*h+30;
-    for(let k=1;k<=Math.min(d,D-b);k++){const g=N[i][G]-1+b+k;kop.push([40+(k-1)*c,'rond '+Math.round(mid(it.filter(t=>t.k==k).map(t=>N[t.i][J]))/10)*10,!i&&['','ouders','grootouders','overgrootouders','betovergrootouders'][g]||g+' generaties terug',c-22])}}
-  return {i,it,as,kop,H,d,max,tijd,sm,b,eindeb,c,D}}
+    c=(W-26)/(d+2*e);const h=d>4?45:einde?56:50,f=t=>{const k=t.k-b+e,ys=op(t).map(f),y=ys.length?(ys[0]+ys.at(-1))/2:n++*h+(e?52:34);zet(t,{x:k?26+(k-1)*c:0,y,w:k?c:26,tx:14,o:k?1:0,los:!ouders(t.p).length&&!(e&&t.p==i),c});if(e&&t.p==i)for(const q of [-30,30])spook.push([26+k*c+14,y+q,26+k*c,y]);return y};
+    begin.forEach(t=>{f(t);n+=.35});H=n*h+(e?64:30);
+    if(e)kop.push([40+(d+1)*c,'Einde van deze tak','nog niet gevonden',c-22]);
+    for(let k=1;k<=Math.min(d,D-b)+e;k++){const g=N[wortel][G]-1+b+k-e;kop.push([40+(k-1)*c,'rond '+Math.round(mid(it.filter(t=>t.k==k).map(t=>N[t.i][J]))/10)*10,!g?'Roger zelf':!i&&['','ouders','grootouders','overgrootouders','betovergrootouders'][g]||n1(g,'generatie','generaties')+' terug',c-22])}}
+  return {i,it,as,kop,H,d,max,tijd,sm,b,eindeb,c,D,einde,wortel,spook}}
 
 function maakPodium(el){
-  const NSV='http://www.w3.org/2000/svg',svg=el.appendChild(document.createElementNS(NSV,'svg')),ga_=svg.appendChild(document.createElementNS(NSV,'g')),gl=svg.appendChild(document.createElementNS(NSV,'g')),el_=new Map;let raf=0,m=0,p=null;
+  const NSV='http://www.w3.org/2000/svg',svg=el.appendChild(document.createElementNS(NSV,'svg')),ga_=svg.appendChild(document.createElementNS(NSV,'g')),gl=svg.appendChild(document.createElementNS(NSV,'g')),spoken=el.appendChild(document.createElement('div')),el_=new Map;spoken.className='spoken';let raf=0,m=0,p=null;
   const lijn=(cl,i)=>{const p=document.createElementNS(NSV,'path');p.setAttribute('class',cl);p.style.stroke=kleur(i);gl.append(p);return p};
   // buiten beeld hoeft niets te bewegen: een kolom kan honderden mensen lang zijn
   function verf(alle){for(const e of el_.values()){if(!alle&&!e.z)continue;const a=e.nu;e.a.style.transform=`translate(${a.x+a.tx}px,${a.y}px)`;e.a.style.opacity=a.o;
@@ -48,22 +53,23 @@ function maakPodium(el){
     const W=el.clientWidth,was=p;p=planBoom(i,W);const nieuw=new Map(p.it.map(t=>[t.s,t])),mdoel=p.tijd?1:0,m0=el_.size?m:mdoel,zelfde=was&&was.i==i&&el_.size,druk=document.body.classList.contains('druk');
     // bij schuiven komt wat nieuw is van de kant waar je naartoe gaat, over een korte afstand
     const stap_=zelfde&&was.tijd==p.tijd&&was.sm==p.sm?p.b-was.b:0,vlot=meteen||stil()||document.hidden,duw=p.tijd||p.sm?0:Math.sign(stap_)*44;
-    const s0=scrollY,top=el.getBoundingClientRect().top;let s1=s0;if(!druk&&el_.size)if(zelfde)s1=s0+houvast(nieuw,innerHeight*.55-top);else if(innerWidth>900)s1=history.state?.y??0;
+    const s0=scrollY,top=el.getBoundingClientRect().top;let s1=s0;if(!druk&&el_.size)if(zelfde)s1=nieuw.einde?s0:s0+houvast(nieuw,innerHeight*.55-top);else if(innerWidth>900)s1=0;if(!druk&&naarY!=null)s1=naarY;
     el.classList.toggle('tijd',p.tijd);el.classList.toggle('sm',p.sm);el.classList.toggle('veel',p.it.length>150);svg.setAttribute('width',W);svg.setAttribute('height',p.H);el.style.height=p.H+'px';
     // de pagina springt mee en de boom in tegengestelde richting: op het scherm blijft alles staan, en daarna pas glijdt het
     if(s1!=s0){scrollTo(0,Math.max(0,s1));const ds=scrollY-s0;for(const e of el_.values())e.nu.y+=ds}
     const boven=-el.getBoundingClientRect().top,ziet=y=>y>boven-160&&y<boven+innerHeight+160;
-    ga_.innerHTML=p.as.map(x=>`<path class="as" d="M${x} 0V${p.H}"/>`).join('');
+    ga_.innerHTML=p.as.map(x=>`<path class="as" d="M${x} 0V${p.H}"/>`).join('')+p.spook.map(([x,y,a,b])=>`<path class="arm stip spook" style="stroke:${kleur(i)}" d="${p.sm?`M${a} ${b}V${y-9}Q${a} ${y} ${a+9} ${y}H${x}`:`M${a} ${b}V${y-Math.sign(y-b)*9}Q${a} ${y} ${a+9} ${y}H${x}`}"/>`).join('');
+    spoken.innerHTML=p.spook.map(([x,y],q)=>`<span class="spook" style="left:${x}px;top:${y}px;max-width:${p.sm?W-x-10:p.c-14}px"><b>${q?'Moeder':'Vader'}</b> niet gevonden</span>`).join('');
     for(const [k,e] of el_)if(!nieuw.has(k)){if(!stap_||vlot||e.weg||!ziet(e.nu.y)&&!ziet(el_.get(e.ks)?.nu.y??-1e9)){weg(k,e);continue}
       Object.assign(e,{weg:1,vaag:1,z:1,van:{...e.nu},naar:{...e.nu,x:e.nu.x-duw,o:0}});e.a.inert=true}
     for(const t of p.it){let e=el_.get(t.s);const pers=N[t.i];
       if(!e){e={a:el.appendChild(document.createElement('a')),arm:lijn('arm',t.i),bar:lijn('bar',t.i)};const c=!stap_&&el_.get(t.ks);e.nu=c?{...c.nu,o:0,w:0,x:c.nu.x+c.nu.w}:{x:t.x+duw,y:t.y,w:t.w,tx:t.tx,o:0};e.vaag=!!stap_;el_.set(t.s,e);e.a.className='kn';e.a.dataset.s=t.s}
       else if(e.weg){e.weg=0;e.a.inert=false}else if(!stap_)e.vaag=0;
       Object.assign(e,{i:t.i,k:t.k,ks:t.ks,kind:t.kind,los:t.los,sm:p.sm,tijd:p.tijd,naar:{x:t.x,y:t.y,w:t.w,tx:t.tx,o:t.o},van:{...e.nu}});e.z=0;
-      e.a.href='#/boom/'+pers[ID];e.a.tabIndex=t.o?0:-1;e.a.classList.toggle('kern',!t.k);e.a.classList.toggle('re',!!t.r);
+      e.a.href='#/boom/'+pers[ID];e.a.tabIndex=t.o?0:-1;e.a.classList.toggle('kern',!t.k&&!p.einde);e.a.classList.toggle('re',!!t.r);e.a.classList.toggle('hier',!!t.hier);for(const q of [e.a,e.arm,e.bar])q.classList.toggle('naast',!!t.naast);if(t.hier)e.a.setAttribute('aria-current','page');else e.a.removeAttribute('aria-current');
       e.a.style.maxWidth=t.c?t.c-22+'px':p.sm&&!p.tijd?W-t.x-10+'px':'';
       const nm=p.d>4&&!p.sm&&!p.tijd&&W/p.d<190&&/^\p{L}/u.test(pers[V])&&pers[TK]!=ADEL?pers[V][0]+'. '+pers[NM]:kortNaam(t.i);
-      const h=`<b>${esc(nm)}</b><span>${esc(jaren(t.i,!p.tijd&&(p.sm||t.c>215)))||'geen data'}${t.dub?' <em>ook elders</em>':t.rest?` <em>+ ${dui(t.rest)}</em>`:''}</span><i class="vh">${esc((nm==naam(t.i)?'':naam(t.i)+', ')+relatie(t.i))}</i>`;if(e.h!=h)e.a.innerHTML=e.h=h;
+      const h=`<b>${esc(nm)}</b><span>${esc(jaren(t.i,!p.tijd&&(p.sm||t.c>215)))||'geen data'}${t.hier&&p.tijd?' <em>hier stopt deze tak</em>':t.dub?' <em>ook elders</em>':t.rest?` <em>+ ${dui(t.rest)}</em>`:''}</span><i class="vh">${esc((nm==naam(t.i)?'':naam(t.i)+', ')+relatie(t.i))}</i>`;if(e.h!=h)e.a.innerHTML=e.h=h;
       e.arm.classList.toggle('stip',t.kind>=0&&los(t.kind,t.i));e.bar.classList.toggle('stip',p.tijd&&(/^(±|$)/.test(pers[GB])||!pers[D]))}
     // wie in beeld is of komt, beweegt mee, en ook wie erbuiten staat maar zijn lijn erdoor heeft lopen
     const raakt=(a,b)=>Math.max(a,b)>boven-160&&Math.min(a,b)<boven+innerHeight+160;
@@ -79,7 +85,7 @@ function maakPodium(el){
   el.addEventListener('pointerover',e=>{const a=e.target.closest('.kn');if(a&&e.pointerType=='mouse')licht(a.dataset.s)});el.addEventListener('pointerout',e=>{if(!e.relatedTarget?.closest?.('.kn'))licht(null)});
   el.addEventListener('focusin',e=>e.target.matches('.kn:focus-visible')&&licht(e.target.dataset.s));el.addEventListener('focusout',()=>licht(null));
   // opzij vegen: op een touchpad schuift het per generatie, met een vinger per blad
-  let som=0,toen=0,vast=null;el.addEventListener('wheel',e=>{if(!p?.eindeb||Math.abs(e.deltaX)<Math.abs(e.deltaY)*1.5)return;e.preventDefault();const t=performance.now();if(t-toen>400&&Math.abs(som)<90)som=0;som+=e.deltaX;if(Math.abs(som)>90&&t-toen>260){schuif(Math.sign(som));som=0;toen=t}},{passive:false});
+  let som=0,toen=0,vast=null;el.addEventListener('wheel',e=>{if(!p?.eindeb||Math.abs(e.deltaX)<Math.abs(e.deltaY)*1.5)return;e.preventDefault();const t=performance.now();if(t-toen>400&&Math.abs(som)<90)som=0;som+=e.deltaX;if(Math.abs(som)>90&&t-toen>260){schuif(Math.sign(som),1);som=0;toen=t}},{passive:false});
   el.addEventListener('touchstart',e=>{vast=e.touches.length==1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
   el.addEventListener('touchend',e=>{if(!vast||!p?.eindeb)return;const t=e.changedTouches[0],x=t.clientX-vast[0],y=t.clientY-vast[1];vast=null;if(Math.abs(x)>60&&Math.abs(x)>2.2*Math.abs(y))schuif(-Math.sign(x)*Math.max(1,p.d-1))},{passive:true});
   return {zet,el,get p(){return p}}}
@@ -99,22 +105,22 @@ function portret(i){
   ${bz.length?`<details><summary>${n1(bz.length,'broer of zus','broers en zussen')}</summary><ul class="gezin">${bz.map(b=>`<li>${esc(b[0]=='Sn'?'Kind zonder voornaam':b[0])} <span>${esc(datum(b[1]))}${b[2]?', '+esc(b[2]):''}</span></li>`).join('')}</ul></details>`:''}
   ${bel.length?`<details><summary>${Hij(i)} maakte mee</summary><ul class="gezin toen">${bel.map(([j,t,o,ex])=>`<li><b>${j}</b> ${esc(t)} <span>${ex?'':'ongeveer '}${o} jaar oud</span></li>`).join('')}</ul></details>`:''}
   <details${p[NOTA]?' open':''}><summary class="zk zk-${z=='-'?'n':z}">${zekerheid(i)[0]}</summary><p>${zekerheid(i)[1]}</p>${p[NOTA]?`<p>${esc(p[NOTA])}.</p>`:''}${br.length?`<p>Bron: ${br.join(', ')}.</p>`:''}${ad&&pk&&!p[SRC].includes('WD')?`<p>De plaats komt van <a href="https://www.wikidata.org/wiki/${WP[i][0]}" target="_blank" rel="noopener">Wikidata</a>.</p>`:''}${p[RUW]?`<p class="ruw">Zo staat het in het bestand van Roger: <q>${esc(p[RUW])}</q></p>`:''}</details>
-  <p class="daden"><a class="tekst" href="#/simpel/${p[ID]}">Eenvoudig</a><button class="tekst" data-deel="#/boom/${p[ID]}">Deel</button><button class="tekst" data-druk>Druk af</button>${ad||!i?'':`<button class="tekst" data-vraag="${i}">${ouders(i).length?'Weet jij meer?':'Vraag het rond'}</button>`}</p></div>`}
+  </div>`}
 
-const kruim=i=>`<nav class="kruim" aria-label="Weg vanaf Roger"><ol>${pad(i).reverse().map((q,n,a)=>`<li style="--tak:${kleur(q)}">${n<a.length-1?`<a href="#/boom/${N[q][ID]}" title="${esc(naam(q))}">${esc(n&&N[q][TK]!=ADEL?N[q][V].split(' ')[0]:kortNaam(q))}</a>`:`<b aria-current="page">${esc(kortNaam(q))}</b>`}</li>`).join('')}</ol></nav>`;
+const kruim=i=>`${N[i][K]>=0?`<a class="knop klein taks" href="#/boom/${N[N[i][K]][ID]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Naar ${esc(voorNaam(N[i][K]))}, ${vrouw(i)?'haar':'zijn'} kind</a>`:''}<nav class="kruim" aria-label="Weg vanaf Roger"><ol>${pad(i).reverse().map((q,n,a)=>`<li style="--tak:${kleur(q)}">${n<a.length-1?`<a href="#/boom/${N[q][ID]}" title="${esc(naam(q))}">${esc(n&&N[q][TK]!=ADEL?N[q][V].split(' ')[0]:kortNaam(q))}</a>`:`<b aria-current="page">${esc(kortNaam(q))}</b>`}</li>`).join('')}</ol></nav>`;
 // verder terug of weer dichterbij. Het adres volgt mee, zodat Terug en herladen je op dezelfde plaats zetten
-function schuif(n){const {b,eindeb}=podium.p,q=Math.max(0,Math.min(eindeb,b+n));if(q==b)return;vanaf=q;history.replaceState(history.state,'','#/boom/'+N[podium.i][ID]+(q?'/'+(q+1):''));getoond=location.hash;boom(podium.i);$('.verder output').textContent=$('.verder input').getAttribute('aria-valuetext')}
+function schuif(n,los){const {b,eindeb}=podium.p,q=Math.max(0,Math.min(eindeb,b+n));if(q==b)return;stap(los,'#/boom/'+N[podium.i][ID]+(q?'/'+(q+1):''));vanaf=q;boom(podium.i);$('.verder output').textContent=$('.verder input').getAttribute('aria-valuetext')}
 function boom(i){
   if(!podium||!podium.el.isConnected){
     main.className='p-boom';main.innerHTML=`<div class="kruimvak"></div><div class="boomvak"><aside class="portret" aria-live="polite"></aside><section class="rechtervak" aria-label="Voorouders"><div class="werk boombalk"><div class="wissel" role="group" aria-label="Vorm"><button data-v="tafel">Stamtafel</button><button data-v="tijd">Tijdlijn</button></div><div class="diep" role="group" aria-label="Aantal generaties naast elkaar"><button data-d="-1" aria-label="Een generatie minder">−</button><output></output><button data-d="1" aria-label="Een generatie meer">+</button></div>
-    <div class="verder" role="group" aria-label="Verder terug in de tijd"><button class="ico" data-verder="-1" aria-label="Dichter bij nu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><input type="range" min="0" step="1" aria-label="Welke generaties"><button class="knop klein" data-verder="1">Verder terug ${pijl}</button><output class="vh"></output></div>
-    <p class="wie" data-leeg=""></p><div class="kolommen" aria-hidden="true"></div></div><div class="podium"></div><p class="leg"><span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32"/></svg>gevonden in een akte of andere stamboom</span><span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32" stroke-dasharray="4 5"/></svg>nog niet bevestigd</span><span><b>+ 12</b> zoveel voorouders nog verder terug</span><span data-ver><b>ook elders</b> langs twee kanten voorouder, met zijn ouders op de andere plaats</span><span data-ver>Links staan enkel de takken die verder teruggaan.</span></p></section></div>`;
-    podium=maakPodium($('.podium'));$('.verder input').oninput=e=>schuif(+e.target.value-podium.p.b)}
+    <div class="verder" role="group" aria-label="Oudere en jongere generaties"><button class="ico" data-verder="-1" aria-label="Jongere generaties"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><input type="range" min="0" step="1" aria-label="Welke generaties"><button class="knop klein" data-verder="1">Oudere generaties ${pijl}</button><output class="vh"></output></div>
+    <p class="wie" data-leeg=""></p><div class="kolommen" aria-hidden="true"></div></div><div class="podium"></div><p class="leg"><span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32"/></svg>gevonden in een akte of andere stamboom</span><span><svg width="34" height="8" aria-hidden="true"><path d="M1 4h32" stroke-dasharray="4 5"/></svg>nog niet bevestigd</span><span data-meer><b>+ 12</b> zoveel voorouders nog verder terug</span><span data-ver><b>ook elders</b> langs twee kanten voorouder, met zijn ouders op de andere plaats</span><span data-ver>Links staan enkel de takken die verder teruggaan.</span></p></section></div>`;
+    podium=maakPodium($('.podium'));$('.verder input').oninput=e=>schuif(+e.target.value-podium.p.b,1)}
   if(podium.i!==i){$('.kruimvak').innerHTML=kruim(i);const kr=$('.kruim');kr.scrollLeft=kr.scrollWidth;$('.portret').innerHTML=portret(i);$('.portret').scrollTop=0;onthoud(i)}
   podium.i=i;const p=podium.zet(i),w=$('.wie'),n=AANTAL(i),van=N[i][G]+p.b,tot=Math.min(van+p.d-1,N[i][G]-1+p.D),wie=esc(kortNaam(i));podium.d=p.d;
-  w.dataset.leeg=!n?`De ouders van ${wie} zijn nog niet gevonden.`:p.b?`<b>${van} tot ${tot} generaties terug</b>, ${dui(new Set(p.it.filter(t=>t.k).map(t=>t.i)).size)} voorouders van ${wie}. Kies een naam om één tak te volgen.`:`<b>${dui(n)}</b> ${n==1?'voorouder':'voorouders'} van ${wie}. ${p.eindeb?'Ga met de pijl verder terug, of kies een naam om één tak te volgen.':'Kies een naam om verder terug te gaan.'}`;w.innerHTML=w.dataset.leeg;
+  w.dataset.leeg=!n?`<b>Hier stopt deze tak.</b> De ouders van ${wie} zijn nog niet gevonden.${p.wortel!=i?` Je ziet de tak waar ${Hij(i).toLowerCase()} bij hoort.`:''}`:p.b?`<b>${van} tot ${tot} generaties terug</b>, ${dui(new Set(p.it.filter(t=>t.k).map(t=>t.i)).size)} voorouders van ${wie}. Kies een naam om één tak te volgen.`:`<b>${dui(n)}</b> ${n==1?'voorouder':'voorouders'} van ${wie}. ${p.eindeb?'Kies een naam om één tak te volgen, of ga naar de oudere generaties.':'Kies een naam om verder terug te gaan.'}`;w.innerHTML=w.dataset.leeg;
   $('.kolommen').innerHTML=p.kop.map(([x,a,t,br])=>t?`<span style="left:${x}px;width:${br}px"><b>${a}</b>${t}</span>`:`<span class="jr" style="left:${x}px">${a}</span>`).join('');$('.kolommen').hidden=!p.kop.length;
-  $$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==vorm));$('.diep output').textContent=p.d+' generaties';$('[data-d="-1"]').disabled=p.d<=2;$('[data-d="1"]').disabled=p.d>=p.max;$('.leg').hidden=!n;$$('[data-ver]').forEach(e=>e.hidden=!p.b);
-  const vd=$('.verder'),r=$('input',vd),[terug,verder]=$$('button',vd);vd.hidden=!p.eindeb;r.max=p.eindeb;r.value=p.b;r.setAttribute('aria-valuetext',van+' tot '+tot+' generaties terug');vulLijn(r);
+  $$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==vorm));$('.diep output').textContent=p.d+' generaties';$('[data-d="-1"]').disabled=p.d<=2;$('[data-d="1"]').disabled=p.d>=p.max;$('.diep').hidden=p.einde;$$('.leg [data-meer]').forEach(e=>e.hidden=!p.it.some(t=>t.rest));$$('[data-ver]').forEach(e=>e.hidden=!p.b);
+  const vd=$('.verder'),r=$('input',vd),[terug,verder]=$$('button',vd);vd.hidden=!p.eindeb||p.einde;r.max=p.eindeb;r.value=p.b;r.setAttribute('aria-valuetext',van+' tot '+tot+' generaties terug');vulLijn(r);
   if(document.activeElement==verder&&p.b>=p.eindeb||document.activeElement==terug&&!p.b)r.focus();terug.disabled=!p.b;verder.disabled=p.b>=p.eindeb;
   $('.boombalk').style.setProperty('--op',(innerWidth<=620?vd.offsetTop-8:0)+'px');glijd(main)}

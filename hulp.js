@@ -27,7 +27,8 @@ const ouders=i=>[N[i][F],N[i][M]].filter(x=>x>=0);
 const pad=i=>{const r=[];for(;i>=0;i=N[i][K])r.push(i);return r};
 const voorouders=i=>{const s=new Set,r=[i];while(r.length)for(const p of ouders(r.pop()))if(!s.has(p)){s.add(p);r.push(p)}return s};
 const AANTAL=(()=>{const c=[];return i=>c[i]??=voorouders(i).size})();
-const vrouw=i=>N[i][S]=='m', hij=i=>vrouw(i)?'zij':'hij', Hij=i=>vrouw(i)?'Zij':'Hij', zijn=i=>vrouw(i)?'haar':'zijn';
+// S zegt of iemand als vader of moeder in de boom staat, dus over Roger zelf zegt het niets
+const vrouw=i=>i>0&&N[i][S]=='m', hij=i=>vrouw(i)?'zij':'hij', Hij=i=>vrouw(i)?'Zij':'Hij', zijn=i=>vrouw(i)?'haar':'zijn';
 const n1=(n,e,m)=>n+' '+(n==1?e:m), dui=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
 
 // Wie kijkt er? 0 = Roger zelf, 1 = kind, 2 = kleinkind, 3 = achterkleinkind: elke verwantschap schuift mee op
@@ -53,10 +54,7 @@ const bronnen=i=>N[i][SRC].filter(s=>BR[s]).map(s=>`<a href="${esc(s=='WD'&&WP[i
 
 const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();
 const ga=h=>{location.hash=h};
-let mt;const meld=t=>{const m=$('#melding');m.textContent=t;m.classList.add('aan');clearTimeout(mt);mt=setTimeout(()=>m.classList.remove('aan'),2600)};
-// delen: op gsm en tablet het deelvenster van het toestel, anders naar het klembord
-const verstuur=async(wat,tekst,klaar)=>{try{if(navigator.share&&matchMedia('(pointer: coarse)').matches)await navigator.share(wat);else{await navigator.clipboard.writeText(tekst);meld(klaar)}}catch(e){if(e.name!='AbortError')meld('Kopiëren lukt niet in deze browser')}};
-const deel=(title,h)=>{const url=location.origin+location.pathname+h;verstuur({title,url},url,'Link gekopieerd')};
+const voorNaam=i=>N[i][TK]==ADEL?naam(i):N[i][V].split(' ')[0]||naam(i);
 const tip=(h,x,y)=>{const t=$('#tip');if(!h){t.hidden=true;return}t.innerHTML=h;t.hidden=false;const r=t.getBoundingClientRect();t.style.translate=Math.max(8,Math.min(innerWidth-r.width-8,x+16))+'px '+(y+r.height+24>innerHeight?y-r.height-14:y+18)+'px'};
 const tipPersoon=i=>`<b>${esc(naam(i))}</b><span>${esc(jaren(i,1))}</span><span>${esc(relatie(i))}</span>`;
 

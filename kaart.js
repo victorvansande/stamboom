@@ -61,7 +61,7 @@ function kaartPagina(naarPl){
     const P=n=>{const {x,y}=cir.get(n);return [x,y]};
     $('.reis').innerHTML=[...rs].map(([k,[a,edel_]])=>{const [p,q]=k.split('>').map(P),dx=q[0]-p[0],dy=q[1]-p[1];return `<path d="M${p}Q${(p[0]+q[0])/2-dy*.16} ${(p[1]+q[1])/2+dx*.16} ${q}" style="stroke-width:${.8+a*.55}" class="${edel_?'adel':''} ${gekozen&&!k.split('>').includes(gekozen)?'weg':''}"/>`}).join('');
     const l=gekozen?(t.get(gekozen)||[]).sort((a,b)=>N[b][J]-N[a][J]):null;
-    $('.pl-kop').innerHTML=l?`${gekozen} <button class="tekst" data-n="">alle plaatsen</button>`:'Plaatsen';
+    $('.pl-kop').innerHTML=l?`${gekozen} <button class="knop klein" data-n="">Alle plaatsen</button>`:'Plaatsen';
     $('.pl-lijst').innerHTML=l?l.map(i=>`<li style="--tak:${kleur(i)}"><a href="#/boom/${N[i][ID]}">${esc(naam(i))}</a> <span>${esc(jaren(i))}</span></li>`).join('')||'<li>Niemand in deze periode.</li>':[...t].sort((a,b)=>b[1].length-a[1].length).map(([n,q])=>`<li><button class="tekst" data-n="${n}">${n}</button> <span>${q.length}</span></li>`).join('');
     sv.classList.remove('vast');beeld()};
   // wie door de tijd schuift, ziet waar de mensen van dat tijdvak zitten: de adel in heel Europa, de familie in de streek
@@ -72,14 +72,15 @@ function kaartPagina(naarPl){
   const V=new Map;let ver=0;
   sv.addEventListener('pointerdown',e=>{cancelAnimationFrame(vlucht);V.set(e.pointerId,[e.clientX,e.clientY]);if(V.size==1)ver=0});
   sv.addEventListener('pointermove',e=>{const v=V.get(e.pointerId);if(!v)return;const n=[e.clientX,e.clientY];
-    if(V.size==2){const a=[...V].find(q=>q[0]!=e.pointerId)[1],d=q=>Math.hypot(q[0]-a[0],q[1]-a[1])||1,b=vak.getBoundingClientRect();zoom(d(n)/d(v),(n[0]+a[0])/2-b.left,(n[1]+a[1])/2-b.top);ver=99}
+    if(V.size==2){const a=[...V].find(q=>q[0]!=e.pointerId)[1],d=q=>Math.hypot(q[0]-a[0],q[1]-a[1])||1,b=vak.getBoundingClientRect();stap(1);zoom(d(n)/d(v),(n[0]+a[0])/2-b.left,(n[1]+a[1])/2-b.top);ver=99}
     else{ver+=Math.hypot(n[0]-v[0],n[1]-v[1]);if(ver>4){if(!sv.hasPointerCapture(e.pointerId))sv.setPointerCapture(e.pointerId);cx-=(n[0]-v[0])/s;cy-=(n[1]-v[1])/s;klem();nu()}}V.set(e.pointerId,n)});
   for(const w of ['pointerup','pointercancel','pointerleave'])sv.addEventListener(w,e=>V.delete(e.pointerId));
-  sv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(vlucht);const b=vak.getBoundingClientRect();zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*(e.ctrlKey?.01:.0028)),e.clientX-b.left,e.clientY-b.top)},{passive:false});
-  mini.onclick=()=>vlieg(past(BELGIE));wijzer.onclick=()=>vlieg(past([60,-60,2700,1300]));
-  new ResizeObserver(()=>{if(!sv.isConnected||!vak.clientWidth)return;const eerst=W==1;W=vak.clientWidth;H=vak.clientHeight;if(eerst){const d=past(STREEK),q=gekozen&&cir.get(gekozen);vlieg(q?{s:Math.max(1.3,d.s),cx:q.x,cy:q.y}:d,0)}klem();nu()}).observe(vak);
+  sv.addEventListener('wheel',e=>{e.preventDefault();stap(1);cancelAnimationFrame(vlucht);const b=vak.getBoundingClientRect();zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*(e.ctrlKey?.01:.0028)),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+  mini.onclick=()=>{stap();vlieg(past(BELGIE))};wijzer.onclick=()=>{stap();vlieg(past([60,-60,2700,1300]))};
+  hier={get stand(){return {n:gekozen,j:+r.value,p:[s,cx,cy].map(v=>+v.toFixed(3))}},herstel(q){if(!q)return;stop();gekozen=q.n;r.value=q.j;toonK();vlieg({s:q.p[0],cx:q.p[1],cy:q.p[2]},600)}};const oud=history.state?.stand;if(oud){gekozen=oud.n;r.value=oud.j}
+  new ResizeObserver(()=>{if(!sv.isConnected||!vak.clientWidth)return;const eerst=W==1;W=vak.clientWidth;H=vak.clientHeight;if(eerst){const d=past(STREEK),q=gekozen&&cir.get(gekozen);vlieg(oud?{s:oud.p[0],cx:oud.p[1],cy:oud.p[2]}:q?{s:Math.max(1.3,d.s),cx:q.x,cy:q.y}:d,0)}klem();nu()}).observe(vak);
 
   r.oninput=()=>{stop();toonK();zoek()};const stop=()=>{clearInterval(kaartT);kaartT=0;$('[data-speel]')?.classList.remove('loopt');$('[data-speel]')?.setAttribute('aria-label','Speel af')};
-  main.onclick=e=>{if(ver>4&&e.target.closest('.kaart')){ver=0;return}const n=e.target.closest('[data-n]');if(n){gekozen=n.dataset.n==gekozen?'':n.dataset.n;toonK();if(gekozen)inBeeld(gekozen);if(n.matches('button'))$('.pl-kop button,.pl-lijst button')?.focus();return}
-    const z=e.target.closest('[data-kz]')?.dataset.kz;if(z){z=='0'?vlieg(past(eu_()?STREEK:ver_()?EUROPA:BELGIE)):vlieg({s:s*(z=='+'?1.7:1/1.7),cx,cy},350);return}
+  main.onclick=e=>{if(ver>4&&e.target.closest('.kaart')){ver=0;return}const n=e.target.closest('[data-n]');if(n){stap();gekozen=n.dataset.n==gekozen?'':n.dataset.n;toonK();if(gekozen)inBeeld(gekozen);if(n.matches('button'))$('.pl-kop button,.pl-lijst button')?.focus();return}
+    const z=e.target.closest('[data-kz]')?.dataset.kz;if(z){stap(z!='0');z=='0'?vlieg(past(eu_()?STREEK:ver_()?EUROPA:BELGIE)):vlieg({s:s*(z=='+'?1.7:1/1.7),cx,cy},350);return}
     const q=e.target.closest('[data-speel]');if(q){if(kaartT)return stop();q.classList.add('loopt');q.setAttribute('aria-label','Pauzeer');if(+r.value>=tot||+r.value<1)r.value=1;toonK();zoek();kaartT=setInterval(()=>{if(!r.isConnected||+r.value>=tot)return stop();r.value=+r.value+1;toonK();zoek()},1100)}};toonK()}
