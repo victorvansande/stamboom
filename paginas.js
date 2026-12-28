@@ -27,15 +27,20 @@ const stippen=()=>{const t=new Map;for(const i of FAM){const q=PL[N[i][GP]];if(q
 
 /* ---------- Alles ---------- */
 let heelStand={};
+// hoe de hele boom reageert op wat je aanwijst: sleutel, naam, uitleg, icoon
+const LOEP=[['groot','Groter','Wie je aanwijst wordt groter. De rest schuift op en blijft in beeld.','<circle class="vul" cx="12" cy="12" r="5"/><circle cx="3.500" cy="12" r="1.500"/><circle cx="20.500" cy="12" r="1.500"/><circle cx="7.500" cy="4.500" r="1.500"/><circle cx="16.500" cy="4.500" r="1.500"/><circle cx="7.500" cy="19.500" r="1.500"/><circle cx="16.500" cy="19.500" r="1.500"/>'],
+ ['tak','Hele tak','De tak van wie je aanwijst klapt open, met alle namen.','<path d="M2 12h5M7 12V6h5M7 12v6h5M12 6V3h9M12 6v3h9M12 18v-3h9M12 18v3h9"/>'],
+ ['glas','Vergrootglas','Een rond glas volgt de muis.','<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>'],
+ ['','Niets','De boom blijft zoals hij is.','<path d="M5 12h14"/>']];
 const jaarTekst=j=>j?j+': ongeveer '+N.filter((p,q)=>p[J]<=j&&eind(q)>=j).length:'alle jaren';
 function heelPagina(id){
   const smal=innerWidth<=760,{tijd}=heelStand,was=id==null?{...heelStand}:{tijd},druk=t=>`aria-pressed="${!!t}"`;main.className='p-heel';
   main.innerHTML=`<h1 class="vh">De hele stamboom</h1><div class="doek"><canvas role="img" aria-label="De hele stamboom. Zoeken vindt elke naam, en de lijst bij Namen toont ze als tekst."></canvas></div>
   <details class="paneel filters"${smal?'':' open'}><summary>Tonen</summary>
    <div class="wissel" role="group" aria-label="Ordenen"><button data-h="gen" ${druk(!was.tijd)}>Generaties</button><button data-h="tijd" ${druk(was.tijd)}>Jaren</button></div>
+   <div class="aanwijs"><p id="aw">Als je iemand aanwijst</p><div class="keuze" role="group" aria-labelledby="aw">${LOEP.map(([k,t,,i])=>`<button data-loep="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${t}</button>`).join('')}</div><p class="kln" role="status"></p></div>
    <ul class="tak-lijst">${TAKKEN.map((i,t)=>`<li><button data-tak="${t}" ${druk(was.tak===t)} style="--tak:var(--t${t})"><i></i>${esc(N[i][NM])}</button></li>`).join('')}<li><button data-tak="${ADEL}" ${druk(was.tak===ADEL)} style="--tak:var(--t${ADEL})"><i></i>Adel en oudheid</button></li></ul>
    <label class="aanuit"><input type="checkbox" data-zeker${was.zeker?' checked':''}><span>Enkel wat bevestigd is</span></label>
-   <label class="aanuit"><input type="checkbox" data-glas${was.glas===false?'':' checked'}><span>Vergrootglas</span></label>
    <label class="jaarkies"><span>Wie leefde er in <output></output></span><input type="range" min="250" max="1930" step="5" value="${was.jaar||1930}" aria-label="Jaar"></label></details>
   <div class="kaartje glas" aria-live="polite" hidden></div>
   <canvas class="mini glas" hidden aria-hidden="true"></canvas>
@@ -46,10 +51,11 @@ function heelPagina(id){
   $('.filters .wissel').onclick=()=>{const t=!V1.s.tijd;$$('[data-h]').forEach(q=>q.setAttribute('aria-pressed',(q.dataset.h=='tijd')==t));glijd(main);V1.zet({tijd:t})};
   $('.filters').ontoggle=()=>glijd(main);
   const jr=$('.jaarkies input'),toonJaar=()=>{const t=jaarTekst(V1.s.jaar);vulLijn(jr);$('.jaarkies output').textContent=t;jr.setAttribute('aria-valuetext',t)};toonJaar();
-  $('[data-glas]').onchange=e=>V1.zet({glas:e.target.checked});
+  const toonLoep=()=>{const k=V1.s.loep;$$('[data-loep]').forEach(q=>q.setAttribute('aria-pressed',q.dataset.loep==k));$('.aanwijs .kln').textContent=(matchMedia('(hover:none)').matches&&k?'Hou je vinger even op de boom. ':'')+LOEP.find(q=>q[0]==k)[2]};toonLoep();
   $('[data-zeker]').onchange=e=>V1.zet({zeker:e.target.checked});
   jr.oninput=()=>{V1.zet({jaar:+jr.value>=1930?0:+jr.value});toonJaar()};
-  main.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tak){const t=+b.dataset.tak,aan=V1.s.tak!=t;V1.zet({tak:aan?t:-1});$$('[data-tak]').forEach(q=>q.setAttribute('aria-pressed',aan&&q==b))}
+  main.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('loep' in b.dataset){V1.zet({loep:b.dataset.loep});bewaar('loep',b.dataset.loep);toonLoep()}
+    else if(b.dataset.tak){const t=+b.dataset.tak,aan=V1.s.tak!=t;V1.zet({tak:aan?t:-1});$$('[data-tak]').forEach(q=>q.setAttribute('aria-pressed',aan&&q==b))}
     else if('dicht' in b.dataset)kies(-1);else if(b.dataset.inzoom)V1.tak(+b.dataset.inzoom);else if(b.dataset.z)b.dataset.z=='0'?V1.alles():V1.zoom(b.dataset.z=='+'?1.7:1/1.7)}}
 
 /* ---------- Namen, generaties en wat nog ontbreekt ---------- */

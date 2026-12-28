@@ -34,11 +34,23 @@ Grote letters, volle zinnen en geen menu, voor wie de familie goed kent en de co
 
 ## De hele boom
 
-Op "Alles" zijn 2.294 namen te klein om te lezen. Daarom drie manieren om dichter te komen:
+Op "Alles" zijn 2.294 namen te klein om te lezen. In het paneel staat daarom wat er gebeurt met wie je aanwijst, en die keuze blijft bewaard:
 
-- een vergrootglas volgt de muis en klikt vast op de dichtste persoon. Op een aanraakscherm komt het na even ingedrukt houden, boven de vinger. Het is uit te zetten in het paneel.
-- "Zoom in op deze tak" vult het scherm met één persoon en al zijn voorouders, de rest vervaagt.
-- het wiel, knijpen, slepen en het kaartje rechtsonder.
+- **Groter** (de standaard) werkt zoals de apps op een Apple Watch: rond de muis rekt de boom op tot de namen leesbaar zijn, en de rest schuift op en blijft in beeld. Er is niets om te leren, dus dit is ook de duidelijkste keuze voor wie de computer minder kent.
+- **Hele tak** klapt de tak open van wie je aanwijst, als een boompje op een blad boven de rest. Bij "Jaren" krijgt daar iedereen een eigen regel.
+- **Vergrootglas**: een rond glas volgt de muis en blijft bij de dichtste persoon.
+- **Niets**: de boom blijft zoals hij is.
+
+Op een aanraakscherm hou je een vinger even op de boom, en gaat het over de plek erboven. Afspraken voor deze beweging:
+
+- niets verspringt: elke persoon glijdt naar zijn plaats, en namen vloeien in en uit. Een naam die er staat, blijft staan zolang er plaats is.
+- wie snel over de boom beweegt, ziet hem bijna gewoon. Hij gaat open als de muis vertraagt.
+- zolang de muis binnen het vergrote stuk blijft, ligt de boom stil. Anders glijdt een naam weg net als je erop mikt. Pas daarbuiten glijdt hij in één keer verder.
+- een klik toont het kaartje en laat het overzicht staan. Inzoomen gebeurt met de knop in dat kaartje.
+- een naam staat nooit over een andere naam of een stip, en stippen worden kleiner waar ze anders samenklonteren.
+- wie je aanwijst, staat altijd ook voluit onderaan, op dezelfde plek.
+
+"Zoom in op deze tak" vult het scherm met één persoon en al zijn voorouders, de rest vervaagt. Verder zijn er het wiel, knijpen, slepen en het kaartje rechtsonder.
 
 De breedte en de hoogte zoomen apart, want de boom is veel hoger dan breed. De kolommen worden smaller na twintig generaties: daar staat enkel nog de adel.
 

@@ -65,10 +65,6 @@ async function alles(b) {
   await p.evaluate(() => { location.hash = '#/heel/16'; }); await wacht(600);
   ok('wie op een persoon aankomt, ziet die ook met een ander jaar gekozen', await p.evaluate(() => V1.s.tijd && !V1.s.jaar && /Augustinus/.test($('main').textContent)));
 
-  await naar('#/heel'); await p.mouse.move(700, 300); await p.mouse.move(720, 320, { steps: 4 }); await wacht(500);
-  ok('het vergrootglas volgt de muis', await p.evaluate(() => V1.glas.aan && V1.glas.k > 4));
-  await p.evaluate(() => $('[data-glas]').click()); await p.mouse.move(740, 330, { steps: 4 }); await wacht(300);
-  ok('het vergrootglas kan uit', await p.evaluate(() => !V1.glas.aan)); await p.evaluate(() => $('[data-glas]').click());
   await naar('#/heel/16'); await wacht(500); await p.click('[data-inzoom]'); await wacht(1200);
   ok('inzoomen op een tak', await p.evaluate(() => V1.zk() > 2), await p.evaluate(() => V1.zk().toFixed(1)));
   await p.click('.zoomers [data-z="0"]'); await wacht(900);
@@ -106,6 +102,34 @@ async function alles(b) {
   await klaar('alles, kaart en namen');
 }
 
+// wat er gebeurt met wie je aanwijst: Groter, Hele tak, Vergrootglas of Niets
+async function aanwijzen(b) {
+  const { p, naar, adres, klaar, wacht } = await open(b, PC);
+  const wijs = async (x, y) => { await p.mouse.move(x - 40, y - 20); await p.mouse.move(x, y, { steps: 8 }); await wacht(1100); };
+  const inBeeld = () => p.evaluate(() => { const { X, Y } = V1.uit, c = $('.doek canvas'); return !!X && Math.min(...X) >= 0 && Math.max(...X) <= c.clientWidth && Math.min(...Y) >= 0 && Math.max(...Y) <= c.clientHeight; });
+  await naar('#/heel'); await wijs(560, 330);
+  ok('Groter: wie je aanwijst springt eruit', await p.evaluate(() => V1.uit.hov >= 0 && V1.uit.E[V1.uit.hov] > .8));
+  ok('Groter: de hele boom blijft in beeld', await inBeeld());
+  ok('Groter: het beeld komt tot rust', await p.evaluate(() => V1.uit.rust));
+  const wie = await p.evaluate(() => { const u = V1.uit, r = $('.doek canvas').getBoundingClientRect(); return [N[u.hov][NM], r.left + u.X[u.hov], r.top + u.Y[u.hov]]; });
+  await p.mouse.click(wie[1], wie[2]); await wacht(300);
+  ok('Groter: een klik opent wie je aanwijst', (await p.textContent('.kaartje h2')).includes(wie[0]), wie[0]);
+  await p.click('.kaartje [data-dicht]'); await p.hover('.kop'); await wacht(1000);
+  ok('Groter: weg van de boom is alles weer gewoon', await p.evaluate(() => !V1.uit.X));
+  await p.click('[data-loep=tak]'); await wijs(620, 330);
+  ok('Hele tak: de tak klapt open', await p.evaluate(() => V1.uit.open?.wie.size >= 6 && V1.uit.open.wie.has(V1.uit.hov)), await p.evaluate(() => V1.uit.open?.wie.size));
+  ok('Hele tak: de hele boom blijft in beeld', await inBeeld());
+  await p.click('[data-loep=glas]'); await wijs(560, 330);
+  ok('Vergrootglas volgt de muis', await p.evaluate(() => V1.glas.aan && V1.glas.k > 4));
+  await p.click('[data-loep=""]'); await wijs(620, 330);
+  ok('Niets: de boom blijft zoals hij is', await p.evaluate(() => !V1.glas.aan && !V1.uit.X));
+  await p.click('[data-loep=tak]'); await p.reload(); await wacht(600);
+  ok('de keuze blijft bewaard', await p.evaluate(() => V1.s.loep == 'tak' && $('[data-loep=tak]').ariaPressed == 'true'));
+  await p.click('[data-h=tijd]'); await wijs(1000, 330);
+  ok('Hele tak werkt ook bij Jaren', await p.evaluate(() => V1.uit.open?.wie.size >= 6));
+  await klaar('aanwijzen');
+}
+
 async function meenemen(b) {
   const { p, naar, klaar } = await open(b, PC), map = fs.mkdtempSync(path.join(os.tmpdir(), 'stamboom-'));
   await naar('#/verhalen');
@@ -132,6 +156,11 @@ async function gsm(b) {
   ok('gsm: een andere persoon begint bovenaan', adres() == '/boom/2' && await p.evaluate(() => scrollY < 5));
   await p.goBack(); await wacht(900);
   ok('gsm: Terug in de boom brengt je naar waar je was', adres() == '/boom/1' && Math.abs(await p.evaluate(() => scrollY) - y) < 5, y);
+  await naar('#/heel'); await wacht(300);
+  const cd = await p.context().newCDPSession(p), vinger = (type, ...q) => cd.send('Input.dispatchTouchEvent', { type, touchPoints: q.length ? [{ x: q[0], y: q[1] }] : [] });
+  await vinger('touchStart', 150, 360); await wacht(500); await vinger('touchMove', 156, 366); await wacht(900);
+  ok('ingedrukt houden maakt de boom groter rond je vinger', await p.evaluate(() => V1.uit.hov >= 0 && !!V1.uit.X)); await vinger('touchEnd'); await wacht(500);
+  ok('en loslaten toont wie het is', await p.evaluate(() => !$('.kaartje').hidden));
   await klaar('gsm');
 }
 
@@ -153,7 +182,7 @@ async function eenvoudig(b) {
 
 (async () => {
   const b = await chromium.launch();
-  await Promise.all([boom, alles, meenemen, gsm, eenvoudig].map(t => t(b).catch(e => ok(t.name + ' is gestopt', false, e.message.slice(0, 300)))));
+  await Promise.all([boom, alles, aanwijzen, meenemen, gsm, eenvoudig].map(t => t(b).catch(e => ok(t.name + ' is gestopt', false, e.message.slice(0, 300)))));
   await b.close();
   console.log(uit.join('\n'));
   process.exit(fouten ? 1 : 0);

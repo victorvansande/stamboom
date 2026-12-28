@@ -143,6 +143,9 @@ U284 | m | B | RM |
 V280 | f | B | RM |
 V280 | m | B | RM |
 * W287 | Elisabeth van Reygersvliet | | |
+* W286 | Richard de Baenst | | |
+* U297 | | 1296 | 1364 | opa schreef 296-1364: het eerste cijfer van 1296 viel weg
+* AZ897 | Theodelinde Sedeleube | | |
 = X300 | W286
 = X301 | W287
 W286 | f | B | RM | bij opa stond het paar De Baenst en Van Reygersvliet twee keer na elkaar | = Y321
