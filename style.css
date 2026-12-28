@@ -219,6 +219,7 @@ body[data-w=heel],[data-w=heel] main{overflow:hidden}.p-heel{position:fixed;inse
 .keus{position:absolute;top:0;bottom:0;border:solid var(--ink);border-width:0 2px;cursor:grab;box-shadow:0 0 0 100vmax color-mix(in srgb,var(--bg) 62%,transparent);clip-path:inset(0 -100vmax)}.sleept .keus{cursor:grabbing}
 .greep{position:absolute;left:0;top:4px;height:36px;min-width:84px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;border:0;border-radius:var(--r-s);background:var(--ink);color:var(--bg);font-weight:600;font-size:var(--t-knop);font-variant-numeric:tabular-nums;cursor:ew-resize;touch-action:none}.greep::after{content:"";position:absolute;inset:-4px 0}.greep svg{width:16px;height:16px;opacity:.7}.greep:hover svg{opacity:1}
 .zoomers{position:absolute;z-index:2;right:var(--marge);bottom:24px;display:flex;gap:4px;align-items:center;border:1px solid var(--lijn);border-radius:var(--r-m);padding:4px}.zoomers :is(.knop,.ico){border-color:transparent}
+.veeg{position:absolute;z-index:2;left:var(--marge);right:var(--marge);bottom:84px;margin:0 auto;max-width:360px;padding:12px 16px;border:1px solid var(--lijn);border-radius:var(--r-m);font-size:var(--t-ui);text-align:center;pointer-events:none}
 .mini{position:absolute;z-index:2;right:var(--marge);bottom:84px;width:200px;height:120px;border:1px solid var(--lijn);border-radius:var(--r-m);cursor:crosshair;touch-action:none}
 
 /* ---------- Kaart ---------- */

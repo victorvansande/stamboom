@@ -82,7 +82,7 @@ Op "Alles" zijn 2.347 namen te klein om te lezen. In het paneel staat daarom wat
 - **Hele tak** klapt de tak open van wie je aanwijst, als een boompje op een blad boven de rest. Bij "Jaren" krijgt daar iedereen een eigen regel.
 - **Niets**: de boom blijft zoals hij is.
 
-Op een aanraakscherm hou je een vinger even op de boom, en gaat het over de plek erboven. Afspraken voor deze beweging:
+Op een aanraakscherm schuif je met één vinger over de boom (Victors vraag: op gsm moet je er even makkelijk door). Past de hele boom in beeld, dan wijst je vinger meteen aan, over de plek erboven; laat je los, dan opent die persoon. Ingezoomd schuift één vinger de boom, die zacht uitglijdt, en wijs je aan door je vinger eerst even stil te houden. Inzoomen met twee vingers trekt naar de dichtste persoon, zodat je niet in een leeg stuk belandt. Een korte zin zegt hoe het werkt, tot je de boom aanraakt. Afspraken voor deze beweging:
 
 - zo weinig mogelijk beweging. De eerste versie liet bij elke stap van de muis alle 2.295 mensen opschuiven, en daar werd Victor misselijk van. Wie je aanwijst blijft nu op zijn plaats, en verder dan een halve breedte daarvan beweegt er niets.
 - niet te weinig ook: de tweede versie bewoog zo weinig dat ze van naam naar naam versprong. De buurt schuift nu mee met de muis, en ook aan de randen is er plaats om te vergroten.

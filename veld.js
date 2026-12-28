@@ -322,20 +322,28 @@ function veld(c,o={}){
   const kanWijs=()=>!start&&s.loep&&(s.tijd?RIJ<14:zk()<(focus?2.4:4));
   function raak(mx,my,r=start?26:22){let b=-1,d=r*r;for(let i=0;i<N.length;i++){let a=sx(PX[i])-mx;const e=sy(PY[i])-my;if(s.tijd){if(!ZIE[i])continue;a=a>0?a:Math.min(0,xe(i)-mx)}else if(opStam(i)){const e_=a+stam(i)*kantK();if(a*e_<0)a=0;else if(Math.abs(e_)<Math.abs(a))a=e_}const q=a*a+e*e;if(q<d){d=q;b=i}}return b}
   // muis, vinger, wiel
-  const P=new Map;let weg=0,lang=0,druk=false;
+  const P=new Map;let weg=0,lang=0,druk=false,snel_=[0,0,0],eerst=[0,0],knijp=false;
+  // past de hele boom in beeld, dan valt er niets te schuiven: dan wijst één vinger meteen aan, zoals de muis op een pc
+  const heel=()=>s.tijd?BER[0]<=VOL[0]&&BER[1]>=VOL[1]:zk()<1.05;
+  const schuif=(dx,dy)=>{if(s.tijd){const was=BER[0],q=schuifJaren(-dx/W/.97*(BER[1]-BER[0])),d=q[0]-was;if(d){NU=NU.map(u=>u+d);zetBereik(...q,1)}return d}const a=z.x,b=z.y;z.x+=dx;z.y+=dy;klem();nu();return a!=z.x||b!=z.y};
+  // na een veeg glijdt de boom nog even door en komt hij zacht tot stilstand
+  const glijUit=([vx,vy,t])=>{if(stil()||performance.now()-t>70||Math.hypot(vx,vy)<.12)return;const top_=Math.min(1,3/Math.hypot(vx,vy));vx*=top_;vy*=top_;let l=performance.now();cancelAnimationFrame(doel);const f=n=>{const d=Math.min(40,n-l);l=n;const m=Math.exp(-d/320);vx*=m;vy*=m;if(schuif(vx*d,vy*d)&&Math.hypot(vx,vy)>.02&&c.isConnected)doel=requestAnimationFrame(f)};doel=requestAnimationFrame(f)};
+  // inzoomen met de vingers trekt naar de dichtste persoon, zodat je niet in een leeg stuk belandt
+  const trek=(mx,my,f)=>{if(s.tijd||f<=1)return;const i=raak(mx,my,170);if(i<0)return;const u=Math.min(.5,(f-1)*1.6);z.x+=(mx-sx(PX[i]))*u;z.y+=(my-sy(PY[i]))*u;klem()};
   // met een vinger gaat het over de plek erboven, anders ligt je vinger op de naam
   const vinger=(mx,my)=>wijs(mx,Math.max(20,my-56));
   c.addEventListener('pointermove',e=>{const n=[e.offsetX,e.offsetY],v=P.get(e.pointerId);
     if(druk){e.preventDefault();P.set(e.pointerId,n);vinger(...n);return}
-    if(v&&!start){if(Math.hypot(n[0]-v[0],n[1]-v[1])>3||weg>8){clearTimeout(lang);klapDicht()}P.set(e.pointerId,n);if(P.size==2){o.stap?.(1);const a=[...P].find(q=>q[0]!=e.pointerId)[1],r=q=>Math.hypot(q[0]-a[0],q[1]-a[1])||1;zoom(r(n)/r(v),(n[0]+a[0])/2,(n[1]+a[1])/2);weg=99}else{hov=-1;weg+=Math.abs(n[0]-v[0])+Math.abs(n[1]-v[1]);
-      if(s.tijd){const was=BER[0],q=schuifJaren(-(n[0]-v[0])/W/.97*(BER[1]-BER[0])),d=q[0]-was;if(d){NU=NU.map(u=>u+d);zetBereik(...q,1)}}else{z.x+=n[0]-v[0];z.y+=n[1]-v[1];klem();nu()}}tip();return}
+    if(v&&!start&&e.pointerType!='mouse'&&P.size==1&&!knijp&&heel()&&kanWijs()&&Math.hypot(n[0]-eerst[0],n[1]-eerst[1])>5){clearTimeout(lang);druk=true;P.set(e.pointerId,n);vinger(...n);return}
+    if(v&&!start){if(Math.hypot(n[0]-v[0],n[1]-v[1])>3||weg>8){clearTimeout(lang);klapDicht()}P.set(e.pointerId,n);if(P.size==2){o.stap?.(1);const a=[...P].find(q=>q[0]!=e.pointerId)[1],r=q=>Math.hypot(q[0]-a[0],q[1]-a[1])||1;const f=r(n)/r(v),m=[(n[0]+a[0])/2,(n[1]+a[1])/2];trek(...m,f);zoom(f,...m);weg=99;knijp=true}else{hov=-1;weg+=Math.abs(n[0]-v[0])+Math.abs(n[1]-v[1]);
+      const t=performance.now(),d=Math.max(1,t-snel_[2]),q=d>90?1:.45;snel_=[snel_[0]*(1-q)+(n[0]-v[0])/d*q,snel_[1]*(1-q)+(n[1]-v[1])/d*q,t];schuif(n[0]-v[0],n[1]-v[1])}tip();return}
     if(e.pointerType!='mouse')return;if(kanWijs()){wijs(...n,1);return}klapDicht();const i=raak(...n);if(i!=hov){hov=i;c.style.cursor=i>=0?'pointer':start?'default':'grab';nu()}tip(i>=0?tipPersoon(i):'',e.clientX,e.clientY)});
   c.addEventListener('pointerleave',()=>{klapDicht();if(hov>=0){hov=-1;nu()}tip()});
-  c.addEventListener('pointerdown',e=>{cancelAnimationFrame(doel);if(!start){c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'}P.set(e.pointerId,[e.offsetX,e.offsetY]);if(P.size==1)weg=0;
+  c.addEventListener('pointerdown',e=>{cancelAnimationFrame(doel);if(!start){c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'}P.set(e.pointerId,[e.offsetX,e.offsetY]);if(P.size==1){weg=0;knijp=false;eerst=[e.offsetX,e.offsetY];snel_=[0,0,performance.now()]}else if(druk){druk=false;hov=-1;klapDicht()}
     // op een aanraakscherm wijs je iemand aan door even ingedrukt te houden, en gaat het over de plek erboven
     clearTimeout(lang);if(e.pointerType!='mouse'&&P.size==1&&kanWijs())lang=setTimeout(()=>{if(P.size==1&&weg<8){druk=true;vinger(...P.get(e.pointerId))}},320)});
   c.addEventListener('pointercancel',e=>{P.delete(e.pointerId);clearTimeout(lang);druk=false;klapDicht();hov=-1});
-  c.addEventListener('pointerup',e=>{const was=P.delete(e.pointerId);c.style.cursor='';clearTimeout(lang);if(druk){druk=false;const i=hov;hov=-1;klapDicht();if(i>=0)o.kies?.(i);return}if(!was||weg>8||P.size)return;const i=VX&&muis?hov:raak(e.offsetX,e.offsetY,e.pointerType=='mouse'?24:34);tip();
+  c.addEventListener('pointerup',e=>{const was=P.delete(e.pointerId);c.style.cursor='';clearTimeout(lang);if(druk){druk=false;const i=hov;hov=-1;klapDicht();if(i>=0)o.kies?.(i);return}if(was&&e.pointerType!='mouse'&&!start&&!P.size&&weg>8&&!knijp)glijUit(snel_);if(!was||weg>8||P.size)return;const vingers=e.pointerType!='mouse',i=VX&&muis?hov:raak(e.offsetX,e.offsetY,vingers?zk()>1.5?64:34:24);tip();
     // in het overzicht blijft de boom staan na een klik; wie tikt of zonder hulp kijkt, vliegt erheen
     if(i>=0)o.kies?.(i,!(e.pointerType=='mouse'&&kanWijs()));else if(!start){if(vastP>=0)o.kies?.(-1);else{o.stap?.(1);zoom(2,e.offsetX,e.offsetY)}}});
   if(!start)c.addEventListener('wheel',e=>{e.preventDefault();o.stap?.(1);hov=-1;klapDicht();cancelAnimationFrame(doel);zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*(e.ctrlKey?.01:.0028)),e.offsetX,e.offsetY)},{passive:false});

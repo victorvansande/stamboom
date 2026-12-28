@@ -79,6 +79,7 @@ function heelPagina(id){
    <label class="jaarkies"><span>Wie leefde er in <output></output></span><input type="range" min="250" max="1930" step="5" value="${was.jaar||1930}" aria-label="Jaar"></label></details>
   <div class="kaartje glas" aria-live="polite" hidden></div>
   <canvas class="mini glas" hidden aria-hidden="true"></canvas>
+  ${matchMedia('(hover:none)').matches&&id==null&&!was.z?'<p class="veeg glas">Schuif je vinger over de boom om de namen te zien. Met twee vingers zoom je in.</p>':''}
   <div class="zoomers glas"><button class="ico" data-z="-" aria-label="Uitzoomen"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="knop klein" data-z="0">Hele boom</button><button class="ico" data-z="+" aria-label="Inzoomen"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>`;
   const kr=$('.kaartje');
   // het kaartje van wie je koos. Het staat naast wie je aanwees, nooit erop, en bij één tak aan de kant van de oudste.
@@ -98,7 +99,8 @@ function heelPagina(id){
   // op een gsm is het paneel een lade: een tik op de boom erboven sluit ze, zonder iemand te kiezen
   $('.doek').addEventListener('pointerdown',e=>{const f=$('.filters');if(innerWidth<=760&&f.open){f.open=false;e.stopPropagation();e.preventDefault()}},true);
   const jr=$('.jaarkies input'),toonJaar=()=>{const t=jaarTekst(V1.s.jaar);vulLijn(jr);$('.jaarkies output').textContent=t;jr.setAttribute('aria-valuetext',t)};toonJaar();
-  const toonLoep=()=>{const k=V1.s.loep;$$('[data-loep]').forEach(q=>q.setAttribute('aria-pressed',q.dataset.loep==k));$('.aanwijs .kln').textContent=(matchMedia('(hover:none)').matches&&k?'Hou je vinger even op de boom. ':'')+LOEP.find(q=>q[0]==k)[2]};toonLoep();
+  $('.doek canvas').addEventListener('pointerdown',()=>$('.veeg')?.remove(),{once:true});
+  const toonLoep=()=>{const k=V1.s.loep;$$('[data-loep]').forEach(q=>q.setAttribute('aria-pressed',q.dataset.loep==k));$('.aanwijs .kln').textContent=(matchMedia('(hover:none)').matches&&k?'Schuif je vinger over de boom. Ben je ingezoomd, hou hem dan eerst even stil. ':'')+LOEP.find(q=>q[0]==k)[2]};toonLoep();
   jr.oninput=()=>{V1.zet({jaar:+jr.value>=1930?0:+jr.value});toonJaar()};
   main.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('om' in b.dataset)vaag($('.doek canvas'),()=>{draaiOm();v.draai();zetVorm()});else if('loep' in b.dataset){V1.zet({loep:b.dataset.loep});bewaar('loep',b.dataset.loep);toonLoep()}
     else if(b.dataset.tak){const t=+b.dataset.tak,aan=V1.s.tak!=t;V1.zet({tak:aan?t:-1});$$('[data-tak]').forEach(q=>q.setAttribute('aria-pressed',aan&&q==b))}
