@@ -1,0 +1,101 @@
+# Bij wie de datum een doopdatum is en geen geboortedatum (december 2026). Op de site staat er dan ~ in plaats van °.
+# kwartierstaatnummer | datum | waar de doop staat (naam zoals in de index)
+#
+# De datum moet dezelfde zijn als in corr.txt; verandert ze daar, dan geldt de regel niet meer en meldt scripts/maaksite.py dat.
+# Wat hier niet staat, houdt °. De index van het Rijksarchief geeft soms ook de geboortedag, en bij de Lanssensen valt de doop
+# één tot drie dagen na de datum uit hun stamboom: een oude datum is dus niet vanzelf een doopdatum.
+
+26 | 31-12-1802 | doopakte Bladel, zie akten-bosmans.txt
+33 | 09-04-1776 | doopindex Rijksarchief, Ruddervoorde: LOGGHE Victoria
+34 | 24-11-1774 | doopindex Rijksarchief, Sint-Kruis: VERHEECKE Jacobus
+36 | 12-01-1766 | doopindex Rijksarchief, Ruddervoorde: VANDEWALLE Franciscus
+38 | 26-01-1765 | index op de dopen van Wingene (Scherrens): BROECKAERT Jacobus Franciscus
+39 | 04-01-1772 | doopindex Rijksarchief, Wingene: VANRYCKEGHEM Isabella Clara
+40 | 27-02-1766 | doopindex Rijksarchief, Waardamme: DUMOLIN Petrus
+43 | 29-08-1777 | doopindex Rijksarchief, Ruddervoorde: DEVOLDERE Barbara
+53 | 03-05-1768 | doopakte Bladel, zie akten-bosmans.txt
+54 | 14-11-1786 | doopakte Reusel, zie akten-bosmans.txt
+55 | 08-08-1787 | doopakte Reusel, zie akten-bosmans.txt
+64 | 10-04-1711 | doopindex Rijksarchief, Ruiselede: CARELS Benedictus Gaspar
+65 | 27-10-1731 | doopindex Rijksarchief, Wingene: VANDAELE Isabella Clara
+66 | 22-03-1738 | doopindex Rijksarchief, Egem: COGGHE Joseph
+67 | 27-08-1737 | doopindex Rijksarchief, Ruddervoorde: GERSON Francisca, dochter van Ambrosius en Anna Kimpe
+69 | 01-10-1729 | doopindex Rijksarchief, Sint-Kruis: REESE Maria Anna
+70 | 31-10-1712 | doopindex Rijksarchief, Sint-Kruis: BERTON Josephus
+72 | 22-02-1737 | doop, zie de nota
+73 | 04-04-1744 | doopindex Rijksarchief, Ruddervoorde: GARSON Joanna
+74 | 09-12-1745 | doopindex Rijksarchief, Ruddervoorde: DEBAENE Petrus Jacobus
+77 | 22-04-1740 | doopindex Rijksarchief, Wingene: VERHILLE Regina
+78 | 24-06-1742 | index op de dopen van Wingene (Scherrens): VAN RIJCKEGHEM Joannes Baptista
+79 | 10-02-1739 | index op de dopen van Wingene (Scherrens): DAIJZEELE Godeleva
+82 | 18-11-1723 | doopindex Rijksarchief, Ruddervoorde: WILLEM Jan Baptiste
+85 | 16-08-1739 | doopindex Rijksarchief, Zwevezele: VANDIERENDONCK Maria Joanna
+90 | 05-01-1733 | doopindex Rijksarchief, Ruddervoorde: VERHELST Alexander
+91 | 20-01-1741 | doopindex Rijksarchief, Ruddervoorde: VANWONTERGEM Petronilla
+95 | 26-02-1737 | doopindex Rijksarchief, Zwevezele: VANDOOREN Maria Anna
+105 | 14-11-1720 | doopakte Bladel, zie akten-bosmans.txt
+107 | 22-01-1729 | doopakte Bladel, zie akten-bosmans.txt
+108 | 02-10-1752 | doopakte Reusel, zie akten-bosmans.txt
+109 | 18-04-1753 | doopakte Reusel, zie akten-bosmans.txt
+110 | 08-12-1755 | doopakte Reusel, zie akten-bosmans.txt
+111 | 17-08-1757 | doopakte Reusel, zie akten-bosmans.txt
+128 | 01-10-1654 | doopindex Rijksarchief, Ruiselede: CARELS Franciscus
+129 | 10-03-1668 | doop, zie de nota
+130 | 22-09-1707 | doopindex Rijksarchief, Wingene: VANDAELE Joannes
+131 | 17-06-1703 | index op de dopen van Wingene (Scherrens): DOOGHE Aldegundis
+137 | 31-05-1705 | doopindex Rijksarchief, Brugge: DEHAESE Maria
+138 | 18-04-1686 | doopindex Rijksarchief, Sint-Kruis: REESE Joannes
+154 | 19-02-1702 | doopindex Rijksarchief, Wingene: VERHILLE Petrus
+156 | 01-11-1708 | index op de dopen van Wingene (Scherrens): VAN RYCKEGEM Joannes Baptista
+157 | 05-06-1712 | index op de dopen van Wingene (Scherrens): DE RIJCKERE Anna Maria
+158 | 30-03-1709 | index op de dopen van Wingene (Scherrens): DAIZELE Josephus
+162 | 21-02-1692 | doopindex Rijksarchief, Aartrijke: TAVERNE Livinus
+165 | 17-11-1697 | doopindex Rijksarchief, Ruddervoorde: JOOS Jacoba
+170 | 25-10-1705 | doopindex Rijksarchief, Zwevezele: VANDIERENDONCK Joannes
+173 | 20-06-1726 | doopindex Rijksarchief, Ruddervoorde: PYPE Joanna Maria
+180 | 24-12-1699 | doopindex Rijksarchief, Ruddervoorde: VERHELST Matheus
+189 | 12-02-1706 | index op de dopen van Wingene (Scherrens): VAN EENO Joanna Theresia
+214 | 22-06-1696 | doopakte Oirschot, zie akten-bosmans.txt
+260 | 03-04-1664 | doopindex Rijksarchief, Zwevezele: VANDAELE Joannes
+263 | 19-10-1659 | doopindex Rijksarchief, Wingene: GOETHALS Jacobina
+276 | 19-03-1663 | doopindex Rijksarchief, Sint-Kruis: REESE Ludovicus
+280 | 08-12-1636 | doopindex Rijksarchief, Beveren-aan-de-Leie: BERTON Christianus
+308 | 28-04-1676 | doopindex Rijksarchief, Wingene: VERHEYLE Chrysostomus
+311 | 25-08-1657 | index op de dopen van Wingene en Zwevezele (Scherrens): VERSTRAETE Maria
+316 | 24-11-1675 | doopindex Rijksarchief, Wingene: VANDADISEELE Michael
+317 | 17-12-1668 | doopindex Rijksarchief, Wingene: DECAVELE Agnes
+324 | 08-12-1653 | doopindex Rijksarchief, Ruddervoorde: TAVEIRNE Carolus
+325 | 10-08-1660 | doopindex Rijksarchief, Ruddervoorde: DENYS Catharina
+341 | 16-10-1676 | doopindex Rijksarchief, Zwevezele: DENOLF Isabella
+346 | 02-02-1673 | doopindex Rijksarchief, Ruddervoorde: PYPE Adrianus
+360 | 27-02-1664 | doopindex Rijksarchief, Ruddervoorde: VERHELST Judocus
+361 | 27-07-1667 | doopindex Rijksarchief, Brugge: DEWILDE Adriana
+367 | 12-08-1659 | doopindex Rijksarchief, Ruddervoorde: REYNAERT Cornelia
+376 | 15-02-1661 | doopindex Rijksarchief, Zwevezele: LAMPSENS Egidius
+378 | 26-03-1681 | doopindex Rijksarchief, Wingene: VANEENOO Petrus
+379 | 15-03-1683 | index op de dopen van Wingene (Scherrens): MERVEILIE Joanna Maria
+380 | 26-12-1678 | doopindex Rijksarchief, Zwevezele: VANDOORNE Judocus
+440 | 10-08-1687 | doopakte Reusel, zie akten-bosmans.txt
+446 | 14-07-1696 | doopakte Reusel, zie akten-bosmans.txt
+521 | 08-06-1635 | doopindex Rijksarchief, Pittem: VANDEWALLE Maria
+525 | 04-04-1638 | doopindex Rijksarchief, Wingene: VANROOSEBEKE Judoca
+552 | 04-08-1630 | doopindex Rijksarchief, Brugge: REESE Ludovicus
+553 | 25-01-1633 | doopindex Rijksarchief, Brugge: DEVROE Paulina
+572 | 01-06-1640 | doopindex Rijksarchief, Brugge: BONTE Joannes
+575 | 17-09-1654 | doopindex Rijksarchief, Sijsele: GALLE Maria
+616 | 20-02-1633 | index op de dopen van Wingene (Scherrens): VERHEIJLLE Catharina
+666 | 11-11-1640 | index op de dopen van Wingene (Scherrens): DE GRUIJTER Gaspar
+667 | 01-02-1650 | index op de dopen van Wingene (Scherrens): HEIJNS Petronilla
+684 | 14-12-1649 | doopindex Rijksarchief, Waregem: DELEERSNYDERE Egidius
+689 | 15-08-1659 | doopindex Rijksarchief, Ruddervoorde: Halemersch Catharina
+722 | 24-02-1639 | doopindex Rijksarchief, Ruddervoorde: DEWILDE Egidius
+734 | 19-04-1617 | doopindex Rijksarchief, Ruddervoorde: REYNAERT Anthone
+752 | 16-05-1638 | doopindex Rijksarchief, Koolskamp: LAMPSENS Michiel
+756 | 06-01-1639 | doopindex Rijksarchief, Wingene: VANEENOO Petrus
+1042 | 27-10-1612 | doopindex Rijksarchief, Pittem: VANDEWALLE Jacobus
+1150 | 17-04-1635 | doopindex Rijksarchief, Leffinge: GALLE Antonius
+1151 | 07-05-1628 | doopindex Rijksarchief, Oedelem: VANLEE Joanna
+1368 | 08-12-1625 | doopindex Rijksarchief, Waregem: DELEERSNYDER Judocus
+1369 | 19-09-1623 | doopindex Rijksarchief, Waregem: PARMENTIER Catharina
+1512 | 07-10-1613 | doopindex Rijksarchief, Wingene: VANEENOO Petrus
+3038 | 27-09-1615 | doop bij Jo Patteeuw, zie de nota

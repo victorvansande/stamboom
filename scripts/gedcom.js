@@ -7,8 +7,8 @@ const leeg = new Proxy(function () {}, { get: (_, k) => k === Symbol.toPrimitive
 const bak = { document: leeg, window: leeg, matchMedia: () => ({ matches: false }), innerWidth: 1280, innerHeight: 800, console };
 vm.createContext(bak);
 const lees = f => fs.readFileSync(path.join(R, f), 'utf8');
-vm.runInContext(lees('personen.js') + '\n' + lees('hulp.js') + '\nglobalThis.X={N,HUW,BR,ID,V,NM,GB,GP,OV,OP,F,M,SRC,NOTA,vrouw,jaar,zekerheid}', bak);
-const { N, HUW, BR, ID, V, NM, GB, GP, OV, OP, F, M, SRC, NOTA, vrouw, jaar, zekerheid } = bak.X;
+vm.runInContext(lees('personen.js') + '\n' + lees('hulp.js') + '\nglobalThis.X={N,HUW,BR,ID,V,NM,GB,GP,OV,OP,F,M,SRC,NOTA,vrouw,jaar,zekerheid,DOOP}', bak);
+const { N, HUW, BR, ID, V, NM, GB, GP, OV, OP, F, M, SRC, NOTA, vrouw, jaar, zekerheid, DOOP } = bak.X;
 
 const MND = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const dt = s => {
@@ -25,7 +25,7 @@ for (const [k, [a, b]] of paar) for (const q of [a, b]) if (q >= 0) als.set(q, (
 const nr = new Map([...paar.keys()].map((k, n) => [k, n + 1])), fid = k => `@F${nr.get(k)}@`;
 N.forEach((p, i) => {
   r.push(`0 @I${p[ID]}@ INDI`, `1 NAME ${p[V]} /${p[NM]}/`, `1 SEX ${vrouw(i) ? 'F' : 'M'}`);
-  for (const [k, d, pl] of [['BIRT', p[GB], p[GP]], ['DEAT', p[OV], p[OP]]]) if (d || pl) { r.push('1 ' + k); if (dt(d)) r.push('2 DATE ' + dt(d)); if (pl) r.push('2 PLAC ' + pl); }
+  for (const [k, d, pl] of [[DOOP.has(i) ? 'CHR' : 'BIRT', p[GB], p[GP]], ['DEAT', p[OV], p[OP]]]) if (d || pl) { r.push('1 ' + k); if (dt(d)) r.push('2 DATE ' + dt(d)); if (pl) r.push('2 PLAC ' + pl); }
   const eigen = p[F] + '+' + p[M]; if (paar.has(eigen)) r.push('1 FAMC ' + fid(eigen));
   for (const k of als.get(i) || []) r.push('1 FAMS ' + fid(k));
   noot(zekerheid(i)[1] + (p[NOTA] ? ' ' + p[NOTA] : '') + (p[SRC].length ? ' Bron: ' + p[SRC].map(s => BR[s]?.[0]).filter(Boolean).join(', ') : ''));

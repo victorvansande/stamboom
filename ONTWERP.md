@@ -24,7 +24,7 @@ Niets beweegt uit zichzelf, behalve de opening van de startpagina. Daar groeit d
 
 De negen families staan in de titelletter en in de kleur van hun tak, op een recht stuk van die tak dat er plaats voor laat. Een persoon staat in de gewone letter en in de inktkleur. Waar een naam toch over een lijn valt, vervaagt de lijn zacht rond de letters. Een harde omlijning vond Victor lelijk. In de code: eerst alle vervaging, dan pas alle letters, want anders gomt de ene naam de andere weg.
 
-Bij een leven staat ° voor de geboorte en † voor het overlijden, met de geboorteplaats meteen na het geboortejaar: "° 1834 Ruddervoorde  † 1920". Naast een naam staat een klein teken voor man of vrouw (`mv()` in `hulp.js`), in de kleur van de tak. Victor vroeg dat enkel waar het logisch is. Het staat dus niet in kolommen tot 215 px, op de tijdlijn en in de hele boom, want daar staan de namen al dicht op elkaar. Is er naast een lange naam geen plaats, dan valt het teken weg en niet het einde van de naam.
+Bij een leven staat ° voor de geboorte en † voor het overlijden, met de geboorteplaats meteen na het geboortejaar: "° 1834 Ruddervoorde  † 1920". Is de datum die van de doop, dan staat er ~ in plaats van ° en "gedoopt" in plaats van "geboren" (Victors vraag). Dat gebeurt enkel als een doopregister of een index erop die dag als doopdag noemt: `gegevens/dopen.txt`. Naast een naam staat een klein teken voor man of vrouw (`mv()` in `hulp.js`), in de kleur van de tak. Victor vroeg dat enkel waar het logisch is. Het staat dus niet in kolommen tot 215 px, op de tijdlijn en in de hele boom, want daar staan de namen al dicht op elkaar. Is er naast een lange naam geen plaats, dan valt het teken weg en niet het einde van de naam.
 
 ## Wie dit maakte
 

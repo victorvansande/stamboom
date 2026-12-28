@@ -49,6 +49,8 @@ X man vrouw | datum | plaats | bron | nota                         huwelijk
 = kind | letter | nota                                             enkel de zekerheid wijzigen
 ```
 
+In `gegevens/dopen.txt` staat bij wie een datum de doop is en niet de geboorte, telkens met de bron. Op de site staat er dan ~ in plaats van °.
+
 De code is de cel in het bestand van Roger. Nieuwe mensen kregen een eigen code (zoals `Y05`). De afkortingen van de bronnen staan bovenaan `scripts/build.py`.
 
 Voor de adel is er `gegevens/kern/adelwd.txt`. Daar staat per regel een ouder die geschrapt of bevestigd is:

@@ -9,7 +9,7 @@ const brief='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM
 /* ---------- Start ---------- */
 function vandaag(dag=new Date){
   const d=String(dag.getDate()).padStart(2,'0')+'-'+String(dag.getMonth()+1).padStart(2,'0'),r=[];
-  for(const i of FAM){const p=N[i];if(vast(p[GB])&&p[GB].startsWith(d))r.push([+jaar(p[GB]),i,'werd geboren'+(p[GP]?' in '+p[GP]:'')]);if(vast(p[OV])&&p[OV].startsWith(d))r.push([+jaar(p[OV]),i,'overleed'+(p[OP]?' in '+p[OP]:'')])}
+  for(const i of FAM){const p=N[i];if(vast(p[GB])&&p[GB].startsWith(d))r.push([+jaar(p[GB]),i,'werd '+(DOOP.has(i)?'gedoopt':'geboren')+(p[GP]?' in '+p[GP]:'')]);if(vast(p[OV])&&p[OV].startsWith(d))r.push([+jaar(p[OV]),i,'overleed'+(p[OP]?' in '+p[OP]:'')])}
   for(const [k,h] of Object.entries(HUW))if(vast(h[0]||'')&&h[0].startsWith(d)){const [a,b]=k.split('+').map(Number);r.push([+jaar(h[0]),a,`trouwde met ${naam(b)}`+(h[1]?' in '+h[1]:'')])}
   return r.sort((a,b)=>b[0]-a[0])}
 let dagOf=0;
@@ -84,7 +84,7 @@ function heelPagina(id){
   // het kaartje van wie je koos. Het staat naast wie je aanwees, nooit erop, en bij één tak aan de kant van de oudste.
   // Sta je al in zijn tak, dan gaat de knop één vertakking terug: naar de tak van zijn kind
   const kaartje=i=>{main.classList.toggle('kaart-links',i>=0&&V1.focus<0?V1.plaats(i)>.5:V1.s.tijd||om);kr.hidden=i<0;if(i<0)return;const l=leeftijd(i),k=N[i][K],in_=V1.focus==i;kr.style.setProperty('--tak',kleur(i));
-    kr.innerHTML=`<button class="ico" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="band">${esc(relatie(i))}</p><h2>${esc(naam(i))}\u00a0${mv(i)}</h2><p>${[N[i][GB]&&'° '+esc(datum(N[i][GB]))+(N[i][GP]?', '+esc(N[i][GP]):''),N[i][OV]&&'† '+esc(datum(N[i][OV]))+(l?`, ${l[1]?'':'ongeveer '}${l[0]}\u00a0jaar`:'')].filter(Boolean).join('<br>')||'Geen data bekend'}</p><p class="kln">${zekerheid(i)[1]}</p><p class="kaart-doe">${in_&&k>0?`<button class="knop" data-inzoom="${k}">${links_}Naar de tak van ${esc(voorNaam(k))}</button>`:in_||!i?`<button class="knop" data-z="0">${links_}Hele boom</button>`:`<button class="knop" data-inzoom="${i}">Zoom in op deze tak</button>`}<a class="knop" href="#/boom/${N[i][ID]}">Open in de boom ${pijl}</a></p>`};
+    kr.innerHTML=`<button class="ico" data-dicht aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="band">${esc(relatie(i))}</p><h2>${esc(naam(i))}\u00a0${mv(i)}</h2><p>${[N[i][GB]&&begin(i)+' '+esc(datum(N[i][GB]))+(N[i][GP]?', '+esc(N[i][GP]):''),N[i][OV]&&'† '+esc(datum(N[i][OV]))+(l?`, ${l[1]?'':'ongeveer '}${l[0]}\u00a0jaar`:'')].filter(Boolean).join('<br>')||'Geen data bekend'}</p><p class="kln">${zekerheid(i)[1]}</p><p class="kaart-doe">${in_&&k>0?`<button class="knop" data-inzoom="${k}">${links_}Naar de tak van ${esc(voorNaam(k))}</button>`:in_||!i?`<button class="knop" data-z="0">${links_}Hele boom</button>`:`<button class="knop" data-inzoom="${i}">Zoom in op deze tak</button>`}<a class="knop" href="#/boom/${N[i][ID]}">Open in de boom ${pijl}</a></p>`};
   const kies=i=>{V1.kies(i);kaartje(i)}, inTak=i=>{V1.tak(i);V1.kies(V1.focus);kaartje(V1.focus)};
   const toonJaren=jarenBalk();
   V1=veld($('canvas'),{kies:i=>{if(i!=V1.stand.v)stap();kies(i)},stap,onder:()=>innerWidth<=760&&innerHeight>480?150:70,boven:()=>$('.jaren').offsetHeight,jaren:()=>toonJaren(),rechts:()=>innerWidth<=760?null:$('.zoomers').getBoundingClientRect().left-$('.doek').getBoundingClientRect().left});V1.mini($('.mini'));const zetVorm=()=>{const t=V1.s.tijd;$('.jaarkies').hidden=t;$('.richting').hidden=t;kaartje(V1.stand.v);$('.richting span').textContent=om?'Roger staat rechts':'Roger staat links'};$('.jaren').hidden=!was.tijd;V1.zet(was);zetVorm();if(was.tijd)toonJaren();heelStand=V1.s;
@@ -148,7 +148,7 @@ function simpelPagina(i,vorige){
   const p=N[i],o=ouders(i),pt=partner(i),l=leeftijd(i),nuj=new Date().getFullYear(),k=p[K],g=p[G]-1,Z_=[],pk=plaats(i),ad=p[TK]==ADEL,wie=!i?'Roger Caerels':naam(i),voor=ad?naam(i):p[V].split(' ')[0];
   const lk=(q,t)=>`<a href="#/simpel/${N[q][ID]}">${esc(t||naam(q))}</a>`,blok=(kop,h)=>h?`<section class="s-blok"><h2>${kop}</h2>${h}</section>`:'';
   if(i){Z_.push(g<5?`${esc(voor)} is de ${band(i)} van Roger.`:`${esc(voor)} is een voor${vrouw(i)?'moeder':'vader'} van Roger, ${g} generaties terug.`);
-    if(p[GB])Z_.push(`${Hij(i)} werd geboren ${esc(opDatum(p[GB]))}${p[GP]?' in '+esc(p[GP].split(' of ')[0]):''}, ${ongeveer(p[GB])?'ongeveer ':''}${dui(nuj-jaar(p[GB]))} jaar geleden.`);
+    if(p[GB])Z_.push(`${Hij(i)} werd ${DOOP.has(i)?'gedoopt':'geboren'} ${esc(opDatum(p[GB]))}${p[GP]?' in '+esc(p[GP].split(' of ')[0]):''}, ${ongeveer(p[GB])?'ongeveer ':''}${dui(nuj-jaar(p[GB]))} jaar geleden.`);
     if(pt?.p!=null)Z_.push(`${Hij(i)} ${pt.h?'trouwde':'had een gezin'} met ${lk(pt.p)}${pt.h?.[0]?' '+esc(opDatum(pt.h[0])):''}${pt.h?.[1]?' in '+esc(pt.h[1]):''}.`);
     if(p[OV])Z_.push(`${Hij(i)} stierf ${esc(opDatum(p[OV]))}${p[OP]?' in '+esc(p[OP].split(' of ')[0]):''}${l?` en werd ${l[1]?'':'ongeveer '}${l[0]} jaar`:''}.`);
     const n=AANTAL(i);if(n)Z_.push(`Achter ${vrouw(i)?'haar':'hem'} ${n==1?'zit nog één voorouder':`zitten nog ${dui(n)} voorouders`}.`)}

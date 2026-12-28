@@ -25,8 +25,9 @@ const MND=['januari','februari','maart','april','mei','juni','juli','augustus','
 const vast=s=>/^\d\d-\d\d-\d{4}$/.test(s);
 const datum=s=>{s=String(s);const m=s.match(/^(± )?(?:(\d\d)-)?(\d\d)-(\d{4})$/);return m?(m[1]?'rond ':'')+(m[2]?+m[2]+' ':'')+MND[m[3]-1]+' '+m[4]:s.replace(/^± ?/,'rond ').replace(/^voor /,'vóór ')};
 const opDatum=s=>vast(s)?'op '+datum(s):/^(\d\d-)?\d{3,4}$/.test(s)?'in '+datum(s):datum(s);
-// ° 1834 Wingene  † 1920: de plaats staat bij de geboorte, want daar hoort ze bij
-const jaren=(i,pl)=>{const p=N[i],a=jaar(p[GB]),b=jaar(p[OV]),r=teken(p[GB])+a,e=teken(p[OV])+b;return [a&&'°\u00a0'+r+(pl&&p[GP]?' '+p[GP].split(' of ')[0]:''),b&&'†\u00a0'+e,!a&&pl&&p[GP]&&'uit '+p[GP].split(' of ')[0]].filter(Boolean).join('\u2002')};
+// ° 1834 Wingene  † 1920: de plaats staat bij de geboorte, want daar hoort ze bij; ~ is een doopdatum (gegevens/dopen.txt)
+const begin=i=>DOOP.has(i)?'~':'°';
+const jaren=(i,pl)=>{const p=N[i],a=jaar(p[GB]),b=jaar(p[OV]),r=teken(p[GB])+a,e=teken(p[OV])+b;return [a&&begin(i)+'\u00a0'+r+(pl&&p[GP]?' '+p[GP].split(' of ')[0]:''),b&&'†\u00a0'+e,!a&&pl&&p[GP]&&'uit '+p[GP].split(' of ')[0]].filter(Boolean).join('\u2002')};
 const ouders=i=>[N[i][F],N[i][M]].filter(x=>x>=0);
 const pad=i=>{const r=[];for(;i>=0;i=N[i][K])r.push(i);return r};
 const voorouders=i=>{const s=new Set,r=[i];while(r.length)for(const p of ouders(r.pop()))if(!s.has(p)){s.add(p);r.push(p)}return s};

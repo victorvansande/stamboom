@@ -43,6 +43,13 @@ for i,x in enumerate(N):
     ruwe=ruw(q.get('ruw')) if not x['a'] else (x['raw'] if x['raw'] and x['raw']!=x['n'] else '')
     U.append([x['nr'] or x['cel'],x['v'].split(' (')[0],x['n'],gb,pl.get('g') or '',ov,pl.get('o') or '',x['j'],(x['d'] or 0) if ov or x['a'] else 0,-1 if f is None else f,-1 if m is None else m,z,8 if x['a'] else tak(x['nr']),x['s'],x['g'],-1 if x['kind'] is None else x['kind'],Y[i],src,nota,ruwe])
 ids=[u[0] for u in U]; assert len(set(ids))==len(ids)
+# bij wie de datum een doopdatum is (dopen.txt); verandert een datum later, dan geldt de regel niet meer en meldt dit het
+DOOP=[]
+for l in open('dopen.txt'):
+    if '|' not in l or l.startswith('#'): continue
+    n,d,_=[x.strip() for x in l.split('|')]; i=ids.index(int(n))
+    if U[i][3]==d: DOOP.append(i)
+    else: print('dopen.txt klopt niet meer met de datum:',n,d,U[i][3])
 huw={}
 for k,v in D['X'].items():
     a,b=k.split('+')
@@ -65,6 +72,6 @@ for p in sorted({u[k] for u in U for k in(4,6)}|{h[1] for h in huw.values()}):
     else: mis.add(p)
 print('zonder plaats op de kaart',mis)
 J=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
-open('personen.js','w').write(f"// gemaakt met scripts/maaksite.py, niet met de hand aanpassen\nconst N={J(U)};\nconst BR={J(D['BR'])};\nconst HUW={J(huw)};\nconst GEZ={J(gez)};\nconst PL={J(PL)};\nconst WP={J(WP)};\nconst ADEL_TEL={J(AW['TEL'])};\nconst LAND={J({k:land[k] for k in('be','prov','buur','lux','water','steden')})};\n")
+open('personen.js','w').write(f"// gemaakt met scripts/maaksite.py, niet met de hand aanpassen\nconst N={J(U)};\nconst BR={J(D['BR'])};\nconst HUW={J(huw)};\nconst GEZ={J(gez)};\nconst DOOP=new Set({J(DOOP)});\nconst PL={J(PL)};\nconst WP={J(WP)};\nconst ADEL_TEL={J(AW['TEL'])};\nconst LAND={J({k:land[k] for k in('be','prov','buur','lux','water','steden')})};\n")
 from collections import Counter
 print(len(U),len(huw),len(gez),Counter(u[12] for u in U))
