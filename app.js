@@ -28,19 +28,21 @@ const adres=()=>{try{return decodeURIComponent(location.hash).split('/')}catch{r
 // de grond neemt de kleur van de tak aan waar je zit
 const kleurGrond=i=>{const b=document.body;i<0?delete b.dataset.tak:b.dataset.tak=N[i][TK];requestAnimationFrame(zetThema)};
 const zetThema=()=>{const e=document.createElement('i');e.style.color='var(--bg)';document.body.append(e);$('meta[name=theme-color]').content=getComputedStyle(e).color;e.remove()};
-const lijntje=()=>{const a=$('.menu [aria-current]'),l=$('.lijntje');l.style.width=(a?a.offsetWidth-24:0)+'px';if(a)l.style.transform=`translateX(${a.offsetLeft+12}px)`};
+const lijntje=()=>{const a=$('.menu [aria-current]'),l=$('.lijntje');l.style.width=(a?a.offsetWidth:0)+'px';if(a)l.style.transform=`translateX(${a.offsetLeft}px)`};
 function toon(){
   // een nieuw adres is een nieuwe stap, na Terug of Vooruit staat het nummer er al
   if(history.state?.n!=null)nr=history.state.n;else if(getoond!=null){nr++;standen.length=nr}hier=null;vrij=false;naarY=history.state?.y??null;
   let [,w='start',id,plek]=adres();if(!w)w='start';if(w=='stap')w='boom';if(w=='uitleg')w='verhalen';
+  // een adres dat niet bestaat, of het nummer van iemand die er niet (meer) in staat
+  if(!['start','boom','heel','kaart','verhalen','namen','simpel'].includes(w)||(id&&/^(boom|heel|simpel)$/.test(w)&&!IX.has(id)))w='mis';
   const i=IX.get(id)??(w=='boom'||w=='simpel'?0:vorigI),zelfde=vorig==w;
   tip();kleurGrond(w=='boom'||w=='simpel'?i:-1);clearInterval(kaartT);kaartT=0;
   if(!(w=='boom'&&zelfde)){main.onclick=null;V1=null;if(w!='boom')podium=null}
   document.body.dataset.w=w;zetTerug();const zelfdeI=w=='boom'&&zelfde&&podium?.i===i;if(w=='boom')vanaf=plek>0?plek-1:0;
   if(w=='heel')heelPagina(id);else if(w=='kaart')kaartPagina(id);else if(w=='verhalen')verhalenPagina();else if(w=='namen')namenPagina(id);
-  else if(w=='simpel')simpelPagina(i,zelfde&&N[i][G]<N[vorigI][G]?'terug':'');else if(w=='boom')boom(i);else{w='start';startPagina()}
+  else if(w=='simpel')simpelPagina(i,zelfde&&N[i][G]<N[vorigI][G]?'terug':'');else if(w=='boom')boom(i);else if(w=='mis')misPagina();else startPagina()
   if(w=='boom'||w=='simpel'||(w=='heel'&&id))vorigI=i;
-  $$('[data-w]:not(body)').forEach(a=>{const q=a.dataset.w;a.href='#/'+q+(q=='boom'||q=='simpel'?'/'+N[vorigI][ID]:'');q==w?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  $$('[data-w]:not(body)').forEach(a=>{const q=a.dataset.w;a.href=q=='start'?'#/':'#/'+q+(q=='boom'||q=='simpel'?'/'+N[vorigI][ID]:'');q==w?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   const ev=$('.eenvoudig');ev.textContent=w=='simpel'?(innerWidth<=620?'Volledig':'Volledige versie'):'Eenvoudig';if(w=='simpel')ev.href='#/boom/'+N[vorigI][ID];
   const y=naarY;naarY=null;getoond=location.hash;if(history.state?.n==null)history.replaceState({...history.state,n:nr},'');straks();
   if(y!=null||!zelfde||w!='boom')scrollTo(0,y||0);else if(innerWidth<=900||zelfdeI)scrollTo({top:0,behavior:stil()?'auto':'smooth'});
@@ -48,7 +50,7 @@ function toon(){
   glijd(main);lijntje();
   // de link waarop je klikte, is weg: zet wie met het toetsenbord of een schermlezer werkt bij de nieuwe inhoud
   if(vorig&&document.activeElement==document.body)main.focus({preventScroll:true});
-  document.title=(w=='boom'||w=='simpel'?naam(i)+', ':w=='heel'?'De hele boom, ':w=='kaart'?'Kaart, ':w=='verhalen'?'Verhalen, ':w=='namen'?'Namen, ':'')+'Stamboom Caerels';vorig=w}
+  document.title=(w=='boom'||w=='simpel'?naam(i)+', ':w=='heel'?'De hele boom, ':w=='kaart'?'Kaart, ':w=='verhalen'?'Verhalen, ':w=='namen'?'Namen, ':w=='mis'?'Niet gevonden, ':'')+'Stamboom Caerels';vorig=w}
 
 // links en rechts wisselen, en onthouden
 function draaiOm(){om=!om;bewaar('om',om?1:0);zetOm()}
@@ -62,7 +64,7 @@ document.addEventListener('click',e=>{
   if(d.d){diep=podium.d+ +d.d;bewaar('diep',diep);boom(podium.i)}
   else if(d.verder)schuif(+d.verder*Math.max(1,podium.p.d-1));
   else if(d.letter){letter=Math.max(.85,Math.min(1.45,+(letter+ +d.letter).toFixed(2)));bewaar('letter',letter);zetLetter()}
-  else if(d.dag){dagOf=d.dag=='0'?0:dagOf+ +d.dag;toonDag()}});
+  else if(d.dag){dagOf=d.dag=='0'?0:dagOf+ +d.dag;toonDag(+d.dag||1)}});
 
 /* ---------- Zoeken ---------- */
 const dl=$('#zoek'),q=$('#q');
@@ -95,15 +97,12 @@ $('[data-kopie]').onclick=async()=>{let ok=true;try{await navigator.clipboard.wr
     const v=Object.assign(document.createElement('textarea'),{value:site});ml.append(v);v.select();ok=document.execCommand('copy');v.remove()}
   $('[role=status]',ml).textContent=ok?'De link is gekopieerd.':'Dat lukt hier niet. De link is '+site};
 
-/* ---------- Licht en donker: een kleine eclips vanuit de knop ---------- */
+/* ---------- Licht en donker ---------- */
 const md=$('#modus'),donker=()=>document.documentElement.dataset.modus=='donker';
-const zetModus=()=>{md.setAttribute('aria-label',donker()?'Lichte versie':'Donkere versie');zetThema();V1?.kleuren()};
-let bezig=false;md.onclick=()=>{const W=document.documentElement,w=()=>{donker()?delete W.dataset.modus:W.dataset.modus='donker';bewaar('modus',donker()?'donker':'licht');zetModus()};
-  if(bezig)return;if(!document.startViewTransition||stil())return w();bezig=true;const r=md.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),st=[];
-  // de oppervlakte van de cirkel groeit gelijkmatig, zoals op het cv
-  for(let i=0;i<=24;i++)st.push(((R+140)*Math.sqrt((1-Math.cos(Math.PI*i/24))/2)-140).toFixed(1)+'px');
-  W.style.setProperty('--vx',x+'px');W.style.setProperty('--vy',y+'px');W.classList.add('eclips');
-  const t=document.startViewTransition(w);t.ready.then(()=>W.animate({'--vr':st},{duration:1200,easing:'linear',fill:'both',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});t.finished.finally(()=>{W.classList.remove('eclips');bezig=false})};
+const zetModus=()=>{const t=donker()?'Lichte versie':'Donkere versie';md.setAttribute('aria-label',t);md.title=t;zetThema();V1?.kleuren()};
+md.onclick=()=>{const W=document.documentElement,w=()=>{donker()?delete W.dataset.modus:W.dataset.modus='donker';bewaar('modus',donker()?'donker':'licht');zetModus()};
+  if(W.classList.contains('wisselt'))return;if(!document.startViewTransition||stil())return w();
+  W.classList.add('wisselt');document.startViewTransition(w).finished.finally(()=>W.classList.remove('wisselt'))};
 
 /* ---------- Afdrukken: de stamtafel op één liggend blad ---------- */
 addEventListener('beforeprint',()=>{$$('.gen details').forEach(d=>{d._o=d.open;d.open=true});if(!podium?.el.isConnected)return;document.body.classList.add('druk');const v=vorm,d=diep,b=vanaf;vorm='tafel';diep=4;vanaf=0;podium.el.style.width='1040px';podium.zet(podium.i,true);const h=podium.el.offsetHeight;podium.el.style.zoom=Math.min(1,560/h);podium.el._v=[v,d,b]});

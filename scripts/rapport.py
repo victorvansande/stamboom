@@ -43,14 +43,14 @@ fout=[('Joseph Berton','Petrus Berton en Judoca Elegeer','Jan Berton en Joanna R
 import adeltel; TL=adeltel.TEL; NA=len(adeltel.AD)
 vr=[l.rstrip('\n').split('|') for l in open('vragen.txt') if l.strip()]
 pt=lambda n:f'{int(n):,}'.replace(',','.') if str(n).isdigit() else '1 persoon'
-css='''@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:400 10.2pt/1.5 "Familjen Grotesk",sans-serif;color:#2b2622;-webkit-print-color-adjust:exact}
+css='''@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:400 10pt/1.48 "Sofia Sans",sans-serif;color:#2b2622;-webkit-print-color-adjust:exact}
 .b{width:210mm;height:297mm;padding:19mm 20mm 16mm;position:relative;page-break-after:always;overflow:hidden;background:#fff}.b:last-child{page-break-after:auto}
-h1,h2{font-family:"Big Shoulders Display",sans-serif;font-weight:800;line-height:1;margin:0;letter-spacing:.2px}h1{font-size:40pt;color:#4a1a29;max-width:150mm}h2{font-size:20pt;color:#4a1a29;margin:0 0 3.5mm}h2:not(:first-child){margin-top:8.5mm}
+h1,h2{font-family:"Fjalla One",sans-serif;font-weight:800;line-height:1;margin:0;letter-spacing:.2px}h1{font-size:40pt;color:#4a1a29;max-width:150mm}h2{font-size:20pt;color:#4a1a29;margin:0 0 3.5mm}h2:not(:first-child){margin-top:8.5mm}
 h3{font-size:10.6pt;font-weight:600;margin:4.5mm 0 1mm}p{margin:0 0 2.6mm;max-width:158mm}.in{font-size:12.4pt;line-height:1.48;margin-top:6mm}
-.k{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm;margin:8mm 0 1mm}.k b{display:block;font:800 25pt/1 "Big Shoulders Display";color:#4a1a29;margin-bottom:1.2mm}.k span{font-size:9.2pt;line-height:1.35;display:block}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm;margin:8mm 0 1mm}.k b{display:block;font:800 25pt/1 "Fjalla One";color:#4a1a29;margin-bottom:1.2mm}.k span{font-size:9.2pt;line-height:1.35;display:block}
 table{border-collapse:collapse;width:100%;font-size:8.9pt;line-height:1.38;table-layout:fixed}th{text-align:left;font-weight:600;padding:0 3mm 1.6mm 0;border-bottom:.5pt solid #4a1a29;vertical-align:bottom}td{padding:1.7mm 3mm 1.7mm 0;vertical-align:top;border-bottom:.35pt solid #dcd5cb}tr:last-child td{border-bottom:0}td:first-child{font-weight:500}
 .vt{position:absolute;left:20mm;right:20mm;bottom:9mm;font-size:8pt;color:#6d645c;display:flex;justify-content:space-between}
-svg{width:100%;display:block}.ax{font:500 9.5px "Familjen Grotesk";fill:#6d645c}.vl{font:600 9.5px "Familjen Grotesk";fill:#2b2622}.lg{display:inline-flex;align-items:center;gap:1.6mm;margin-right:5mm;font-size:9pt}.lg i{width:3.2mm;height:3.2mm;border-radius:.8mm}.lgs{margin:2mm 0 3mm}
+svg{width:100%;display:block}.ax{font:500 9.5px "Sofia Sans";fill:#6d645c}.vl{font:600 9.5px "Sofia Sans";fill:#2b2622}.lg{display:inline-flex;align-items:center;gap:1.6mm;margin-right:5mm;font-size:9pt}.lg i{width:3.2mm;height:3.2mm;border-radius:.8mm}.lgs{margin:2mm 0 3mm}
 .cel{display:grid;grid-template-columns:repeat(4,1fr);font-size:8.6pt;border:.4pt solid #cbc3b8;margin:3mm 0 4mm}.cel div{border:.3pt solid #dcd5cb;padding:1.3mm 2mm;min-height:7.2mm;line-height:1.3}.cel .h{background:#f4efea;font-weight:600;color:#6d645c;min-height:0}.cel .v{background:#f3e3e7}
 ul{margin:0 0 3mm;padding-left:4.6mm}li{margin-bottom:1.4mm;max-width:155mm}.bl{font-size:8.7pt;line-height:1.42}.bl p{padding-left:6mm;text-indent:-6mm;margin-bottom:1.5mm;max-width:none;overflow-wrap:anywhere}.syn{background:#f4efea;border-radius:3mm;padding:5.5mm 6mm 3.4mm;margin-top:7mm}.syn h2{margin-bottom:2.4mm}a{color:inherit;text-decoration-color:#ad6277;text-underline-offset:1.5px}'''
 def blad(n,t): return f'<section class="b">{t}<div class="vt"><span>De stamboom van opa Roger, nagekeken</span><span>{n}</span></div></section>'

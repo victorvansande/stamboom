@@ -39,8 +39,8 @@ async function boom(b) {
   ok('verwantschap met Roger', /van Roger$/.test(await p.textContent('.portret .band')), await p.textContent('.portret .band'));
   await p.click('.gezin a, .feiten a'); await wacht(300);
   ok('na een klik staat de focus in de inhoud', await p.evaluate(() => document.activeElement != document.body));
-  await p.click('#modus'); await p.waitForFunction(() => !document.documentElement.classList.contains('eclips') && document.documentElement.dataset.modus == 'donker', null, { timeout: 6000 }).catch(() => 0);
-  ok('donker', await p.evaluate(() => document.documentElement.dataset.modus == 'donker' && !document.documentElement.classList.contains('eclips')));
+  await p.click('#modus'); await p.waitForFunction(() => !document.documentElement.classList.contains('wisselt') && document.documentElement.dataset.modus == 'donker', null, { timeout: 6000 }).catch(() => 0);
+  ok('donker', await p.evaluate(() => document.documentElement.dataset.modus == 'donker' && !document.documentElement.classList.contains('wisselt')));
   await klaar('boom');
 }
 
@@ -273,6 +273,12 @@ async function rest(b) {
   const kop = () => p.textContent('.dag h2'), vandaag = await kop();
   await p.click('[data-dag="1"]'); const morgen = await kop(); await p.click('[data-dag="0"]');
   ok('volgende dag, en terug naar vandaag', morgen != vandaag && await kop() == vandaag, morgen);
+  ok('de dag is nooit leeg en zegt dat het vroeger was', /^Lang geleden, op \d+ /.test((await kop()).trim()) && await p.locator('.dag li').count() > 0, (await kop()).trim());
+  await naar('#/boom/75'); await p.click('.menu [data-w=start]'); await wacht(400);
+  ok('Home gaat naar de startpagina, op één adres', new URL(p.url()).hash == '#/' && await p.locator('.opening').count() == 1);
+  await naar('#/simpel/16');
+  ok('eenvoudige versie: van het menu enkel Home', await p.evaluate(() => $$('.menu a').filter(a => a.offsetWidth).map(a => a.innerText.trim()).join()) == 'Home');
+  for (const h of ['#/bestaat-niet', '#/boom/99999999']) { await naar(h); ok('fout adres ' + h, /stopt hier/i.test(await p.textContent('h1'))); }
   await klaar('einde van een tak, paneel, mail en dag');
 }
 

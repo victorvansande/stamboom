@@ -94,7 +94,7 @@ function veld(c,o={}){
     if(licht>=0){const r=pad(licht);x.strokeStyle=kl.ink;x.lineWidth=start?2.6:3;const q=new Path2D;for(let n=0;n<r.length-1;n++)takje(q,r[n+1],r[n]);x.stroke(q);for(const i of r)stip(i,i==licht?6:3.5,i==licht?null:kl.ink)}
     if(focus){for(const i of focus)stip(i,i==licht?6:2.6)}else if(licht<0&&(s.tijd?RIJ>=3.2:zk()>=2))for(const i of N.keys())if(fel(i))stip(i,2.6)}
   const stip=(i,r,k)=>{const a=ax(i),b=ay(i);if(a<-9||a>W+9||b<-9||b>H+9)return;x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=k||kl['t'+N[i][TK]];x.fill();if(r>4){x.strokeStyle=kl.bg;x.lineWidth=2;x.stroke()}};
-  function as(){const T=top(),[a,b]=NU.map(jx);x.font='500 13px "Familjen Grotesk"';x.fillStyle=kl.dim;x.strokeStyle=kl.lijn;x.lineWidth=1;x.textAlign='center';let vorig=-99;
+  function as(){const T=top(),[a,b]=NU.map(jx);x.font='500 13px "Sofia Sans"';x.fillStyle=kl.dim;x.strokeStyle=kl.lijn;x.lineWidth=1;x.textAlign='center';let vorig=-99;
     for(const [lo,hi] of [[a,Math.min(b,1330)],[Math.max(a,1330),b]]){if(hi-lo<1)continue;const px=(xt(hi)-xt(lo))/(hi-lo),st=[10,20,50,100,200].find(n=>n*px>(W<600?46:62))||400;
       for(let j=st*Math.ceil((lo-.5)/st);j<=hi+.5;j+=st){const v=xt(j);if(v<14||v>W-14||v-vorig<44)continue;vorig=v;x.beginPath();x.moveTo(v,T+30);x.lineTo(v,H);x.stroke();x.fillText(j,Math.max(18,Math.min(W-18,v)),T+20)}}}
   /* Een naam op de boom krijgt geen omlijning: de lijnen vervagen zacht waar hij staat. MIST is een vlekje met zachte randen, dat
@@ -154,7 +154,7 @@ function veld(c,o={}){
   const NT=[],NA=new Float32Array(V),BR=new Map;let deel=0,bezig=false,kopWie=-1,kopVak=null,kopStand={};
   // KOP is de grote naam bij wie je aanwijst of net aanwees: de ene krimpt terwijl de andere groeit
   const KOP=new Map;
-  const letter=(gr,dik)=>`${dik} ${gr}px "${dik==800?'Big Shoulders Display':'Familjen Grotesk'}"`, meet=(t,gr,dik)=>{const k=dik+' '+gr+t;let w=BR.get(k);if(w==null){x.font=letter(gr,dik);BR.set(k,w=x.measureText(t).width)}return w};
+  const letter=(gr,dik)=>`${dik} ${gr}px "${dik==800?'Fjalla One':'Sofia Sans'}"`, meet=(t,gr,dik)=>{const k=dik+' '+gr+t;let w=BR.get(k);if(w==null){x.font=letter(gr,dik);BR.set(k,w=x.measureText(t).width)}return w};
   const metJaar=(i,t)=>t+(jaar(N[i][GB])?' '+jaar(N[i][GB]):''), past=(t,max,gr,dik)=>{if(meet(t,gr,dik)<=max)return t;while(t.length>4&&meet(t+'…',gr,dik)>max)t=t.slice(0,-1);return t.trim()+'…'};
   const tussen=(v,a,b)=>Math.max(a,Math.min(b,v));
   // de randen waartussen de boom oprekt: wat buiten beeld ligt, blijft waar het is
@@ -320,7 +320,7 @@ function veld(c,o={}){
       for(const [h,u] of SPOOR)if(h!=licht&&KOP.has(h))eigen(h,u);if(kop)eigen(licht,al)}
     if(klap&&kop)schrijf(licht,[...kop.slice(0,5),kop[5]*(.86+.14*al)],.35+.65*al);kopWie=kop?licht:-1;kopVak=kop;if(!klap)zetRand();zetLetters();
     // onderaan, altijd op dezelfde plek: wie het is
-    if(licht>=0&&hov>=0&&!blijft){const rel=relatie(licht),t=(W>640?naam(licht)+', '+rel[0].toLowerCase()+rel.slice(1):rel)+(jaren(licht)?', '+jaren(licht):'');x.font='600 15px "Familjen Grotesk"';const w=x.measureText(t).width/2+16,y=H-(o.onder?o.onder():90)+(W>640?34:44),z=o.rechts?.()??W,a=tussen(W/2,w+4,Math.max(w+4,(z-w>w+12?z-8:W-4)-w));x.globalAlpha=op;x.beginPath();x.roundRect(a-w,y-18,2*w,36,6);x.fillStyle=kl.ink;x.fill();x.textAlign='center';x.fillStyle=kl.bg;x.fillText(t,a,y+5);x.textAlign='left';x.globalAlpha=1}}
+    if(licht>=0&&hov>=0&&!blijft){const rel=relatie(licht),t=(W>640?naam(licht)+', '+rel[0].toLowerCase()+rel.slice(1):rel)+(jaren(licht)?', '+jaren(licht):'');x.font='600 15px "Sofia Sans"';const w=x.measureText(t).width/2+16,y=H-(o.onder?o.onder():90)+(W>640?34:44),z=o.rechts?.()??W,a=tussen(W/2,w+4,Math.max(w+4,(z-w>w+12?z-8:W-4)-w));x.globalAlpha=op;x.beginPath();x.roundRect(a-w,y-18,2*w,36,6);x.fillStyle=kl.ink;x.fill();x.textAlign='center';x.fillStyle=kl.bg;x.fillText(t,a,y+5);x.textAlign='left';x.globalAlpha=1}}
   const kanWijs=()=>!start&&s.loep&&(s.tijd?RIJ<14:zk()<(focus?2.4:4));
   function raak(mx,my,r=start?26:22){let b=-1,d=r*r;for(let i=0;i<N.length;i++){let a=sx(PX[i])-mx;const e=sy(PY[i])-my;if(s.tijd){if(!ZIE[i])continue;a=a>0?a:Math.min(0,xe(i)-mx)}else if(opStam(i)){const e_=a+stam(i)*kantK();if(a*e_<0)a=0;else if(Math.abs(e_)<Math.abs(a))a=e_}const q=a*a+e*e;if(q<d){d=q;b=i}}return b}
   // Wie raak je met een tik? Enkel een naam die er staat, of de stip ervan: wie rondkijkt, mag niemand per ongeluk openen

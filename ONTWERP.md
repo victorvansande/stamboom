@@ -1,12 +1,22 @@
 # Ontwerp van de stamboomsite
 
-De regels komen uit het ontwerp van victorvansande.be, aangepast aan een stamboom. Wie iets aan het uitzicht wijzigt, leest dit eerst.
+Wie iets aan het uitzicht wijzigt, leest dit eerst. De maten en de manier van werken komen van victorvansande.be, maar dit is de site van Roger en niet die van Victor (Victors vraag, 30 dec 2026). Ze heeft daarom haar eigen letters, haar eigen teken en haar eigen knoppen. Van zijn cv komen hier niet terug: Big Shoulders en Familjen Grotesk, het verloop van karmijn naar goud, de eclips bij licht en donker, de korrel in de knoppen en het streepje onder het menu.
 
 ## Kleur
 
 De acht families van de betovergrootouders aan de kant van Rogers vader hebben elk een kleur (`--t0` tot `--t7` in `style.css`). `--t8` is de adel en `--t9` Bosmans, de familie van zijn moeder: die is veel minder ver uitgezocht en krijgt daarom één kleur voor alles. In de boom heeft haar kant per lijn wat meer plaats, anders loopt ze als één streep langs de onderrand. In de boom en de eenvoudige versie neemt de hele grond de kleur aan van de familie waar je zit (`body[data-tak]` zet `--toon`). De andere pagina's hebben elk hun eigen kleur.
 
 De kleuren zijn getest op kleurenblindheid en contrast. Een kleur staat nooit alleen: elke lijn heeft ook een naam.
+
+## Letters
+
+Titels staan in Fjalla One, de rest in Sofia Sans (beide SIL OFL, bestanden van Fontsource in `fonts/`). Victor vroeg een letter in hetzelfde genre als zijn cv, stijlvol en niet te bombastisch, maar duidelijk anders. Fjalla One is even smal, met lichtere stokken en rondere hoeken. Ook vergeleken: Barlow Condensed (breder, dus namen breken vaker), Sofia Sans Extra Condensed (leek nog te veel op het cv), League Gothic, Antonio, Asap en Fira. Wie van letter wisselt, past `style.css`, `veld.js`, `scripts/rapport.py` en de preload in `index.html` aan.
+
+## Teken, voorvertoning en foutpagina
+
+Het icoon is de eerste vertakking van de boom: Roger in ivoor, zijn vader in het roze van Caerels en zijn moeder in het groen van Bosmans. Samen vormen ze een C. Alles ligt op een raster van 4, zodat het ook op 16 px scherp blijft. `scripts/beeldmerk.js` maakt uit `icoon.svg` alle maten, en van de startpagina `deelbeeld.jpg` (1200 x 630), het beeld dat WhatsApp en Outlook bij de link tonen. Verhoog daarna `?v=` bij de iconen (ook in `404.html` en `manifest.webmanifest`) en bij `og:image`.
+
+Op een fout adres staat "Deze tak stopt hier", met een tak die doorloopt en een die stopt. GitHub toont `404.html` op elk adres dat niet bestaat; `misPagina()` toont hetzelfde binnen de site, ook voor het nummer van iemand die er niet meer in staat.
 
 ## Maten
 
@@ -17,6 +27,12 @@ Knoppen zijn 44 px hoog, de kleine 36, met een onzichtbaar raakvlak eromheen. Oo
 ## Beweging en bediening
 
 Op de startpagina is de boom overal aan te wijzen (Victors vraag). De knoppen staan daarom in een eigen strook eronder, nooit erover, en de titel laat de muis door. Komt er iets bij, zet het dan ook buiten de boom.
+
+"Home" staat als eerste in het menu (Victors vraag). In de eenvoudige versie is het de enige knop die van het menu overblijft.
+
+"Lang geleden, op 31 december": de kop zegt dat het een terugblik is, met een klok die terugloopt, want "Vandaag, 30 december" las als een agenda (Victors vraag). Is er van een dag niets bekend, dan gaat het blok meteen naar de eerste dag waar wel iets van bekend is. Er staat dus nooit een leeg vak.
+
+Bij de negen families staat boven de laatste kolom wat ze is: de oudste gekende voorouder (Victors vraag). Een kolom zonder opschrift mag niet.
 
 Niets beweegt uit zichzelf, behalve de opening van de startpagina. Daar groeit de boom vanaf Roger tot de oudste voorouders, en halverwege verschijnt "Caerels". Dat duurt twee seconden, speelt enkel de eerste keer per bezoek en valt weg voor wie minder beweging vraagt. Langer mag niet (Victors vraag: kort en krachtig). De rest volgt op een klik.
 
@@ -54,7 +70,7 @@ Een gewone fout wordt rechtgezet en niet vermeld (Victors regel): een tikfout, e
 
 ## Eenvoudige versie
 
-Grote letters, volle zinnen en geen menu, voor wie de familie goed kent en de computer minder. Per persoon staat er wie het is, met de ouders en grootouders, de kinderen, de broers en zussen, wat hij of zij meemaakte, hoe zeker het is en hoe Roger het zelf noteerde. Elke naam in de lijn is een link. Er wordt niets voorgelezen.
+Grote letters, volle zinnen en van het menu enkel Home, voor wie de familie goed kent en de computer minder. Per persoon staat er wie het is, met de ouders en grootouders, de kinderen, de broers en zussen, wat hij of zij meemaakte, hoe zeker het is en hoe Roger het zelf noteerde. Elke naam in de lijn is een link. Er wordt niets voorgelezen.
 
 Bovenaan elk blad staat de hele boom in het klein (Victors vraag: zonder dat weet je niet hoe diep je zit). De weg vanaf Roger is de dikke lijn, wat nog achter iemand ligt staat in volle kleur en de rest is bleek. Eronder staan de jaren, erboven hoeveel generaties ver je bent. Ga je naar iemand anders, dan glijdt het bolletje mee. Een klik opent de hele boom.
 
@@ -125,7 +141,7 @@ Elke cirkel is een geboorteplaats, of de plaats van overlijden als de geboortepl
 
 ## Half venster
 
-Boven 620 px blijft het menu bovenaan, ook in een half venster op een pc. Tot 620 px is het een gsm en staan de vijf weergaven onderaan. De andere grenzen zijn 1180, 900 en 760 px.
+Boven 620 px blijft het menu bovenaan, ook in een half venster op een pc. Tot 620 px is het een gsm en staan Home en de vijf weergaven onderaan. De andere grenzen zijn 1180, 900 en 760 px.
 
 Wat over de pagina ligt (het paneel, het kaartje van een persoon, zoeken, mailen) is nooit hoger dan wat er vrij is tussen de balken. Past het niet, dan schuift de inhoud en blijft de knop om te sluiten in beeld. Reken daarvoor in `dvh` of in procenten van het vak, niet in `vh`: op een iPhone telt `vh` de balken van de browser mee. `klik.js gsm` kijkt dit na, ook met de gsm dwars, en of de menubalk past met de knop Terug erbij.
 
@@ -146,6 +162,8 @@ Geen framework en geen build. De browser laadt deze bestanden, in deze volgorde:
 | `paginas.js` | de start, Alles, Namen en de eenvoudige versie |
 | `kaart.js`, `verhalen.js` | de kaart en de verhalen; `gemeenten.svg` en `europa.svg` laden pas als de kaart ze nodig heeft |
 | `app.js` | adressen, zoeken, terug, licht en donker, doormailen, afdrukken |
+
+`404.html` staat daar los van: enkel html en `style.css`.
 
 Verhoog `?v=` in `index.html` bij elke wijziging. Jekyll sluit alles uit dat begint met een naam in `exclude` van `_config.yml`: geef een bestand van de site dus nooit zo'n naam.
 

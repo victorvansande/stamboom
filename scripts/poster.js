@@ -4,6 +4,7 @@ const {chromium}=require('playwright');
 (async()=>{
   const uit=process.argv[2]||'stamboom-caerels-poster.pdf',b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:900}});
   await p.goto((process.env.SITE||'http://localhost:4399')+'/#/namen');await p.waitForFunction(()=>typeof FAM!='undefined'&&document.fonts.status=='loaded');
+  await p.evaluate(()=>{document.title='Stamboom Caerels, poster'});
   const n=await p.evaluate(()=>{
     // alles in mm; 1 mm is 1 eenheid in de svg
     const W=1189,H=841,ML=26,MR=20,MT=78,MB=30,eerst=new Set(),rij=[];

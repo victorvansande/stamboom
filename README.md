@@ -7,6 +7,7 @@ De voorouders van Roger Caerels, die er zelf meer dan vijftien jaar aan werkte i
 | Map of bestand | Wat |
 |---|---|
 | `index.html`, `style.css`, `*.js`, `fonts/` | de website, zonder framework of build; uitleg en ontwerpregels in [ONTWERP.md](ONTWERP.md) |
+| `404.html`, `icoon*`, `deelbeeld.jpg`, `manifest.webmanifest` | de foutpagina, het icoon en het beeld bij een gedeelde link (gemaakt met `scripts/beeldmerk.js`) |
 | `personen.js` | de gegevens voor de website, gemaakt door `scripts/maaksite.py` (nooit met de hand aanpassen) |
 | `documenten/` | de poster op A0, het nagekeken werkbestand (Excel), het rapport (pdf) en een GEDCOM-bestand voor stamboomprogramma's |
 | `opa/` | de originele Excel-bestanden van Roger, ongewijzigd |
