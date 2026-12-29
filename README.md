@@ -86,6 +86,7 @@ De meeste akten komen uit de index van de Vrijwilligers Rijksarchief Brugge. Hun
 - [Open Archives](https://www.openarchieven.nl/), voor de kant van Rogers moeder: akten van het Rijksarchief Antwerpen (Mol, Geel), het Brabants Historisch Informatie Centrum (Bladel, Reusel, Oirschot) en het RHC Eindhoven (schepenbank en begraafboeken), en bidprentjes
 - [Parochieregisters van Wingene](http://scherrens.free.fr/WINGENE/ix43n2.html), D. Scherrens
 - [Wezenregisters van het Brugse Vrije](https://www.geneaknowhow.net/script/wvl/WezenregistersBrugseVrije3.pdf), G. Tavernier
+- [Weeskamer van de kasselrij Kortrijk](https://agatha.arch.be/data/ead/BE-A0516_109055_107759/annexes/Bijlagen_index_Kasselrij.pdf), index op de nalatenschappen, Rijksarchief Kortrijk
 - [Wikidata](https://www.wikidata.org/) en [Medieval Lands](https://fmg.ac/Projects/MedLands/), C. Cawley, voor de adel
 - Voor de Vlaamse adel ook [Genealogie Richard Remmé](https://www.genealogieonline.nl/genealogie-richard-remme/), de [masterproef van Wille over de familie Van Halewijn](https://libstore.ugent.be/fulltxt/RUG01/002/782/322/RUG01-002782322_2019_0001_AC.pdf) (UGent, 2019) en het [Parochieboek van Iseghem](https://www.dbnl.org/tekst/tang009paro01_01/) van Tanghe (1862)
 - [Genealogie Patteeuw](https://patteeuw.com/) en [Stamboom Lanssens-Denoo](https://www.lanssens.be/stamboom/)

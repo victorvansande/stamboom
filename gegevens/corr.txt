@@ -384,7 +384,6 @@ X H155 H156 | 02-09-1731 | Ruddervoorde | DB
 - I154 I155 > H155 | Joannes Vande Walle is van 1710 en kan geen vader zijn van iemand uit 1708
 - I157 I158 > H156 | Lodewijk De Baecke is van 1712 en kan geen vader zijn van iemand uit 1703
 - H158 H159 > G208 | deze Barbara Theresia Tijtgat (1712-1736) stierf 37 jaar voor de geboorte van Regina Debaene; ze trouwde in 1734 met Andreas De Vriese
-D G208 | | | | | | een naamgenote: de echte moeder van Regina is nog niet gevonden
 # Taveirne en Dumolein
 D H229 | 21-02-1692 | Aartrijke | 04-06-1763 | Waardamme | VO,JV |
 X H229 H230 | 06-09-1721 | Ruddervoorde | VO,JV | zijn tweede van drie huwelijken
@@ -715,7 +714,6 @@ X L221 L222 | ± 1574 | | PA
 = I143 | C | de vader is zeker; Cuenen-Duelen noemt als moeder zijn eerste vrouw Joanna Van de Mandele (1557-1594), opa zijn tweede, Christina De Brabandere (gehuwd rond 1600). Het hangt af van het geboortejaar van Judocus, dat tussen 1590 en 1605 ligt
 = I140 | C | Cuenen-Duelen noemt ook Bartholomeus als vader, maar laat hem pas op 01-10-1675 sterven, 71 jaar na de geboorte van zijn zoon: mogelijk een naamgenoot
 = L152 | D | Cuenen-Duelen noemt de vader Jan Vanden Bulcke, opa Joos
-= G220 | D | Govaert-Sanders noemt de vader Ludovicus Steyaert (gehuwd met een Maria), opa Lucas
 
 # ouders die Patteeuw of Lanssens op de gezinspagina noemen
 + L189 - > K185 | B | PA |
@@ -1153,7 +1151,6 @@ D F208 | 04-01-1772 | Wingene | 26-05-1855 | Ruddervoorde | W,RAB | opa schreef 
 + G220 G221 > F215 | A | RAB | overlijdensakte van Ludovicus Steyaert, Ruddervoorde 20-09-1834, akte 159, noemt zijn ouders
 D G185 | 22-03-1738 | Egem | 10-12-1790 | Ruddervoorde | RAB,VG |
 + J111 J112 > G185 | A | RAB | doop in Egem, 22-03-1738, met beide ouders
-D G208 | | | | | - | haar naam staat in de huwelijksakte van haar dochter (1797); opa's jaartallen 1712-1736 horen bij een naamgenote
 D F213 | 1773 | | 23-01-1829 | Ruddervoorde | RAB | overlijdensakte 15
 + G217 G218 > F213 | A | RAB | overlijdensakte van Brigitta Clara Willem(s), Ruddervoorde 23-01-1829, akte 15, noemt haar ouders
 N Y01 | Adrianus | Vande Walle
@@ -1486,3 +1483,122 @@ D MB52 |  |  | voor 1732 |  | BH,SB |
 N MB53 | Jenna | Maas
 D MB53 |  |  | voor 1732 |  | BH,SB |
 + MB52 MB53 > MB48 | A | BH,SB | doop, Reusel 14-07-1696, en de verdeling onder de kinderen, 24-04-1732
+
+# begraafregisters, huwelijken en dopen uit de index van het Rijksarchief (29 december 2026)
+D G220 | 22-10-1739 | Zwevezele | 13-01-1781 | Zwevezele | RAB,GS |
+D H238 | 1712 | | 09-06-1793 | Zwevezele | RAB | hertrouwde na 1743 met Maria Verkest
+D H239 | 1709 | | 15-09-1743 | Zwevezele | RAB |
++ H238 H239 > G220 | A | RAB | begrafenisakte van Martinus Steyaert, Zwevezele 15-01-1781, noemt zijn vader Lucas. Lucas en Maria Theresia Hermie staan tussen 1733 en 1738 samen als ouders in dezelfde registers, en zij stierf pas in 1743
++ I243 I244 > H238 | B | RAB | begrafenisakte van Lucas Steyaert, Zwevezele 10-06-1793: de vader Guilielmus is bevestigd, de moeder staat enkel bij opa
++ H241 H242 > G221 | A | RAB,VO | begrafenisakte van Maria Joanna Van Dierendonck, Zwevezele 16-02-1795, noemt haar vader Joannes; haar ouders trouwden in 1738
+D G208 | 09-03-1752 | Ruddervoorde | 24-09-1778 | Ruddervoorde | RAB | datum van de begrafenis. Opa's jaartallen 1712-1736 horen bij een naamgenote
+N Z73 | Petrus Leopoldus | Tijtgat
+N Z74 | Alexandrina | Van Houtte
+D Z74 | 17-05-1717 | Ruddervoorde | | | RAB |
++ Z73 Z74 > G208 | C | RAB | doop in Ruddervoorde, 09-03-1752. Het is de enige passende doop van die naam; het paar liet er tussen 1743 en 1752 vijf kinderen dopen
+N Z75 | Jacobus | Van Houtte
+N Z76 | Anna | Serruys
++ Z75 Z76 > Z74 | C | RAB | doop in Ruddervoorde, 17-05-1717. Naam, jaar en parochie passen; er is geen tweede akte die het bevestigt
+D Y01 | ± 1714 | Ruddervoorde | 13-08-1762 | Ruddervoorde | RAB | datum van de begrafenis
+D Y02 | 24-08-1723 | Ruddervoorde | 06-08-1766 | Ruddervoorde | RAB | datum van de begrafenis. Ze hertrouwde op 03-11-1763 met Petrus Josephus Vandemaele
+X Y01 Y02 | 16-11-1747 | Ruddervoorde | RAB | akte 92
+N Z77 | Elias | Goormachtigh
+D Z77 | 31-03-1675 | Ruddervoorde | 18-12-1750 | Ruddervoorde | RAB | datum van de begrafenis
+N Z78 | Maria | Willaert
++ Z77 Z78 > Y02 | C | RAB | doop in Ruddervoorde, 24-08-1723. Er was maar één ouderpaar Goormachtigh met een Anna Maria; hun oudere dochter Maria (1715) stierf in 1744
+N Z79 | Marinus | Goormachtigh
+N Z80 | Catharina | De Sanghere
+X Z79 Z80 | 03-03-1669 | Ruddervoorde | RAB | akte 27
++ Z79 Z80 > Z77 | C | RAB | doop in Ruddervoorde, 31-03-1675. Hij is de enige Elias Goormachtigh in de index
+N Z81 | Jan | Vande Walle
+D Z81 | | | 31-07-1736 | Ruddervoorde | RAB | datum van de begrafenis
+N Z82 | Maria Anna | De Backer
++ Z81 Z82 > Y01 | C | RAB | dit paar liet in Ruddervoorde twee zonen Adrianus dopen, op 13-02-1707 en op 28-04-1714. De jongste past het best bij het huwelijk van 1747
+X I222 I223 | 02-10-1695 | Zwevezele | RAB |
+D I222 | 1672 | | 1738 | | RAB | de index op de begrafenissen van Zwevezele noemt hem al in juli 1721, dezelfde maand als zijn vrouw
+D I223 | 1677 | | 27-07-1721 | Zwevezele | RAB | datum van de begrafenis
++ I222 I223 > H226 | C | RAB | zijn ouders trouwden in Zwevezele op 02-10-1695, een jaar voor zijn geboorte; zijn doop is niet gevonden
+X J213 J214 | 24-06-1672 | Zwevezele | RAB | de index noemt haar Egidia
+D J214 | 1647 | | 20-05-1697 | Zwevezele | RAB | datum van de begrafenis
++ J213 J214 > I223 | C | RAB | het paar trouwde in Zwevezele op 24-06-1672; haar doop is niet gevonden
+X K233 K234 | 23-10-1628 | Wingene | RAB |
+D K234 | | | 28-12-1678 | Zwevezele | RAB | datum van de begrafenis
++ K233 K234 > J239 | C | RAB,WK | zijn ouders trouwden in Wingene op 23-10-1628 en woonden later in Zwevezele, waar ook zijn nalatenschap geregeld werd; zijn doop is niet gevonden
+D N06 | 15-11-1725 | Zwevezele | 04-11-1774 | | GN,RAB |
+D N07 | 1727 | | 24-04-1767 | Waardamme | RAB,GN |
+X N06 N07 | 27-06-1763 | Waardamme | RAB,GN
+X G204 G205 | 27-09-1763 | Ruddervoorde | RAB,DB
+D E214 | 22-06-1793 | Oostkamp | 30-10-1863 | Oostkamp | RAB | opa schreef 1868; overlijdensakte 267
+D F213 | 25-01-1773 | Waardamme | 23-01-1829 | Ruddervoorde | RAB | overlijdensakte 15
+D F219 | 13-01-1765 | Waardamme | 11-06-1837 | Oostkamp | RAB | overlijdensakte 132; opa schreef 1835
+D J101 | 01-10-1654 | Ruiselede | 02-06-1725 | Ruiselede | RAB,SZ | datum van de begrafenis. In de registers heet de familie Carels. Hij trouwde drie keer
+D J102 | 10-03-1668 | Ruiselede | 08-02-1725 | Ruiselede | RAB | datum van de begrafenis
+D I176 | | | 22-05-1723 | Wingene | RAB | datum van de begrafenis
+D L115 | | | 30-11-1689 | Wingene | W,RAB | datum van de begrafenis
+D J225 | 1636 | | 18-04-1688 | Zedelgem | RAB |
+D J228 | 17-11-1641 | Loppem | 30-01-1691 | Loppem | PA,RAB |
+D K221 | 1595 | | 30-10-1645 | Ruddervoorde | RAB | datum van de begrafenis
+D K246 | 08-12-1625 | Waregem | 16-01-1697 | Waregem | RAB | datum van de begrafenis
+D N115 | | | 09-03-1647 | Wingene | RAB | datum van de begrafenis
+D I258 | 1650 | | 1734 | Oostkamp | RAB |
+D H250 | 1699 | | 14-04-1774 | Waardamme | RAB |
+D K308 | 05-10-1640 | Wingene | 18-09-1693 | Jabbeke | W,RAB | heer van Wingene. Gedoopt samen met zijn tweelingbroer Franciscus
+
+# weeskamer van de kasselrij Kortrijk: het register waarin de nalatenschap staat bevestigt de woonplaats en de tijd van overlijden
+D L152 | ± 1500 |  | 14-01-1572 | Harelbeke | CD,WK | zijn nalatenschap staat in het register van Harelbeke van 1572 tot 1574
+D K114 | 16-07-1659 | Pittem | 07-09-1721 | Pittem | VG,WK | Opa's 1695 is het huwelijksjaar. Zijn nalatenschap staat in het register van Pittem van 1723 tot 1724
+D J239 | 1647 |  | 1689 | Zwevezele | WK | zijn nalatenschap staat in het register van Zwevezele van 1684 tot 1692
+D J242 | 30-03-1636 | Koolskamp | 01-07-1693 | Zwevezele | PA,VO,WK | Opa's 1645-1709 zijn de jaren van een naamgenoot, gehuwd met Livina De Jaeghere. Zijn nalatenschap staat in het register van Zwevezele van 1684 tot 1692
+D L108 | 27-10-1612 | Pittem | 23-10-1668 | Pittem | PA,WK | zijn nalatenschap staat in het register van Pittem van 1663 tot 1669
+D K213 | ± 1583 | Zwevezele | 1629 | Zwevezele | PA,WK | zijn nalatenschap staat in het register van Zwevezele van 1630 tot 1631
+D N126 |  |  | 08-08-1640 | Pittem | VG,WK | zijn nalatenschap staat in het register van Pittem van 1639 tot 1640
+D N32 | ± 1560 |  | 21-05-1641 | Pittem | VG,WK | zijn nalatenschap staat in het register van Pittem van 1641 tot 1645
+D L246 | ± 1575 |  | ± 1614 | Zwevezele | PA,WK | zijn nalatenschap staat in het register van Zwevezele van 1613 tot 1617
+D L251 | 1585 |  | 1671 | Zwevezele | PA,WK | zijn nalatenschap staat in het register van Zwevezele van 1669 tot 1673
+D Z54 | ± 1530 |  | 1604 | Tielt | DB,WK | zijn nalatenschap staat in het register van Tielt van 1602 tot 1605
+D M244 | ± 1540 |  | ± 1585 | Zwevezele | PA,WK | zijn nalatenschap staat in het register van Zwevezele van 1584 tot 1588
+D N51 | ± 1515 |  | 10-09-1578 | Zwevezele | PA,WK | zijn nalatenschap staat in het register van Zwevezele van 1575 tot 1578
+D N232 | ± 1520 |  | ± 1571 | Ingelmunster | PA,WK | zijn nalatenschap staat in het register van Ingelmunster van 1569 tot 1572
+D O231 | 1485 |  | 1531 | Ingelmunster | WK | zijn nalatenschap staat in het register van Ingelmunster van 1527 tot 1532
+D N84 | ± 1460 | Zwevezele | ± 1505 | Zwevezele | LA,WK | Landbouwer-eigenaar. Zijn nalatenschap staat in het register van Zwevezele van 1501 tot 1506
+D N89 | ± 1495 | Tielt | 16-04-1539 | Brugge | PA,DP,WK | Zoon van Sander. Zijn nalatenschap staat in het register van Tielt van 1541 tot 1544
+D K151 | ± 1534 | Harelbeke | ± 1568 | Beveren-Leie | CD,WK | zijn nalatenschap staat in het register van Beveren-Leie van 1567 tot 1569
+D J147 | ± 1564 |  | ± 1612 | Beveren-Leie | CD,WK | zijn nalatenschap staat in het register van Beveren-Leie van 1605 tot 1612
+D L199 | ± 1582 |  | 1643 | Tielt | PA,WK | zijn nalatenschap staat in het register van Tielt van 1645 tot 1648
+
+# dezelfde index, met een lossere spelling van de familienamen (29 december 2026)
+D J271 | 04-02-1657 | Ingelmunster | | | RAB,W |
++ K305 K306 > J271 | A | RAB | doop in Ingelmunster, 04-02-1657, met beide ouders (Rogier Merveille en Maijken Vandemoere)
+D K302 | | | 30-09-1684 | Wingene | RAB | datum van de begrafenis
++ K302 K303 > J269 | C | RAB | het ouderpaar bestond: hij is op 30-09-1684 in Wingene begraven als man van Jacoba Wybaut. Haar doop is niet gevonden
+X I258 I259 | 1683 | Oostkamp | RAB | akte 697
++ I258 I259 > H250 | C | RAB | haar ouders trouwden in 1683 in Oostkamp, waar ze zelf in 1717 trouwde; haar doop is niet gevonden
+X H249 H250 | 1717 | Oostkamp | RAB | akte 1379
++ J258 J259 > I253 | C | RAB | het ouderpaar trouwde in 1687 in Rumbeke en liet er in 1690 een zoon Petrus dopen; haar eigen doop is niet gevonden
++ I176 I177 > H165 | C | RAB | de vader is op 22-05-1723 in Wingene begraven als man van Maria De Vroe; de index op de dopen van Wingene noemt geen ouders
+D Y08 | | | 12-09-1748 | Ruddervoorde | RAB | datum van de begrafenis
+D Z74 | 17-05-1717 | Ruddervoorde | 20-03-1752 | Ruddervoorde | RAB | datum van de begrafenis, elf dagen na de doop van Barbara Theresia
+X Y23 Y24 | 20-05-1620 | Waregem | RAB | akte 28
+X H232 H233 | 22-05-1722 | Ruddervoorde | RAB | akte 180
+X J245 J246 | 15-01-1673 | Waregem | RAB | akte 1507
+X J258 J259 | 30-07-1687 | Rumbeke | RAB | akte 34
+D K306 | 24-02-1634 | Ingelmunster | | | RAB |
++ L305 L306 > K306 | A | RAB | doop in Ingelmunster, 24-02-1634, met beide ouders (Pieter Vandemoere en Maijken Coolen)
+D L305 | | | 12-04-1648 | Ingelmunster | RAB | datum van de begrafenis
++ M284 M285 > L306 | C | RAB | het ouderpaar liet tussen 1607 en 1629 in Ingelmunster tien kinderen dopen; haar eigen doop is niet gevonden
+N Z83 | Alexander | Serruys
+N Z84 | Maria | Beernaert
+D Z76 | 12-05-1690 | Ruddervoorde | | | RAB |
++ Z83 Z84 > Z76 | C | RAB | doop in Ruddervoorde, 12-05-1690, als Anna Maria; zo heet ze ook bij de doop van een zoon in 1721. Er is geen andere passende doop
+N Z85 | Paschasius | De Backer
+N Z86 | Elisabeth | Willaert
+D Z82 | 16-05-1683 | Ruddervoorde | | | RAB |
++ Z85 Z86 > Z82 | C | RAB | doop in Ruddervoorde, 16-05-1683. Het is de enige Maria Anna De Backer van die tijd in die parochie
+D L306 | | | 23-05-1685 | Ingelmunster | RAB | datum van de begrafenis
+D Z86 | | | 26-06-1689 | Ruddervoorde | RAB | datum van de begrafenis
+D Z83 | 07-11-1662 | Ruddervoorde | | | RAB |
+N Z87 | Alexander | Serruys
+N Z88 | Maria | Seys
++ Z87 Z88 > Z83 | C | RAB | doop in Ruddervoorde, 07-11-1662. Naam, jaar en parochie passen; er is geen tweede akte die het bevestigt
+X J254 J255 | 07-02-1653 | Ruddervoorde | RAB | akte 51
+X L305 L306 | 30-04-1633 | Ingelmunster | RAB |

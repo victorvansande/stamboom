@@ -160,7 +160,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .diep{display:inline-flex;align-items:center;font-size:var(--t-ui);font-weight:500}.diep button{width:36px;height:36px;border:0;background:none;font-size:1.25rem;border-radius:var(--r-s);line-height:1}.diep button:hover:not(:disabled){background:var(--waas)}.diep button:disabled{opacity:.3;cursor:default}.diep output{min-width:6.6em;text-align:center}
 .wie{color:var(--zacht);font-size:var(--t-knop)}
 /* de balk boven de boom loopt mee naar beneden: een kolom kan heel lang zijn */
-.boombalk{position:sticky;top:calc(var(--khoog) - var(--op,0px));z-index:5;margin:-12px -16px 0 -4px;padding:12px 16px 0 4px;gap:8px 16px;background:var(--bg);transition:background-color .9s var(--ease-kleur)}.boombalk .wie{flex:1 0 100%;min-height:24px}
+.boombalk{position:sticky;top:calc(var(--khoog) - var(--op,0px));z-index:5;margin:-12px -16px 0 0;padding:12px 16px 0 32px;gap:8px 16px;background:var(--bg);transition:background-color .9s var(--ease-kleur)}.boombalk .wie{flex:1 0 100%;min-height:24px}
 .verder{display:flex;align-items:center;gap:8px;margin-left:auto}.verder input{width:132px}.verder button:disabled{opacity:.35;pointer-events:none}.verder .pijl{width:16px;height:16px}
 .kolommen{flex:none;position:relative;width:calc(100% + 32px);height:44px;margin-left:-32px;border-bottom:1px solid var(--lijn)}.kolommen span{position:absolute;bottom:4px;font-size:var(--t-klein);line-height:18px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kolommen b{display:block;font-weight:600;color:var(--zacht)}
 .kolommen .jr{translate:-50% 0;overflow:visible;font-weight:500}.kolommen:has(.jr){height:28px}
@@ -312,7 +312,7 @@ dialog{width:min(640px,calc(100vw - 32px));max-height:min(720px,84vh);max-height
 
 /* ---------- Kleinere schermen ---------- */
 @media(max-width:1180px){.boomvak{grid-template-columns:316px minmax(0,1fr)}.portret{padding:20px 20px 4px}.fam{--fk:12rem 7rem 1fr}.fam-o{display:none}.fam .fam-as{margin:0 0 4px calc(19rem + 48px)}.menu a{padding:8px}.kop{gap:16px}.luiken{grid-template-columns:1fr 1fr}.luik .cijfer{font-size:6.4rem}.cijfers{grid-template-columns:1fr 1fr}.s-kern{padding:28px}}
-@media(max-width:900px){.boomvak{grid-template-columns:1fr;gap:20px}.portret{position:static;max-height:none}.werk,.leg{padding-left:0}.boombalk{padding-left:4px}.kolommen{width:100%;margin-left:0}.verder{order:3;flex:1 0 100%;margin:0}.verder input{flex:1;width:0}.p-kaart{grid-template-columns:1fr;height:auto}.kaartvak{height:56vh}.kaartzij{padding:24px var(--marge) 48px}.simpel{grid-template-columns:minmax(0,1fr)}.verhalen{gap:20px}.kop{gap:8px}.menu a{padding:8px 6px}}
+@media(max-width:900px){.boomvak{grid-template-columns:1fr;gap:20px}.portret{position:static;max-height:none}.werk,.leg{padding-left:0}.boombalk{margin-left:-4px;padding-left:4px}.kolommen{width:100%;margin-left:0}.verder{order:3;flex:1 0 100%;margin:0}.verder input{flex:1;width:0}.p-kaart{grid-template-columns:1fr;height:auto}.kaartvak{height:56vh}.kaartzij{padding:24px var(--marge) 48px}.simpel{grid-template-columns:minmax(0,1fr)}.verhalen{gap:20px}.kop{gap:8px}.menu a{padding:8px 6px}}
 /* met "Terug" erbij is de balk het volst: tot 820 px wijkt het woord Stamboom */
 @media(max-width:820px){.merk .weg-gsm{display:none}}
 @media(min-width:621px) and (max-width:700px){.kop{padding:0 16px;gap:4px}.rechts{gap:4px}.kop .klein{padding:0 8px}.menu a{padding:8px 4px}}

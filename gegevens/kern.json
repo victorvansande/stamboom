@@ -331,8 +331,8 @@
 "ruw": "Vande Woestijne Coleta 1793-1868",
 "ob": "1793",
 "od": "1868",
-"g": "1793",
-"gp": "",
+"g": "22-06-1793",
+"gp": "Oostkamp",
 "o": "30-10-1863",
 "op": "Oostkamp",
 "src": [
@@ -620,8 +620,8 @@
 "ruw": "Willem(s) Brigitta Clara 1773-1829",
 "ob": "1773",
 "od": "1829",
-"g": "1773",
-"gp": "",
+"g": "25-01-1773",
+"gp": "Waardamme",
 "o": "23-01-1829",
 "op": "Ruddervoorde",
 "src": [
@@ -698,8 +698,8 @@
 "ruw": "Verhelst Barbara Theresia 1765-1835",
 "ob": "1765",
 "od": "1835",
-"g": "1765",
-"gp": "",
+"g": "13-01-1765",
+"gp": "Waardamme",
 "o": "11-06-1837",
 "op": "Oostkamp",
 "src": [
@@ -1059,15 +1059,17 @@
 "ruw": "Barbara Theresia Tijtgat - Ruddervoorde °1712-1736",
 "ob": "1712",
 "od": "1736",
-"g": "",
-"gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "haar naam staat in de huwelijksakte van haar dochter (1797); opa's jaartallen 1712-1736 horen bij een naamgenote",
+"g": "09-03-1752",
+"gp": "Ruddervoorde",
+"o": "24-09-1778",
+"op": "Ruddervoorde",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis. Opa's jaartallen 1712-1736 horen bij een naamgenote",
 "hand": 1,
-"jb": null,
-"jd": null
+"jb": 1752,
+"jd": 1778
 },
 "G210": {
 "id": "G210",
@@ -1203,6 +1205,7 @@
 "o": "13-01-1781",
 "op": "Zwevezele",
 "src": [
+"RAB",
 "GS"
 ],
 "nota": "",
@@ -1970,12 +1973,15 @@
 "ruw": "Steyaert Lucas 1712-1793 (F220)",
 "ob": "1712",
 "od": "1793",
-"g": "",
+"g": "1712",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "09-06-1793",
+"op": "Zwevezele",
+"src": [
+"RAB"
+],
+"nota": "hertrouwde na 1743 met Maria Verkest",
+"hand": 1,
 "jb": 1712,
 "jd": 1793
 },
@@ -1987,12 +1993,15 @@
 "ruw": "Maria Theresia Hermie 1709-1743",
 "ob": "1709",
 "od": "1743",
-"g": "",
+"g": "1709",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
+"o": "15-09-1743",
+"op": "Zwevezele",
+"src": [
+"RAB"
+],
 "nota": "",
+"hand": 1,
 "jb": 1709,
 "jd": 1743
 },
@@ -2121,10 +2130,12 @@
 "od": "7774",
 "g": "1699",
 "gp": "",
-"o": "1774",
-"op": "",
-"src": [],
-"nota": "opa typte 7774",
+"o": "14-04-1774",
+"op": "Waardamme",
+"src": [
+"RAB"
+],
+"nota": "",
 "hand": 1,
 "jb": 1699,
 "jd": 1774
@@ -2742,10 +2753,13 @@
 "od": "1723",
 "g": "",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "22-05-1723",
+"op": "Wingene",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"hand": 1,
 "jb": null,
 "jd": 1723
 },
@@ -2815,12 +2829,15 @@
 "ruw": "Aegidius Du mollin 1672-1738 (H226)",
 "ob": "1672",
 "od": "1738",
-"g": "",
+"g": "1672",
 "gp": "",
-"o": "",
+"o": "1738",
 "op": "",
-"src": [],
-"nota": "",
+"src": [
+"RAB"
+],
+"nota": "de index op de begrafenissen van Zwevezele noemt hem al in juli 1721, dezelfde maand als zijn vrouw",
+"hand": 1,
 "jb": 1672,
 "jd": 1738
 },
@@ -2832,12 +2849,15 @@
 "ruw": "Maria Herpels 1677-1721",
 "ob": "1677",
 "od": "1721",
-"g": "",
+"g": "1677",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "27-07-1721",
+"op": "Zwevezele",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"hand": 1,
 "jb": 1677,
 "jd": 1721
 },
@@ -3269,12 +3289,15 @@
 "ruw": "Petrus Albrecht 1650-1734(H252)",
 "ob": "1650",
 "od": "1734",
-"g": "",
+"g": "1650",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
+"o": "1734",
+"op": "Oostkamp",
+"src": [
+"RAB"
+],
 "nota": "",
+"hand": 1,
 "jb": 1650,
 "jd": 1734
 },
@@ -3465,13 +3488,13 @@
 "od": "1725",
 "g": "01-10-1654",
 "gp": "Ruiselede",
-"o": "1725",
-"op": "",
+"o": "02-06-1725",
+"op": "Ruiselede",
 "src": [
 "RAB",
 "SZ"
 ],
-"nota": "in de registers heet de familie Carels. Hij trouwde drie keer",
+"nota": "datum van de begrafenis. In de registers heet de familie Carels. Hij trouwde drie keer",
 "hand": 1,
 "jb": 1654,
 "jd": 1725
@@ -3486,12 +3509,12 @@
 "od": "1725",
 "g": "10-03-1668",
 "gp": "Ruiselede",
-"o": "1725",
-"op": "",
+"o": "08-02-1725",
+"op": "Ruiselede",
 "src": [
 "RAB"
 ],
-"nota": "opa had het juiste jaar",
+"nota": "datum van de begrafenis",
 "hand": 1,
 "jb": 1668,
 "jd": 1725
@@ -3757,15 +3780,16 @@
 "od": "1612",
 "g": "± 1564",
 "gp": "",
-"o": "± 1616",
+"o": "± 1612",
 "op": "Beveren-Leie",
 "src": [
-"CD"
+"CD",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Beveren-Leie van 1605 tot 1612",
 "hand": 1,
 "jb": 1564,
-"jd": 1616
+"jd": 1612
 },
 "J148": {
 "id": "J148",
@@ -4284,12 +4308,15 @@
 "ruw": "Judoca de Nobele 1647-1697",
 "ob": "1647",
 "od": "1697",
-"g": "",
+"g": "1647",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "20-05-1697",
+"op": "Zwevezele",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"hand": 1,
 "jb": 1647,
 "jd": 1697
 },
@@ -4420,12 +4447,15 @@
 "ruw": "Nicolaus Willems 1636-1688",
 "ob": "1636",
 "od": "1688",
-"g": "",
+"g": "1636",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
+"o": "18-04-1688",
+"op": "Zedelgem",
+"src": [
+"RAB"
+],
 "nota": "",
+"hand": 1,
 "jb": 1636,
 "jd": 1688
 },
@@ -4456,10 +4486,11 @@
 "od": "1691",
 "g": "17-11-1641",
 "gp": "Loppem",
-"o": "1691",
+"o": "30-01-1691",
 "op": "Loppem",
 "src": [
-"PA"
+"PA",
+"RAB"
 ],
 "nota": "",
 "hand": 1,
@@ -4582,12 +4613,15 @@
 "ruw": "Carolus van dierendonck 1647-1689",
 "ob": "1647",
 "od": "1689",
-"g": "",
+"g": "1647",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "1689",
+"op": "Zwevezele",
+"src": [
+"WK"
+],
+"nota": "zijn nalatenschap staat in het register van Zwevezele van 1684 tot 1692",
+"hand": 1,
 "jb": 1647,
 "jd": 1689
 },
@@ -4622,9 +4656,10 @@
 "op": "Zwevezele",
 "src": [
 "PA",
-"VO"
+"VO",
+"WK"
 ],
-"nota": "opa's 1645-1709 zijn de jaren van een naamgenoot, gehuwd met Livina De Jaeghere",
+"nota": "Opa's 1645-1709 zijn de jaren van een naamgenoot, gehuwd met Livina De Jaeghere. Zijn nalatenschap staat in het register van Zwevezele van 1684 tot 1692",
 "hand": 1,
 "jb": 1636,
 "jd": 1693
@@ -4964,11 +4999,12 @@
 "ruw": "Petrus Merveille 1657 (I265)",
 "ob": "1657",
 "od": "",
-"g": "± 1657",
-"gp": "",
+"g": "04-02-1657",
+"gp": "Ingelmunster",
 "o": "",
 "op": "",
 "src": [
+"RAB",
 "W"
 ],
 "nota": "",
@@ -5262,9 +5298,10 @@
 "o": "07-09-1721",
 "op": "Pittem",
 "src": [
-"VG"
+"VG",
+"WK"
 ],
-"nota": "opa's 1695 is het huwelijksjaar",
+"nota": "Opa's 1695 is het huwelijksjaar. Zijn nalatenschap staat in het register van Pittem van 1723 tot 1724",
 "hand": 1,
 "jb": 1659,
 "jd": 1721
@@ -5415,9 +5452,10 @@
 "o": "± 1568",
 "op": "Beveren-Leie",
 "src": [
-"CD"
+"CD",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Beveren-Leie van 1567 tot 1569",
 "hand": 1,
 "jb": 1534,
 "jd": 1568
@@ -6054,9 +6092,11 @@
 "o": "1629",
 "op": "Zwevezele",
 "src": [
-"PA"
+"PA",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Zwevezele van 1630 tot 1631",
+"hand": 1,
 "jb": 1583,
 "jd": 1629
 },
@@ -6145,12 +6185,15 @@
 "ruw": "Petrus Willems 1595-1645 (JJ225)",
 "ob": "1595",
 "od": "1645",
-"g": "",
+"g": "1595",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "30-10-1645",
+"op": "Ruddervoorde",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"hand": 1,
 "jb": 1595,
 "jd": 1645
 },
@@ -6311,10 +6354,13 @@
 "od": "1678",
 "g": "",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "28-12-1678",
+"op": "Zwevezele",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"hand": 1,
 "jb": null,
 "jd": 1678
 },
@@ -6385,12 +6431,12 @@
 "od": "1697",
 "g": "08-12-1625",
 "gp": "Waregem",
-"o": "1697",
-"op": "",
+"o": "16-01-1697",
+"op": "Waregem",
 "src": [
 "RAB"
 ],
-"nota": "opa had het juiste jaar",
+"nota": "datum van de begrafenis",
 "hand": 1,
 "jb": 1625,
 "jd": 1697
@@ -6896,12 +6942,15 @@
 "od": "",
 "g": "",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "30-09-1684",
+"op": "Wingene",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"hand": 1,
 "jb": null,
-"jd": null
+"jd": 1684
 },
 "K303": {
 "id": "K303",
@@ -6945,12 +6994,15 @@
 "ruw": "Maria Vander Moere 1634x",
 "ob": "1634",
 "od": "",
-"g": "",
-"gp": "",
+"g": "24-02-1634",
+"gp": "Ingelmunster",
 "o": "",
 "op": "",
-"src": [],
+"src": [
+"RAB"
+],
 "nota": "",
+"hand": 1,
 "jb": 1634,
 "jd": null
 },
@@ -6962,14 +7014,16 @@
 "ruw": "Jacques Van Haveskercke 1640-1693x(J272)",
 "ob": "1640",
 "od": "1693",
-"g": "",
-"gp": "",
-"o": "",
-"op": "",
+"g": "05-10-1640",
+"gp": "Wingene",
+"o": "18-09-1693",
+"op": "Jabbeke",
 "src": [
-"W"
+"W",
+"RAB"
 ],
-"nota": "",
+"nota": "heer van Wingene. Gedoopt samen met zijn tweelingbroer Franciscus",
+"hand": 1,
 "jb": 1640,
 "jd": 1693
 },
@@ -7221,9 +7275,11 @@
 "o": "23-10-1668",
 "op": "Pittem",
 "src": [
-"PA"
+"PA",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Pittem van 1663 tot 1669",
+"hand": 1,
 "jb": 1612,
 "jd": 1668
 },
@@ -7296,12 +7352,14 @@
 "od": "1689",
 "g": "",
 "gp": "",
-"o": "",
-"op": "",
+"o": "30-11-1689",
+"op": "Wingene",
 "src": [
-"W"
+"W",
+"RAB"
 ],
-"nota": "",
+"nota": "datum van de begrafenis",
+"hand": 1,
 "jb": null,
 "jd": 1689
 },
@@ -7493,9 +7551,10 @@
 "o": "14-01-1572",
 "op": "Harelbeke",
 "src": [
-"CD"
+"CD",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Harelbeke van 1572 tot 1574",
 "hand": 1,
 "jb": 1500,
 "jd": 1572
@@ -8003,11 +8062,12 @@
 "g": "± 1582",
 "gp": "",
 "o": "1643",
-"op": "",
+"op": "Tielt",
 "src": [
-"PA"
+"PA",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Tielt van 1645 tot 1648",
 "hand": 1,
 "jb": 1582,
 "jd": 1643
@@ -8324,9 +8384,11 @@
 "o": "± 1614",
 "op": "Zwevezele",
 "src": [
-"PA"
+"PA",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Zwevezele van 1613 tot 1617",
+"hand": 1,
 "jb": 1575,
 "jd": 1614
 },
@@ -8338,14 +8400,16 @@
 "ruw": "oliverius Denolf 1585-Zwevezele 1671x(K241) oke",
 "ob": "1585",
 "od": "1671",
-"g": "",
+"g": "1585",
 "gp": "",
-"o": "",
-"op": "",
+"o": "1671",
+"op": "Zwevezele",
 "src": [
-"PA"
+"PA",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Zwevezele van 1669 tot 1673",
+"hand": 1,
 "jb": 1585,
 "jd": 1671
 },
@@ -8823,10 +8887,13 @@
 "od": "1648",
 "g": "",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "12-04-1648",
+"op": "Ingelmunster",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"hand": 1,
 "jb": null,
 "jd": 1648
 },
@@ -8840,10 +8907,13 @@
 "od": "1685",
 "g": "",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "23-05-1685",
+"op": "Ingelmunster",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"hand": 1,
 "jb": null,
 "jd": 1685
 },
@@ -9963,9 +10033,11 @@
 "o": "± 1585",
 "op": "Zwevezele",
 "src": [
-"PA"
+"PA",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Zwevezele van 1584 tot 1588",
+"hand": 1,
 "jb": 1540,
 "jd": 1585
 },
@@ -10666,10 +10738,13 @@
 "od": "1647",
 "g": "",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "09-03-1647",
+"op": "Wingene",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"hand": 1,
 "jb": null,
 "jd": 1647
 },
@@ -10797,11 +10872,12 @@
 "g": "",
 "gp": "",
 "o": "08-08-1640",
-"op": "",
+"op": "Pittem",
 "src": [
-"VG"
+"VG",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Pittem van 1639 tot 1640",
 "hand": 1,
 "jb": null,
 "jd": 1640
@@ -11369,9 +11445,10 @@
 "o": "± 1571",
 "op": "Ingelmunster",
 "src": [
-"PA"
+"PA",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Ingelmunster van 1569 tot 1572",
 "hand": 1,
 "jb": 1520,
 "jd": 1571
@@ -12294,12 +12371,15 @@
 "ruw": "Gilles Delaere 1485-1531",
 "ob": "1485",
 "od": "1531",
-"g": "",
+"g": "1485",
 "gp": "",
-"o": "",
-"op": "",
-"src": [],
-"nota": "",
+"o": "1531",
+"op": "Ingelmunster",
+"src": [
+"WK"
+],
+"nota": "zijn nalatenschap staat in het register van Ingelmunster van 1527 tot 1532",
+"hand": 1,
 "jb": 1485,
 "jd": 1531
 },
@@ -13446,11 +13526,12 @@
 "ob": "",
 "od": "",
 "g": "15-11-1725",
-"gp": "",
+"gp": "Zwevezele",
 "o": "04-11-1774",
 "op": "",
 "src": [
-"GN"
+"GN",
+"RAB"
 ],
 "nota": "",
 "nieuw": 1,
@@ -13468,9 +13549,10 @@
 "od": "",
 "g": "1727",
 "gp": "",
-"o": "1767",
-"op": "",
+"o": "24-04-1767",
+"op": "Waardamme",
 "src": [
+"RAB",
 "GN"
 ],
 "nota": "",
@@ -13981,11 +14063,12 @@
 "g": "± 1560",
 "gp": "",
 "o": "21-05-1641",
-"op": "",
+"op": "Pittem",
 "src": [
-"VG"
+"VG",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Pittem van 1641 tot 1645",
 "nieuw": 1,
 "hand": 1,
 "jb": 1560,
@@ -14372,9 +14455,10 @@
 "o": "10-09-1578",
 "op": "Zwevezele",
 "src": [
-"PA"
+"PA",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Zwevezele van 1575 tot 1578",
 "nieuw": 1,
 "hand": 1,
 "jb": 1515,
@@ -14983,9 +15067,10 @@
 "o": "± 1505",
 "op": "Zwevezele",
 "src": [
-"LA"
+"LA",
+"WK"
 ],
-"nota": "landbouwer-eigenaar",
+"nota": "Landbouwer-eigenaar. Zijn nalatenschap staat in het register van Zwevezele van 1501 tot 1506",
 "nieuw": 1,
 "hand": 1,
 "jb": 1460,
@@ -15111,9 +15196,10 @@
 "op": "Brugge",
 "src": [
 "PA",
-"DP"
+"DP",
+"WK"
 ],
-"nota": "zoon van Sander",
+"nota": "Zoon van Sander. Zijn nalatenschap staat in het register van Tielt van 1541 tot 1544",
 "nieuw": 1,
 "hand": 1,
 "jb": 1495,
@@ -16373,9 +16459,10 @@
 "o": "1604",
 "op": "Tielt",
 "src": [
-"DB"
+"DB",
+"WK"
 ],
-"nota": "",
+"nota": "zijn nalatenschap staat in het register van Tielt van 1602 tot 1605",
 "nieuw": 1,
 "hand": 1,
 "jb": 1530,
@@ -16767,18 +16854,18 @@
 "ruw": "",
 "ob": "",
 "od": "",
-"g": "",
-"gp": "",
-"o": "",
-"op": "",
+"g": "± 1714",
+"gp": "Ruddervoorde",
+"o": "13-08-1762",
+"op": "Ruddervoorde",
 "src": [
 "RAB"
 ],
-"nota": "",
+"nota": "datum van de begrafenis",
 "nieuw": 1,
 "hand": 1,
-"jb": null,
-"jd": null
+"jb": 1714,
+"jd": 1762
 },
 "Y02": {
 "id": "Y02",
@@ -16788,18 +16875,18 @@
 "ruw": "",
 "ob": "",
 "od": "",
-"g": "",
-"gp": "",
-"o": "",
-"op": "",
+"g": "24-08-1723",
+"gp": "Ruddervoorde",
+"o": "06-08-1766",
+"op": "Ruddervoorde",
 "src": [
 "RAB"
 ],
-"nota": "",
+"nota": "datum van de begrafenis. Ze hertrouwde op 03-11-1763 met Petrus Josephus Vandemaele",
 "nieuw": 1,
 "hand": 1,
-"jb": null,
-"jd": null
+"jb": 1723,
+"jd": 1766
 },
 "Y03": {
 "id": "Y03",
@@ -16916,16 +17003,16 @@
 "od": "",
 "g": "",
 "gp": "",
-"o": "",
-"op": "",
+"o": "12-09-1748",
+"op": "Ruddervoorde",
 "src": [
 "RAB"
 ],
-"nota": "",
+"nota": "datum van de begrafenis",
 "nieuw": 1,
 "hand": 1,
 "jb": null,
-"jd": null
+"jd": 1748
 },
 "Y11": {
 "id": "Y11",
@@ -18439,6 +18526,315 @@
 "hand": 1,
 "jb": null,
 "jd": 1732
+},
+"Z73": {
+"id": "Z73",
+"cel": "",
+"v": "Petrus Leopoldus",
+"n": "Tijtgat",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [],
+"nota": "",
+"nieuw": 1,
+"jb": null,
+"jd": null
+},
+"Z74": {
+"id": "Z74",
+"cel": "",
+"v": "Alexandrina",
+"n": "Van Houtte",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "17-05-1717",
+"gp": "Ruddervoorde",
+"o": "20-03-1752",
+"op": "Ruddervoorde",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis, elf dagen na de doop van Barbara Theresia",
+"nieuw": 1,
+"hand": 1,
+"jb": 1717,
+"jd": 1752
+},
+"Z75": {
+"id": "Z75",
+"cel": "",
+"v": "Jacobus",
+"n": "Van Houtte",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [],
+"nota": "",
+"nieuw": 1,
+"jb": null,
+"jd": null
+},
+"Z76": {
+"id": "Z76",
+"cel": "",
+"v": "Anna",
+"n": "Serruys",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "12-05-1690",
+"gp": "Ruddervoorde",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": 1690,
+"jd": null
+},
+"Z77": {
+"id": "Z77",
+"cel": "",
+"v": "Elias",
+"n": "Goormachtigh",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "31-03-1675",
+"gp": "Ruddervoorde",
+"o": "18-12-1750",
+"op": "Ruddervoorde",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"nieuw": 1,
+"hand": 1,
+"jb": 1675,
+"jd": 1750
+},
+"Z78": {
+"id": "Z78",
+"cel": "",
+"v": "Maria",
+"n": "Willaert",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [],
+"nota": "",
+"nieuw": 1,
+"jb": null,
+"jd": null
+},
+"Z79": {
+"id": "Z79",
+"cel": "",
+"v": "Marinus",
+"n": "Goormachtigh",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [],
+"nota": "",
+"nieuw": 1,
+"jb": null,
+"jd": null
+},
+"Z80": {
+"id": "Z80",
+"cel": "",
+"v": "Catharina",
+"n": "De Sanghere",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [],
+"nota": "",
+"nieuw": 1,
+"jb": null,
+"jd": null
+},
+"Z81": {
+"id": "Z81",
+"cel": "",
+"v": "Jan",
+"n": "Vande Walle",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "31-07-1736",
+"op": "Ruddervoorde",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1736
+},
+"Z82": {
+"id": "Z82",
+"cel": "",
+"v": "Maria Anna",
+"n": "De Backer",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "16-05-1683",
+"gp": "Ruddervoorde",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": 1683,
+"jd": null
+},
+"Z83": {
+"id": "Z83",
+"cel": "",
+"v": "Alexander",
+"n": "Serruys",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "07-11-1662",
+"gp": "Ruddervoorde",
+"o": "",
+"op": "",
+"src": [
+"RAB"
+],
+"nota": "",
+"nieuw": 1,
+"hand": 1,
+"jb": 1662,
+"jd": null
+},
+"Z84": {
+"id": "Z84",
+"cel": "",
+"v": "Maria",
+"n": "Beernaert",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [],
+"nota": "",
+"nieuw": 1,
+"jb": null,
+"jd": null
+},
+"Z85": {
+"id": "Z85",
+"cel": "",
+"v": "Paschasius",
+"n": "De Backer",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [],
+"nota": "",
+"nieuw": 1,
+"jb": null,
+"jd": null
+},
+"Z86": {
+"id": "Z86",
+"cel": "",
+"v": "Elisabeth",
+"n": "Willaert",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "26-06-1689",
+"op": "Ruddervoorde",
+"src": [
+"RAB"
+],
+"nota": "datum van de begrafenis",
+"nieuw": 1,
+"hand": 1,
+"jb": null,
+"jd": 1689
+},
+"Z87": {
+"id": "Z87",
+"cel": "",
+"v": "Alexander",
+"n": "Serruys",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [],
+"nota": "",
+"nieuw": 1,
+"jb": null,
+"jd": null
+},
+"Z88": {
+"id": "Z88",
+"cel": "",
+"v": "Maria",
+"n": "Seys",
+"ruw": "",
+"ob": "",
+"od": "",
+"g": "",
+"gp": "",
+"o": "",
+"op": "",
+"src": [],
+"nota": "",
+"nieuw": 1,
+"jb": null,
+"jd": null
 }
 },
 "R": {
@@ -18879,6 +19275,17 @@
 "nota": "doop in Ruddervoorde, 22-02-1737, met beide ouders"
 }
 ],
+"G208": [
+{
+"f": "Z73",
+"m": "Z74",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "doop in Ruddervoorde, 09-03-1752. Het is de enige passende doop van die naam; het paar liet er tussen 1743 en 1752 vijf kinderen dopen"
+}
+],
 "G211": [
 {
 "f": "H161",
@@ -18938,20 +19345,23 @@
 {
 "f": "H238",
 "m": "H239",
-"conf": "D",
-"src": [],
-"nota": "Govaert-Sanders noemt de vader Ludovicus Steyaert (gehuwd met een Maria), opa Lucas"
+"conf": "A",
+"src": [
+"RAB"
+],
+"nota": "begrafenisakte van Martinus Steyaert, Zwevezele 15-01-1781, noemt zijn vader Lucas. Lucas en Maria Theresia Hermie staan tussen 1733 en 1738 samen als ouders in dezelfde registers, en zij stierf pas in 1743"
 }
 ],
 "G221": [
 {
 "f": "H241",
 "m": "H242",
-"conf": "B",
+"conf": "A",
 "src": [
+"RAB",
 "VO"
 ],
-"nota": ""
+"nota": "begrafenisakte van Maria Joanna Van Dierendonck, Zwevezele 16-02-1795, noemt haar vader Joannes; haar ouders trouwden in 1738"
 }
 ],
 "G223": [
@@ -19260,9 +19670,11 @@
 {
 "f": "I176",
 "m": "I177",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "de vader is op 22-05-1723 in Wingene begraven als man van Maria De Vroe; de index op de dopen van Wingene noemt geen ouders"
 }
 ],
 "H167": [
@@ -19280,9 +19692,11 @@
 {
 "f": "I222",
 "m": "I223",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "zijn ouders trouwden in Zwevezele op 02-10-1695, een jaar voor zijn geboorte; zijn doop is niet gevonden"
 }
 ],
 "H227": [
@@ -19353,9 +19767,11 @@
 {
 "f": "I243",
 "m": "I244",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "B",
+"src": [
+"RAB"
+],
+"nota": "begrafenisakte van Lucas Steyaert, Zwevezele 10-06-1793: de vader Guilielmus is bevestigd, de moeder staat enkel bij opa"
 }
 ],
 "H241": [
@@ -19404,9 +19820,11 @@
 {
 "f": "I258",
 "m": "I259",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "haar ouders trouwden in 1683 in Oostkamp, waar ze zelf in 1717 trouwde; haar doop is niet gevonden"
 }
 ],
 "H252": [
@@ -19716,9 +20134,11 @@
 {
 "f": "J213",
 "m": "J214",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "het paar trouwde in Zwevezele op 24-06-1672; haar doop is niet gevonden"
 }
 ],
 "I226": [
@@ -19874,9 +20294,11 @@
 {
 "f": "J258",
 "m": "J259",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "het ouderpaar trouwde in 1687 in Rumbeke en liet er in 1690 een zoon Petrus dopen; haar eigen doop is niet gevonden"
 }
 ],
 "I261": [
@@ -20307,9 +20729,12 @@
 {
 "f": "K233",
 "m": "K234",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "C",
+"src": [
+"RAB",
+"WK"
+],
+"nota": "zijn ouders trouwden in Wingene op 23-10-1628 en woonden later in Zwevezele, waar ook zijn nalatenschap geregeld werd; zijn doop is niet gevonden"
 }
 ],
 "J242": [
@@ -20446,18 +20871,22 @@
 {
 "f": "K302",
 "m": "K303",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "het ouderpaar bestond: hij is op 30-09-1684 in Wingene begraven als man van Jacoba Wybaut. Haar doop is niet gevonden"
 }
 ],
 "J271": [
 {
 "f": "K305",
 "m": "K306",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "A",
+"src": [
+"RAB"
+],
+"nota": "doop in Ingelmunster, 04-02-1657, met beide ouders (Rogier Merveille en Maijken Vandemoere)"
 }
 ],
 "J272": [
@@ -20946,9 +21375,11 @@
 {
 "f": "L305",
 "m": "L306",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "A",
+"src": [
+"RAB"
+],
+"nota": "doop in Ingelmunster, 24-02-1634, met beide ouders (Pieter Vandemoere en Maijken Coolen)"
 }
 ],
 "K308": [
@@ -21352,9 +21783,11 @@
 {
 "f": "M284",
 "m": "M285",
-"conf": "D",
-"src": [],
-"nota": ""
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "het ouderpaar liet tussen 1607 en 1629 in Ingelmunster tien kinderen dopen; haar eigen doop is niet gevonden"
 }
 ],
 "L288": [
@@ -23893,6 +24326,83 @@
 ],
 "nota": "doop, Reusel 14-07-1696, en de verdeling onder de kinderen, 24-04-1732"
 }
+],
+"Z74": [
+{
+"f": "Z75",
+"m": "Z76",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "doop in Ruddervoorde, 17-05-1717. Naam, jaar en parochie passen; er is geen tweede akte die het bevestigt"
+}
+],
+"Y02": [
+{
+"f": "Z77",
+"m": "Z78",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "doop in Ruddervoorde, 24-08-1723. Er was maar één ouderpaar Goormachtigh met een Anna Maria; hun oudere dochter Maria (1715) stierf in 1744"
+}
+],
+"Z77": [
+{
+"f": "Z79",
+"m": "Z80",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "doop in Ruddervoorde, 31-03-1675. Hij is de enige Elias Goormachtigh in de index"
+}
+],
+"Y01": [
+{
+"f": "Z81",
+"m": "Z82",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "dit paar liet in Ruddervoorde twee zonen Adrianus dopen, op 13-02-1707 en op 28-04-1714. De jongste past het best bij het huwelijk van 1747"
+}
+],
+"Z76": [
+{
+"f": "Z83",
+"m": "Z84",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "doop in Ruddervoorde, 12-05-1690, als Anna Maria; zo heet ze ook bij de doop van een zoon in 1721. Er is geen andere passende doop"
+}
+],
+"Z82": [
+{
+"f": "Z85",
+"m": "Z86",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "doop in Ruddervoorde, 16-05-1683. Het is de enige Maria Anna De Backer van die tijd in die parochie"
+}
+],
+"Z83": [
+{
+"f": "Z87",
+"m": "Z88",
+"conf": "C",
+"src": [
+"RAB"
+],
+"nota": "doop in Ruddervoorde, 07-11-1662. Naam, jaar en parochie passen; er is geen tweede akte die het bevestigt"
+}
 ]
 },
 "X": {
@@ -24342,8 +24852,9 @@
 ],
 "G204+G205": [
 "27-09-1763",
-"",
+"Ruddervoorde",
 [
+"RAB",
 "DB"
 ]
 ],
@@ -24363,8 +24874,9 @@
 ],
 "N06+N07": [
 "27-06-1763",
-"",
+"Waardamme",
 [
+"RAB",
 "GN"
 ]
 ],
@@ -25190,6 +25702,110 @@
 "Bladel",
 [
 "BH"
+],
+""
+],
+"Y01+Y02": [
+"16-11-1747",
+"Ruddervoorde",
+[
+"RAB"
+],
+"akte 92"
+],
+"Z79+Z80": [
+"03-03-1669",
+"Ruddervoorde",
+[
+"RAB"
+],
+"akte 27"
+],
+"I222+I223": [
+"02-10-1695",
+"Zwevezele",
+[
+"RAB"
+],
+""
+],
+"J213+J214": [
+"24-06-1672",
+"Zwevezele",
+[
+"RAB"
+],
+"de index noemt haar Egidia"
+],
+"K233+K234": [
+"23-10-1628",
+"Wingene",
+[
+"RAB"
+],
+""
+],
+"I258+I259": [
+"1683",
+"Oostkamp",
+[
+"RAB"
+],
+"akte 697"
+],
+"H249+H250": [
+"1717",
+"Oostkamp",
+[
+"RAB"
+],
+"akte 1379"
+],
+"Y23+Y24": [
+"20-05-1620",
+"Waregem",
+[
+"RAB"
+],
+"akte 28"
+],
+"H232+H233": [
+"22-05-1722",
+"Ruddervoorde",
+[
+"RAB"
+],
+"akte 180"
+],
+"J245+J246": [
+"15-01-1673",
+"Waregem",
+[
+"RAB"
+],
+"akte 1507"
+],
+"J258+J259": [
+"30-07-1687",
+"Rumbeke",
+[
+"RAB"
+],
+"akte 34"
+],
+"J254+J255": [
+"07-02-1653",
+"Ruddervoorde",
+[
+"RAB"
+],
+"akte 51"
+],
+"L305+L306": [
+"30-04-1633",
+"Ingelmunster",
+[
+"RAB"
 ],
 ""
 ]
@@ -26993,6 +27609,54 @@
 [
 7,
 75
+]
+],
+"Z73": [
+[
+8,
+150
+]
+],
+"Z74": [
+[
+8,
+151
+]
+],
+"Z75": [
+[
+9,
+302
+]
+],
+"Z76": [
+[
+9,
+303
+]
+],
+"Z83": [
+[
+10,
+606
+]
+],
+"Z87": [
+[
+11,
+1212
+]
+],
+"Z88": [
+[
+11,
+1213
+]
+],
+"Z84": [
+[
+10,
+607
 ]
 ],
 "E207": [
@@ -28971,10 +29635,58 @@
 174
 ]
 ],
+"Z81": [
+[
+9,
+348
+]
+],
+"Z82": [
+[
+9,
+349
+]
+],
+"Z85": [
+[
+10,
+698
+]
+],
+"Z86": [
+[
+10,
+699
+]
+],
 "Y02": [
 [
 8,
 175
+]
+],
+"Z77": [
+[
+9,
+350
+]
+],
+"Z79": [
+[
+10,
+700
+]
+],
+"Z80": [
+[
+10,
+701
+]
+],
+"Z78": [
+[
+9,
+351
 ]
 ],
 "D210": [
@@ -30588,6 +31300,10 @@
 "RAB": [
 "Database Akten West-Vlaanderen (Vrijwilligers Rijksarchief Brugge), index op de akten",
 "https://www.vrijwilligersrab.be/"
+],
+"WK": [
+"Weeskamer van de kasselrij Kortrijk, index op de nalatenschappen (Rijksarchief Kortrijk)",
+"https://agatha.arch.be/data/ead/BE-A0516_109055_107759/annexes/Bijlagen_index_Kasselrij.pdf"
 ],
 "GE": [
 "Geni, zoekresultaten",

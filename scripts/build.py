@@ -39,6 +39,7 @@ BR={'W':('Parochieregisters van Wingene (index Scherrens)','http://scherrens.fre
 'VT':('Stamboom Verstraete','https://www.genealogieonline.nl/stamboom-verstraete/'),
 'CB':('Stamboom Cammaert-Buijsse','https://www.genealogieonline.nl/stamboom-cammaert-buijsse/'),
 'RAB':('Database Akten West-Vlaanderen (Vrijwilligers Rijksarchief Brugge), index op de akten','https://www.vrijwilligersrab.be/'),
+'WK':('Weeskamer van de kasselrij Kortrijk, index op de nalatenschappen (Rijksarchief Kortrijk)','https://agatha.arch.be/data/ead/BE-A0516_109055_107759/annexes/Bijlagen_index_Kasselrij.pdf'),
 'GE':('Geni, zoekresultaten','https://www.geni.com/search?search_type=people&names=Caerels'),
 'CO':('Genealogie Cogghe-DeBruyne','http://cogghe-debruyne.blogspot.com/'),
 'AN':('Akten uit Mol en Geel (Rijksarchief Antwerpen), via Open Archives','https://www.openarchieven.nl/'),
