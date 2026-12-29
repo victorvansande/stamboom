@@ -295,7 +295,7 @@ async function gsm(b) {
   const vinger = (type, ...q) => cd.send('Input.dispatchTouchEvent', { type, touchPoints: q.length ? [{ x: q[0], y: q[1] }] : [] });
   await vinger('touchStart', 150, 360); await wacht(500); await vinger('touchMove', 156, 366); await wacht(900);
   ok('ingedrukt houden maakt de boom groter rond je vinger', await p.evaluate(() => V1.uit.hov >= 0 && !!V1.uit.X)); await vinger('touchEnd'); await wacht(500);
-  ok('en loslaten toont wie het is', await p.evaluate(() => !$('.kaartje').hidden));
+  ok('en loslaten houdt de namen in beeld, zonder kaartje', await p.evaluate(() => !!V1.uit.X && $('.kaartje').hidden && !$('.strook').hidden && +$('.strook').dataset.wie == V1.uit.hov));
   // een laag scherm: het paneel, het kaartje en de vensters blijven tussen de balken, en elke knop erin is te bereiken
   const past = kies => p.evaluate(kies => {
     const v = $(kies), r = v.getBoundingClientRect(), balk = $('.menu').getBoundingClientRect(), venster = v.matches('dialog');
@@ -331,7 +331,14 @@ async function gsm(b) {
     await wacht(400);
     const wie = await p.evaluate(() => V1.uit.hov);
     await raak('touchEnd'); await wacht(500);
-    ok('gsm: in Alles schuif je met een vinger over de namen', zin && wie >= 0 && await p.evaluate(i => V1.stand.v == i && !$('.kaartje').hidden, wie), wie);
+    ok('gsm: in Alles schuif je met een vinger over de namen', zin && wie >= 0 && await p.evaluate(() => $('.kaartje').hidden && !$('.strook').hidden && !!V1.uit.X), wie);
+    // een tik naast een naam sluit enkel, een tik op de strook opent
+    await p.touchscreen.tap(375, 80); await wacht(2000);
+    ok('gsm: een tik in een leeg stuk opent niemand', await p.evaluate(() => $('.kaartje').hidden && $('.strook').hidden && !V1.uit.X && V1.stand.v < 0 && V1.stand.z == 0));
+    await raak('touchStart', [90, 250]); await raak('touchMove', [96, 270]); await raak('touchMove', [120, 330]); await wacht(600); await raak('touchEnd'); await wacht(300);
+    const nu = await p.evaluate(() => +$('.strook').dataset.wie); await p.tap('.strook'); await wacht(500);
+    ok('gsm: een tik op de strook opent het kaartje', await p.evaluate(i => i > 0 && V1.stand.v == i && !$('.kaartje').hidden && $('.strook').hidden, nu), nu);
+    ok('gsm: lang duwen op de boom selecteert geen tekst', await p.evaluate(() => ['.doek', '.doek canvas', '.kaartje h2', 'h1'].every(q => getComputedStyle($(q)).userSelect == 'none') && !getSelection().toString()));
     await p.evaluate(() => { $('[data-z="0"]').click() }); await wacht(900);
     await raak('touchStart', [150, 250], [240, 350]);
     for (let i = 1; i < 20; i++) { await raak('touchMove', [150 - i * 5, 250 - i * 8], [240 + i * 5, 350 + i * 8]); await wacht(16) }
@@ -341,6 +348,11 @@ async function gsm(b) {
     await raak('touchEnd');
     const x = await p.evaluate(() => V1.stand.z[2]); await wacht(900);
     ok('gsm: na een veeg glijdt de boom zacht uit', await p.evaluate(x => V1.stand.z[0] > 2 && V1.stand.z[2] < x - .05 && !$('.veeg'), x), x);
+    // een tik die de glijdende boom tegenhoudt, opent niemand
+    await raak('touchStart', [100, 300]);
+    for (let i = 1; i < 10; i++) { await raak('touchMove', [100 + i * 14, 300 + i * 4]); await wacht(16) }
+    await raak('touchEnd'); await wacht(60); await p.touchscreen.tap(200, 300); await wacht(500);
+    ok('gsm: een tik die de boom tegenhoudt, opent niemand', await p.evaluate(() => $('.kaartje').hidden && V1.stand.v < 0));
     await c.close();
   }
   // met de knop Terug erbij is de menubalk het volst
