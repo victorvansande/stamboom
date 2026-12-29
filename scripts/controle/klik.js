@@ -371,7 +371,7 @@ async function gsm(b) {
   }
   ok('de menubalk past op elke breedte, ook met Terug', !breed.length, breed.join(' '));
   // de boom op de startpagina is overal aan te wijzen: geen knop ligt erover, en de titel laat de muis door
-  const dek = [];
+  const dek = [], af = [];
   await naar('#/');
   for (const [width, height] of [[393, 671], [683, 620], [920, 700], [1024, 768], [1280, 600], [1366, 641], [1440, 900], [1920, 960]]) {
     await p.setViewportSize({ width, height }); await wacht(120);
@@ -380,8 +380,16 @@ async function gsm(b) {
       const over = [...document.querySelectorAll('.op-knop .knop')].some(k => { const r = k.getBoundingClientRect(); return r.top < c.bottom && r.bottom > c.top; });
       return over || innerWidth > 900 && document.elementFromPoint(t.left + 40, t.top + 40).localName != 'canvas';
     })) dek.push(width + 'x' + height);
+    // het masker van de opening knipt op het vak van de titel: de letters moeten daar helemaal in passen
+    if (await p.evaluate(() => {
+      const h = $('.op-titel h1'), s = getComputedStyle(h), c = document.createElement('canvas').getContext('2d'), m = h.appendChild(document.createElement('i'));
+      m.style.cssText = 'display:inline-block;width:0;height:0'; const lijn = m.getBoundingClientRect().bottom; m.remove();
+      c.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const i = c.measureText('CAERELS'), r = h.getBoundingClientRect();
+      return lijn - i.actualBoundingBoxAscent < r.top || lijn + i.actualBoundingBoxDescent > r.bottom;
+    })) af.push(width + 'x' + height);
   }
   ok('start: niets ligt over de boom', !dek.length, dek.join(' '));
+  ok('start: de naam is nergens afgesneden', !af.length, af.join(' '));
   await klaar('gsm');
 }
 

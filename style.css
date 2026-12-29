@@ -110,7 +110,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 /* de boom is overal aan te wijzen: de knoppen staan in een eigen strook eronder, nooit erover, en de titel laat de muis door */
 .opening{--onder:clamp(20px,3.5vh,32px)}.opening canvas{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 44px - 8px - var(--onder))}
 .op-titel,.op-knop{position:absolute;left:var(--marge);pointer-events:none}.op-titel{top:clamp(24px,5vh,56px)}
-.op-titel h1{font-size:clamp(4.6rem,min(9.6vw,20vh),11rem);line-height:.8}.op-titel p{margin-top:20px;font-size:var(--t-koptekst);color:var(--zacht);max-width:min(30ch,24vw);text-wrap:balance}
+.op-titel h1{font-size:clamp(4.6rem,min(9.6vw,20vh),11rem);line-height:.8;margin:-.2em 0 -.1em;padding:.2em 0 .1em}.op-titel p{margin-top:20px;font-size:var(--t-koptekst);color:var(--zacht);max-width:min(30ch,24vw);text-wrap:balance}
 /* de opening: de boom groeit eerst (veld.js), dan wordt de naam van links naar rechts zichtbaar, en de rest volgt */
 .opent .op-titel h1{-webkit-mask:linear-gradient(100deg,#000 38%,transparent 62%) 0 0/265% 100% no-repeat;mask:linear-gradient(100deg,#000 38%,transparent 62%) 0 0/265% 100% no-repeat;animation:naam-in 1.15s var(--ease-kleur) .75s both}
 .opent :is(.op-titel p,.op-knop){animation:rest-in .7s var(--ease) 1.45s both}.opent .op-knop{animation-delay:1.6s}
