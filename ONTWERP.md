@@ -46,6 +46,8 @@ Bij een leven staat ° voor de geboorte en † voor het overlijden, met de geboo
 
 De stamboom is het werk van Roger. Dat Victor Van Sande, zijn kleinkind, de website maakte, staat op drie plekken en nergens anders: in de voettekst van de startpagina, in de uitleg onder Verhalen en in de mail die iemand doorstuurt. Telkens één gewone zin, zonder link of logo.
 
+Het grote kader (30 dec 2026, Victors vraag) toont acht generaties met naam en al de rest als takken, want alle namen leesbaar vraagt een blad van ruim drie meter hoog. De QR-code staat er zonder het adres, dat hij te veel op werk in uitvoering vond lijken. Ze wijst dus voorgoed naar `victorvansande.github.io/stamboom/`: hernoem de repo niet. Onderaan staat klein "Stamboom door Roger Caerels. Visualisatie door Victor Van Sande."
+
 Een schakelaar met twee standen wisselt waar je ook klikt. Een keuze uit drie of meer niet.
 
 Terug gaat altijd één stap terug, nooit naar het begin (Victors vraag). De knop staat op elke pagina links in de kop, op dezelfde plek, en doet hetzelfde als die van de browser. Ook wat je binnen een pagina doet, is een stap: iemand aanwijzen, inzoomen op een tak, een plaats kiezen op de kaart, een blad oudere generaties. Een reeks keer zoomen telt als één stap. Een pagina die zulke stappen heeft, roept `stap()` op voor ze verandert en zet `hier` (zie bovenaan `app.js`).

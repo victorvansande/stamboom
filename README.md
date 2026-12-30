@@ -13,7 +13,7 @@ De voorouders van Roger Caerels, die er zelf meer dan vijftien jaar aan werkte i
 | `opa/` | de originele Excel-bestanden van Roger, ongewijzigd |
 | `gegevens/` | de nagekeken gegevens waaruit al de rest gemaakt wordt |
 | `scripts/` | waarmee alles gemaakt is, met in `scripts/zoekwerk/` wat enkel diende om te zoeken en te vergelijken, en in `scripts/controle/` de tests |
-| `ontwerpen/` | de voorstellen van voor de website |
+| `ontwerpen/` | de voorstellen van voor de website, en in `ontwerpen/kader/` de drukbestanden voor het grote kader (A0, licht en donker, gemaakt met `scripts/kader/`) |
 
 ## Hoe het Excel-bestand van Roger werkt
 
