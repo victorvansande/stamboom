@@ -46,7 +46,7 @@ Bij een leven staat ° voor de geboorte en † voor het overlijden, met de geboo
 
 De stamboom is het werk van Roger. Dat Victor Van Sande, zijn kleinkind, de website maakte, staat op drie plekken en nergens anders: in de voettekst van de startpagina, in de uitleg onder Verhalen en in de mail die iemand doorstuurt. Telkens één gewone zin, zonder link of logo.
 
-Het grote kader (30 dec 2026, Victors vraag) toont acht generaties met naam en al de rest als takken, want alle namen leesbaar vraagt een blad van ruim drie meter hoog. De QR-code staat er zonder het adres, dat hij te veel op werk in uitvoering vond lijken. Ze wijst dus voorgoed naar `victorvansande.github.io/stamboom/`: hernoem de repo niet. Onderaan staat klein "Stamboom door Roger Caerels. Visualisatie door Victor Van Sande."
+Het grote kader (30 dec 2026, Victors vraag) toont acht generaties met naam en al de rest als takken, want alle namen leesbaar vraagt een blad van ruim drie meter hoog. De QR-code staat er zonder het adres, dat hij te veel op werk in uitvoering vond lijken. Ze wijst dus voorgoed naar `victorvansande.github.io/stamboom/`: hernoem de repo niet. Onderaan staat klein "Stamboom door Roger Caerels. Visualisatie door Victor Van Sande." Onder de boom loopt één dunne lijn met jaartallen (zelfde dag, zijn vraag). Een kolom is een generatie, dus de lijn toont het middelste geboortejaar van die generatie: ze is niet gelijkmatig verdeeld, de helft van de mensen valt binnen 17 jaar en negen op de tien binnen 54 jaar. Daarom staat er "geboren rond" bij.
 
 Een schakelaar met twee standen wisselt waar je ook klikt. Een keuze uit drie of meer niet.
 

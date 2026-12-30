@@ -5,7 +5,7 @@ from pypdf.generic import *
 from PIL import Image,ImageCms
 m=sys.argv[1];ICC=sys.argv[2];MM=72/25.4;
 tr=ImageCms.buildTransform(ImageCms.createProfile('sRGB'),ICC,'RGB','CMYK',renderingIntent=1,flags=0x2000)
-vast={(0,0,0):(0,0,0,1),(27,23,17):(.4,.4,.4,1),(27,22,18):(0,0,0,1),(102,92,82):(0,0,0,.72)} if m=='licht' else {(0,0,0):(0,0,0,1)}
+vast={(0,0,0):(0,0,0,1),(27,23,17):(.4,.4,.4,1),(27,22,18):(0,0,0,1),(102,92,82):(0,0,0,.72),(163,154,143):(0,0,0,.42)} if m=='licht' else {(0,0,0):(0,0,0,1)}
 def om(rgb):
     k=tuple(round(float(v)*255) for v in rgb)
     if k in vast:return vast[k]
